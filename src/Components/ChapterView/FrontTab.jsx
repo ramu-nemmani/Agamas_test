@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export default function FrontTab({ lesson, onReachBottom }) {
+export default function FrontTab({ lesson, onReachBottom, onCoverClick }) {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const triggeredRef = useRef(false);
   const touchStartYRef = useRef(null);
@@ -69,7 +69,15 @@ export default function FrontTab({ lesson, onReachBottom }) {
         <img 
           src={lesson?.imageUrl || lesson?.image} 
           alt={lesson?.name || "Book Cover"} 
-          className="w-48 md:w-64 h-auto object-cover rounded-md shadow-lg mb-12" 
+          onClick={() => {
+            if (!onCoverClick || triggeredRef.current) return;
+            triggeredRef.current = true;
+            setIsTransitioning(true);
+            setTimeout(() => {
+              onCoverClick();
+            }, 300);
+          }}
+          className="w-48 md:w-64 h-auto object-cover rounded-md shadow-lg mb-12 cursor-pointer transition-transform duration-200 hover:scale-[1.02]" 
         />
       )}
       <div className="w-16 h-[1px] bg-[#cd5c3d] mb-8 opacity-60"></div>

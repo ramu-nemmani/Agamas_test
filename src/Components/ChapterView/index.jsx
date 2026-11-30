@@ -65,7 +65,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
   const [showViewModeMenu, setShowViewModeMenu] = useState(false);
   const [viewDropdownPos, setViewDropdownPos] = useState({ top: 0, right: 0 });
   const viewPortalRef = useRef(null);
-  const initialViewMode = searchParams.get("view") || "none";
+  const initialViewMode = searchParams.get("view") || "dual";
   const [viewMode, setViewMode] = useState(initialViewMode); // "parallel", "dual", "none"
   const [dualLang1, setDualLang1] = useState(searchParams.get("l1") || "EN");
   const [dualLang2, setDualLang2] = useState(searchParams.get("l2") || (searchParams.get("lang") || "HI"));
@@ -315,7 +315,29 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
   const fetchLessonAndChapters = async () => {
     try {
-      // 1. Fetch Lesson
+      // 0. Check new agama_books collection first
+      const agamaSnap = await getDoc(doc(db, "agama_books", lessonId));
+      if (agamaSnap.exists()) {
+        const data = agamaSnap.data();
+        setLesson({
+          id: agamaSnap.id,
+          name: data.translatedBookName || data.title,
+          imageUrl: data.coverImage || "",
+          description: data.description || data.subtitle || "",
+          author: data.translatorName || data.originalBookAuthor || "",
+        });
+        const titles = await fetchBookTitles(lessonId);
+        setChapters(
+          titles.map((t, idx) => ({
+            id: t.id,
+            name: t.title,
+            position: t.order ?? idx + 1,
+          }))
+        );
+        return;
+      }
+
+      // 1. Fetch Lesson (legacy)
       const lessonSnap = await getDoc(doc(db, "lessons", lessonId));
       if (lessonSnap.exists()) {
         setLesson({ id: lessonSnap.id, ...lessonSnap.data() });
@@ -517,16 +539,45 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
     if (!targetCid) return;
     const fetchChapterLangs = async () => {
       try {
-        const postQuery = query(
-          collection(db, "posts"),
-          where("chapterId", "==", targetCid)
-        );
-        const snapshot = await getDocs(postQuery);
         const langIds = new Set();
-        snapshot.docs.forEach((d) => {
-          const lId = d.data().language;
-          if (lId) langIds.add(lId);
-        });
+        const agamaSnap = await getDoc(doc(db, "agama_books", lessonId));
+        if (agamaSnap.exists()) {
+          const verses = await fetchTitleVerses(lessonId, targetCid);
+          const keyToShort = {
+            sanskrit: ["SA", "SANSKRIT"],
+            english: ["EN", "ENGLISH"],
+            hindi: ["HI", "HINDI"],
+            chinese: ["CN", "ZH", "CHINESE"],
+            spanish: ["SP", "ES", "SPANISH"],
+          };
+          verses.forEach((v) => {
+            if (v.sanText?.trim() || v.sanTitle?.trim()) {
+              keyToShort.sanskrit.forEach((code) => langIds.add(code));
+            }
+            if (v.engText?.trim() || v.engTitle?.trim()) {
+              keyToShort.english.forEach((code) => langIds.add(code));
+            }
+            if (v.hinText?.trim() || v.hinTitle?.trim()) {
+              keyToShort.hindi.forEach((code) => langIds.add(code));
+            }
+            if (v.chiText?.trim() || v.chiTitle?.trim()) {
+              keyToShort.chinese.forEach((code) => langIds.add(code));
+            }
+            if (v.spaText?.trim() || v.spaTitle?.trim()) {
+              keyToShort.spanish.forEach((code) => langIds.add(code));
+            }
+          });
+        } else {
+          const postQuery = query(
+            collection(db, "posts"),
+            where("chapterId", "==", targetCid)
+          );
+          const snapshot = await getDocs(postQuery);
+          snapshot.docs.forEach((d) => {
+            const lId = d.data().language;
+            if (lId) langIds.add(lId);
+          });
+        }
 
         const filtered = languages.filter((l) => {
           const sf = (l.shortForm || "").trim().toUpperCase();
@@ -1750,6 +1801,18 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                   {activeTab === "Front" && (
                     <FrontTab
                       lesson={lesson}
+                      onCoverClick={() => {
+                        if (!isSingleLanguageBook) {
+                          setViewMode("dual");
+                          setActiveTab("Language");
+                        } else {
+                          setActiveTab("Source");
+                        }
+                        const container = document.getElementById("main-scroll-container");
+                        if (container) {
+                          container.scrollTo({ top: 0, behavior: "smooth" });
+                        }
+                      }}
                       onReachBottom={() => {
                         setActiveTab(isSingleLanguageBook ? "Source" : "Language");
                         const container = document.getElementById("main-scroll-container");
