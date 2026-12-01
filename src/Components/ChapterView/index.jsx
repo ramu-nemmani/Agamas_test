@@ -1679,7 +1679,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                 {/* Tabs are now in the sticky toolbar */}
 
                 {/* Main Reading Container - expands width when in dual side-by-side mode */}
-                <div className={`w-full mx-auto px-3 sm:px-6 pt-6 sm:pt-8 pb-8 md:pb-12 transition-all duration-300 ${activeTab === "Language" && viewMode === "dual"
+                <div className={`w-full mx-auto px-3 sm:px-6 pt-2 sm:pt-3 pb-8 md:pb-12 transition-all duration-300 ${activeTab === "Language" && viewMode === "dual"
                   ? "max-w-[1240px]"
                   : "max-w-[800px]"
                   }`}>
