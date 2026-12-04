@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { collection, doc, getDoc, getDocs, orderBy, query, where, setDoc, addDoc } from "firebase/firestore";
 import DOMPurify from "dompurify";
 import { Panel, Group as PanelGroup, Separator as PanelResizeHandle } from "react-resizable-panels";
-import { ArrowLeft, ArrowRight, Bookmark, Check, Maximize2, X, ChevronDown, List, PanelLeft, PanelRight, Search, Glasses, LibraryBig, ChevronsUpDown, ChevronRight, FileType, FileText, Headphones, Share2, Menu, Play, Pause, RotateCcw, Columns2, Video } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Bookmark, Check, Maximize2, X, ChevronDown, List, PanelLeft, PanelRight, Search, Glasses, LibraryBig, ChevronsUpDown, ChevronRight, FileType, FileText, Headphones, Share2, Menu, Play, Pause, RotateCcw, Columns2, Video } from "lucide-react";
 
 import { db, auth } from "../../firebase";
 import { useLanguages } from "../../context/LanguageContext";
@@ -75,6 +75,8 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
   const l2MenuRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isStopScroll, setIsStopScroll] = useState(true);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
+  const [hasScrolledTabs, setHasScrolledTabs] = useState(false);
   const [langMenuPos, setLangMenuPos] = useState({ top: 0, left: 0 });
 
   const containerRef = useRef(null);
@@ -82,6 +84,17 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
   const langBtnRef = useRef(null);
   const fontMenuRef = useRef(null);
   const viewModeMenuRef = useRef(null);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsFooterVisible(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!isFullScreen || isStopScroll) return;
@@ -122,7 +135,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
     if (!scrollContainer) return;
 
     const updateActiveHeading = () => {
-      const containerTop = scrollContainer.getBoundingClientRect().top;
+      const containerTop = isFullScreen ? scrollContainer.getBoundingClientRect().top : 64;
 
       const chapterEls = scrollContainer.querySelectorAll('[id^="chapter-"]');
       if (chapterEls.length > 0) {
@@ -141,10 +154,8 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
       if (postEls.length > 0) {
         let currentPostEl = postEls[0];
         for (const el of postEls) {
-          if (el.getBoundingClientRect().top <= containerTop + 140) {
+          if (el.getBoundingClientRect().top <= containerTop + 200) {
             currentPostEl = el;
-          } else {
-            break;
           }
         }
         const currentPostId = currentPostEl.id.replace("post-", "");
@@ -156,11 +167,13 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
     const rafId = requestAnimationFrame(updateActiveHeading);
     scrollContainer.addEventListener("scroll", updateActiveHeading, { passive: true });
+    window.addEventListener("scroll", updateActiveHeading, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
       scrollContainer.removeEventListener("scroll", updateActiveHeading);
+      window.removeEventListener("scroll", updateActiveHeading);
     };
-  }, [activeTab, chapters, viewMode, parallelLang, dualLang1, dualLang2]);
+  }, [activeTab, chapters, viewMode, parallelLang, dualLang1, dualLang2, isFullScreen]);
 
   // Synchronize fullscreen state with global state if provided
   useEffect(() => {
@@ -593,7 +606,16 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
           return false;
         });
 
-        setChapterAvailableLangs(filtered);
+        const singleLangs = filtered.filter((l) => {
+          const sf = (l.shortForm || "").trim();
+          const nm = (l.name || "").trim();
+          return !sf.includes("-") && !/\bto\b/i.test(nm);
+        });
+        setChapterAvailableLangs(singleLangs);
+        if (singleLangs.length > 0 && !singleLangs.some((l) => l.shortForm === dualLang2)) {
+          const nextL2 = singleLangs.find((l) => l.shortForm !== dualLang1) || singleLangs[0];
+          setDualLang2(nextL2.shortForm);
+        }
         if (filtered.length === 1 && activeTab === "Language") {
           setActiveTab("Source");
         }
@@ -752,9 +774,14 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
       const cont = container || document.getElementById('main-scroll-container');
       if (el && cont) {
         clearInterval(interval);
-        const elTop = el.getBoundingClientRect().top;
-        const contTop = cont.getBoundingClientRect().top;
-        cont.scrollTop += (elTop - contTop - 70);
+        if (isFullScreen) {
+          const elTop = el.getBoundingClientRect().top;
+          const contTop = cont.getBoundingClientRect().top;
+          cont.scrollTop += (elTop - contTop - 70);
+        } else {
+          const y = window.scrollY + el.getBoundingClientRect().top - 96;
+          window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+        }
       } else if (attempts >= maxAttempts) {
         clearInterval(interval);
       }
@@ -1021,108 +1048,12 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
   }
 
   return (
-    <div className={`overflow-hidden flex flex-col ${isFullScreen ? "fixed inset-0 h-screen z-[100] bg-white" : "h-[calc(100vh)] bg-[#f0f4f6]"}`} ref={containerRef}>
+    <div className={`flex flex-col ${isFullScreen ? "fixed inset-0 h-screen z-[100] overflow-hidden bg-white" : "min-h-screen bg-white"}`} ref={containerRef}>
       <SEO
         title={`${currentChapter?.name || 'Chapter View'} - ${lesson?.name || 'Agamas'}`}
         description={`Read ${currentChapter?.name} from ${lesson?.name}`}
       />
 
-      {/* Breadcrumb Bar */}
-      {!isFullScreen && (
-        <div className="sticky top-0 z-40 w-full bg-[#cd5c3d]">
-          <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1336px]">
-            <div className="hidden lg:flex items-center justify-between gap-3 py-2 min-h-[40px]">
-
-              {/* Breadcrumbs */}
-              <div className="flex-1 min-w-0 flex items-center">
-                <nav aria-label="Breadcrumb" className="m-0 p-0">
-                  <ol className="inline-flex flex-wrap items-center text-sm m-0 p-0 list-none text-white gap-0.5">
-                    <li className="inline-flex items-center flex-none">
-                      <Link to="/#chapters" className="hover:opacity-80 transition-colors whitespace-nowrap text-sm text-inherit">Reading Room</Link>
-                    </li>
-                    <li className="inline-flex items-center flex-none text-inherit gap-0.5">
-                      <ChevronRight className="w-3.5 h-3.5 text-inherit" />
-                      <span className="font-medium truncate text-sm text-inherit">{lesson?.name}</span>
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-
-              {/* Action Icons */}
-              <div className="flex-shrink-0 flex items-center gap-2">
-                <div className="flex items-center gap-1">
-                  <div className="relative flex group items-center justify-center">
-                    <button onClick={handleDownloadPdf} className="inline-flex items-center justify-center h-8 w-8 rounded-sm text-white hover:text-white hover:bg-white/10 transition-colors">
-                      <FileType className="w-5 h-5" />
-                    </button>
-                    <span className="absolute top-full mt-5 left-1/2 -translate-x-1/2 bg-[rgb(184,80,58)] text-white text-[13px] py-1.5 px-3 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50 font-sans">
-                      Download PDF
-                    </span>
-                  </div>
-
-
-                  <div className="relative flex group items-center justify-center">
-                    <button onClick={handleShareClick} className="inline-flex items-center justify-center h-8 w-8 rounded-sm text-white hover:text-white hover:bg-white/10 transition-colors">
-                      <Share2 className="w-5 h-5" />
-                    </button>
-                    <span className="absolute top-full mt-5 right-0 bg-[rgb(184,80,58)] text-white text-[13px] py-1.5 px-3 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50 font-sans">
-                      Share translation
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Mobile View */}
-            <div className="lg:hidden flex flex-col">
-              <div className="flex items-center justify-between gap-2 py-2.5">
-                <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="flex items-center justify-center text-white hover:bg-white/10 rounded p-2 transition-colors">
-                  <Menu className="w-5 h-5" />
-                </button>
-                <div className="flex items-center gap-1">
-                  <div className="relative flex group items-center justify-center">
-                    <button onClick={handleDownloadPdf} className="inline-flex items-center justify-center h-8 w-8 rounded-sm text-white hover:text-white hover:bg-white/10 transition-colors">
-                      <FileType className="w-5 h-5" />
-                    </button>
-                    <span className="absolute top-full mt-5 left-1/2 -translate-x-1/2 bg-[rgb(184,80,58)] text-white text-[13px] py-1.5 px-3 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50 font-sans">
-                      Download PDF
-                    </span>
-                  </div>
-
-
-                  <div className="relative flex group items-center justify-center">
-                    <button onClick={handleShareClick} className="inline-flex items-center justify-center h-8 w-8 rounded-sm text-white hover:text-white hover:bg-white/10 transition-colors">
-                      <Share2 className="w-5 h-5" />
-                    </button>
-                    <span className="absolute top-full mt-5 right-0 bg-[rgb(184,80,58)] text-white text-[13px] py-1.5 px-3 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50 font-sans">
-                      Share translation
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Mobile Breadcrumb Dropdown */}
-              {mobileMenuOpen && (
-                <div className="pb-3 px-2 border-t border-white/20 mt-1 pt-3 animate-in fade-in slide-in-from-top-2">
-                  <nav aria-label="Breadcrumb" className="m-0 p-0">
-                    <ol className="flex flex-wrap items-center text-sm m-0 p-0 list-none text-white gap-1.5">
-                      <li className="flex items-center flex-none">
-                        <Link to="/#chapters" className="hover:opacity-80 transition-colors whitespace-nowrap text-[13px] font-medium text-white/90">Reading Room</Link>
-                      </li>
-                      <li className="flex items-center flex-none text-white gap-1.5">
-                        <ChevronRight className="w-4 h-4 text-white/70" />
-                        <span className="font-medium truncate text-[13px] text-white">{lesson?.name}</span>
-                      </li>
-                    </ol>
-                  </nav>
-                </div>
-              )}
-            </div>
-
-          </div>
-        </div>
-      )}
 
       {/* Mobile TOC Drawer */}
       {!isFullScreen && showLeftPanel && (
@@ -1238,34 +1169,28 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
         </div>
       )}
 
-      {/* Full Screen Banner */}
-      {!isFullScreen && (
-        <div className="sticky z-30 w-full flex justify-center bg-[#f0f4f6]">
-          <div className="w-full max-w-[1336px] bg-[#f0f4f6]">
-            <button
-              onClick={() => setIsFullScreen(true)}
-              className="w-full flex items-center justify-center gap-2 py-1.5 text-xs text-[#155370]/70 cursor-pointer group"
-            >
-              <ChevronsUpDown className="w-3.5 h-3.5 text-[#155370]/70 group-hover:text-[#155370] transition-colors" />
-              <span className="font-medium group-hover:text-[#155370] transition-colors">Full Screen</span>
-            </button>
-          </div>
-        </div>
-      )}
 
-      <div className={`flex flex-1 min-h-0 w-full mx-auto max-w-[1336px] ${isFullScreen ? "" : "px-0 pb-0 lg:px-2 lg:pb-4 pt-0 bg-[#f0f4f6]"}`}>
-        <div className={`flex h-full w-full overflow-hidden ${isFullScreen ? "bg-white" : ""}`}>
-          <PanelGroup orientation="horizontal" id="agamas-reader-panels">
+      <div className={`flex flex-1 min-h-0 w-full mx-auto max-w-[1336px] ${isFullScreen ? "" : "px-0 pb-0 lg:px-2 lg:pb-4 pt-0 bg-white"}`}>
+        <div className={`flex h-full w-full ${isFullScreen ? "bg-white overflow-hidden" : ""}`}>
+          <PanelGroup orientation="horizontal" id="agamas-reader-panels" className={isFullScreen ? "" : "!overflow-visible"}>
 
             {/* LEFT PANEL */}
             {showLeftPanel && !isFullScreen && (
               <>
-                <Panel defaultSize="20%" minSize="15%" maxSize="40%" className="hidden md:flex flex-col bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                <Panel defaultSize="20%" minSize="15%" maxSize="40%" className="hidden md:flex flex-col bg-white border-gray-200 !overflow-visible sticky top-[80px] h-[calc(100vh-80px)] self-start">
                   <div className="flex flex-col h-full w-full">
-                    <div className="w-full border-b border-gray-200 h-12 flex items-stretch justify-center">
-                      <div className="text-[15px] text-[#555] font-medium tracking-wide border-b-2 border-[#cd5c3d] -mb-[1px] px-2 flex items-center justify-center">
+                    <div className="w-full border-b border-gray-200 h-[48px] shrink-0 flex items-center justify-between px-3">
+                      <button
+                        onClick={() => navigate(`/chapters/${lessonId}`)}
+                        className="p-1.5 text-gray-500 hover:text-[#cd5c3d] rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                        title="Back to Chapters"
+                      >
+                        <ArrowLeft className="w-4 h-4" />
+                      </button>
+                      <div className="text-[15px] text-[#555] font-medium tracking-wide border-b-2 border-[#cd5c3d] h-full px-2 flex items-center justify-center">
                         Table of Contents
                       </div>
+                      <div className="w-7" />
                     </div>
                     <div className="flex-1 overflow-y-auto bg-white pt-2">
                       <div className="px-2 pb-16 max-w-sm mx-auto">
@@ -1384,7 +1309,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
             )}
 
             {/* MAIN CONTENT PANEL */}
-            <Panel className={`flex flex-col h-full bg-white relative ${isFullScreen ? "" : "lg:border lg:border-gray-200 lg:rounded-xl lg:shadow-sm overflow-hidden"}`}>
+            <Panel className={`flex flex-col h-full bg-white relative ${isFullScreen ? "" : "overflow-hidden"}`}>
               {/* Sticky Toolbar */}
               {!isFullScreen && (
                 <div className="sticky top-0 w-full flex items-stretch justify-between px-1 sm:px-4 bg-white z-20 h-12 border-b border-gray-200">
@@ -1398,8 +1323,20 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                     </button>
                   </div>
 
-                  <div className="flex-1 min-w-0 overflow-x-auto tabs-mobile-scroll sm:overflow-visible mx-1 h-full">
-                    <div className="flex items-stretch sm:justify-center gap-2 sm:gap-4 px-1 sm:px-2 flex-nowrap w-max sm:w-full min-w-full h-full">
+                  <div
+                    onScroll={(e) => {
+                      if (e.currentTarget.scrollLeft > 4 && !hasScrolledTabs) {
+                        setHasScrolledTabs(true);
+                      }
+                    }}
+                    className="flex-1 min-w-0 overflow-x-auto tabs-mobile-scroll sm:overflow-visible mx-1 h-[49px] -mb-[1px] relative"
+                  >
+                    {!hasScrolledTabs && (
+                      <div className="sm:hidden absolute bottom-[1px] left-0 right-0 h-[3px] bg-gray-100 pointer-events-none z-20">
+                        <div className="h-full w-1/3 bg-gray-400 rounded-full" />
+                      </div>
+                    )}
+                    <div className="relative z-10 flex items-stretch sm:justify-center gap-2 sm:gap-4 px-1 sm:px-2 flex-nowrap w-max sm:w-full min-w-full h-full">
                       <button
                         onClick={() => {
                           setActiveTab("Front");
@@ -1456,7 +1393,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                                       setShowLangMenu(false);
                                       updateUrlParams({ view: null, l1: null, l2: null, lang: l.shortForm });
                                     }}
-                                    className={`w-full text-left px-4 py-2 text-sm transition-colors ${(viewMode === "none" && parallelLang === l.shortForm) ? "font-normal text-[#cd5c3d] bg-[#fdf3ec] cursor-pointer" : "font-normal text-gray-700 hover:bg-gray-50 hover:text-[#cd5c3d] cursor-pointer"}`}
+                                    className={`w-full text-left px-4 py-2 text-sm transition-colors ${(viewMode === "none" && (parallelLang || lang || "EN").trim().toUpperCase() === (l.shortForm || "").trim().toUpperCase()) ? "font-normal text-[#cd5c3d] bg-[#fdf3ec] cursor-pointer" : "font-normal text-gray-700 hover:bg-gray-50 hover:text-[#cd5c3d] cursor-pointer"}`}
                                   >
                                     {l.name}
                                   </button>
@@ -1596,10 +1533,34 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
                     <button
                       onClick={() => setIsSearchOpen(true)}
-                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors"
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
                       title="Search"
                     >
                       <Search className="w-5 h-5 stroke-1" />
+                    </button>
+
+                    <button
+                      onClick={handleDownloadPdf}
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                      title="Download PDF"
+                    >
+                      <FileType className="w-5 h-5 stroke-1" />
+                    </button>
+
+                    <button
+                      onClick={handleShareClick}
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                      title="Share"
+                    >
+                      <Share2 className="w-5 h-5 stroke-1" />
+                    </button>
+
+                    <button
+                      onClick={() => setIsFullScreen(true)}
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                      title="Full Screen"
+                    >
+                      <Maximize2 className="w-5 h-5 stroke-1" />
                     </button>
 
                   </div>
@@ -1674,19 +1635,28 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                 </>
               )}
 
-              <div id="main-scroll-container" className="flex-1 overflow-y-auto bg-white">
+              <div id="main-scroll-container" className={`flex-1 bg-white ${isFullScreen ? "overflow-y-auto" : ""}`}>
 
                 {/* Tabs are now in the sticky toolbar */}
 
-                {/* Main Reading Container - expands width when in dual side-by-side mode */}
-                <div className={`w-full mx-auto px-3 sm:px-6 pt-2 sm:pt-3 pb-8 md:pb-12 transition-all duration-300 ${activeTab === "Language" && viewMode === "dual"
-                  ? "max-w-[1240px]"
-                  : "max-w-[800px]"
-                  }`}>
-
-                  {/* Language 1 & Language 2 Selectors in Parallel Mode */}
-                  {activeTab === "Language" && (viewMode === "parallel" || viewMode === "dual") && (
-                    <div className={`flex flex-row items-center mb-6 sm:mb-8 w-full ${viewMode === "dual" ? "justify-between" : "justify-center sm:justify-end gap-1.5 sm:gap-3"}`}>
+                {/* Language 1 & Language 2 Selectors in Parallel / Dual Mode (aligned to full reader width) */}
+                {activeTab === "Language" && (viewMode === "parallel" || viewMode === "dual") && (
+                  <div className="w-full px-3 sm:px-6 pt-2 sm:pt-3 mb-2">
+                    <div className="flex justify-end mb-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setParallelLang(dualLang1);
+                          setViewMode("none");
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-gray-200 bg-white text-gray-500 hover:text-[#cd5c3d] hover:border-[#cd5c3d] transition-colors cursor-pointer"
+                        title={`Close ${viewMode === "dual" ? "Dual" : "Parallel"} Mode`}
+                      >
+                        <X className="w-3.5 h-3.5" />
+                        <span>Close {viewMode === "dual" ? "Dual" : "Parallel"}</span>
+                      </button>
+                    </div>
+                    <div className={`flex flex-row items-center w-full ${viewMode === "dual" ? "justify-between" : "justify-center sm:justify-end gap-1.5 sm:gap-3"}`}>
                       {/* Language 1 Dropdown */}
                       <div className="relative inline-flex items-center shrink-0" ref={l1MenuRef}>
                         <button
@@ -1779,7 +1749,14 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                         )}
                       </div>
                     </div>
-                  )}
+                  </div>
+                )}
+
+                {/* Main Reading Container - expands width when in dual side-by-side mode */}
+                <div className={`w-full mx-auto px-3 sm:px-6 pt-2 sm:pt-3 pb-8 md:pb-12 transition-all duration-300 ${activeTab === "Language" && viewMode === "dual"
+                  ? "max-w-[1240px]"
+                  : "max-w-[800px]"
+                  }`}>
 
                   {/* Language Tab Content */}
                   {activeTab === "Language" && (
@@ -1808,16 +1785,18 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                         } else {
                           setActiveTab("Source");
                         }
-                        const container = document.getElementById("main-scroll-container");
-                        if (container) {
-                          container.scrollTo({ top: 0, behavior: "smooth" });
+                        if (isFullScreen) {
+                          document.getElementById("main-scroll-container")?.scrollTo({ top: 0, behavior: "instant" });
+                        } else {
+                          window.scrollTo({ top: 0, behavior: "instant" });
                         }
                       }}
                       onReachBottom={() => {
                         setActiveTab(isSingleLanguageBook ? "Source" : "Language");
-                        const container = document.getElementById("main-scroll-container");
-                        if (container) {
-                          container.scrollTo({ top: 0, behavior: "smooth" });
+                        if (isFullScreen) {
+                          document.getElementById("main-scroll-container")?.scrollTo({ top: 0, behavior: "instant" });
+                        } else {
+                          window.scrollTo({ top: 0, behavior: "instant" });
                         }
                       }}
                     />
@@ -1891,6 +1870,42 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
           }, 500); // Give auth state a moment to settle
         }}
       />
+
+      {(activeTab === "Language" || activeTab === "Source") && !isFooterVisible && (
+        <div className="fixed bottom-24 right-6 z-40 flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (isFullScreen) {
+                document.getElementById("main-scroll-container")?.scrollTo({ top: 0, behavior: "instant" });
+              } else {
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }
+            }}
+            className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#001e2d] hover:text-[#cd5c3d] hover:border-[#cd5c3d] transition-colors cursor-pointer"
+            title="Go to Top"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById("main-scroll-container");
+              if (isFullScreen) {
+                el?.scrollTo({ top: el.scrollHeight, behavior: "instant" });
+              } else if (el) {
+                const rect = el.getBoundingClientRect();
+                const contentBottom = window.scrollY + rect.bottom - window.innerHeight;
+                window.scrollTo({ top: Math.max(0, contentBottom), behavior: "instant" });
+              }
+            }}
+            className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#001e2d] hover:text-[#cd5c3d] hover:border-[#cd5c3d] transition-colors cursor-pointer"
+            title="Go to End of Content"
+          >
+            <ArrowDown className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       <SearchOverlay
         isOpen={isSearchOpen}

@@ -2020,7 +2020,6 @@ html {
     .tabs-mobile-scroll {
       scrollbar-width: thin;
       scrollbar-color: #d1d5db transparent;
-      padding-bottom: 4px;
     }
     .tabs-mobile-scroll::-webkit-scrollbar {
       height: 4px;

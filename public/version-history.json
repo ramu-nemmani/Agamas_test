@@ -1,5 +1,33 @@
 [
     {
+        "version": "v1.6.2",
+        "type": "patch",
+        "date": "2026-12-04",
+        "changes": [
+            {
+                "category": "New Features & Enhancements",
+                "icon": "✨",
+                "items": [
+                    "Set Dual Mode as the default reading mode and added smooth transition to Language Dual Mode when clicking the book cover in the Front tab.",
+                    "Added a Close Dual / Close Parallel button above the language dropdowns to switch directly back to single-language (None) mode.",
+                    "Added floating Up and Down direct-navigation buttons in Language and Source tabs (hidden when the footer is visible).",
+                    "Added a Back button in the Table of Contents header and moved Download PDF, Share, and Full Screen buttons beside the Search icon."
+                ]
+            },
+            {
+                "category": "Improvements & UI Polish",
+                "icon": "🎨",
+                "items": [
+                    "Updated the Landing Page hero section with a compact sticky height, new webp hero background, and curved Reading Room overlay.",
+                    "Reduced Navbar vertical padding and applied #CD5C3D hover color across all desktop and mobile nav links.",
+                    "Switched ChapterView to single-page scrolling with a sticky Table of Contents and clean borderless white layout.",
+                    "Filtered language dropdowns to show single languages only and highlighted the active language in None mode.",
+                    "Added a mobile horizontal scroll indicator bar on the tabs bar and aligned the active tab underline flush with the bottom border."
+                ]
+            }
+        ]
+    },
+    {
         "version": "v1.6.1",
         "type": "patch",
         "date": "2026-11-25",

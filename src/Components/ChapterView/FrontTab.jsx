@@ -61,7 +61,7 @@ export default function FrontTab({ lesson, onReachBottom, onCoverClick }) {
 
   return (
     <div
-      className={`mt-20 mb-32 flex flex-col items-center justify-center text-center px-4 transition-all duration-300 ease-out ${
+      className={`mt-6 mb-24 flex flex-col items-center justify-center text-center px-4 transition-all duration-300 ease-out ${
         isTransitioning ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'
       }`}
     >

@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 import drLimImg from "../assets/dr_lim.webp";
 import drRajeshImg from "../assets/dr_savera.webp";
 import bgTrain from "../assets/bg_train.webp";
-import heroImg from "../assets/herobg.webp";
+import heroImg from "../assets/herobg-new.webp";
 import floralImg from "../assets/floral.webp";
 import wisdomImg from "../assets/wisdom.webp";
 
@@ -156,7 +156,7 @@ export default function LandingPage() {
             />
 
             {/* ── 1. HERO SECTION ── */}
-            <section className="sticky top-[76px] z-0 min-h-[calc(100dvh-76px)] lg:h-[calc(100dvh-76px)] flex flex-col justify-between bg-white text-white overflow-hidden">
+            <section className="sticky top-[60px] z-0 min-h-[420px] lg:h-[460px] flex flex-col justify-between bg-white text-white overflow-hidden">
                 {/* Background Image with Overlay */}
                 <div className="absolute inset-0 z-0">
                     <img
@@ -168,7 +168,7 @@ export default function LandingPage() {
                 </div>
 
                 {/* Hero Top Title Content */}
-                <div className="relative z-10 mx-auto max-w-[1360px] w-full flex-1 flex flex-col justify-end pb-6 pt-16 px-4 sm:px-6 lg:px-8">
+                <div className="relative z-10 mx-auto max-w-[1360px] w-full flex-1 flex flex-col justify-center pb-16 pt-8 px-4 sm:px-6 lg:px-8">
                     <motion.div
                         initial="hidden"
                         animate="visible"
@@ -191,10 +191,11 @@ export default function LandingPage() {
                         <motion.h2
                             variants={fadeInUp}
                             custom={2.2}
-                            className="mt-4 text-left"
+                            className="mt-3 text-left"
                             style={{
-                                fontSize: "clamp(44px, 8.5vw, 62px)",
-                                color: "RGB(238, 229, 218)",
+                                fontFamily: "'PP Fragment Glare Regular', 'Playfair Display', Georgia, serif",
+                                fontSize: "clamp(40px, 8.5vw, 62px)",
+                                color: "#EEE5DA",
                                 fontStyle: "italic",
                                 fontWeight: "400",
                                 lineHeight: "1.1",
@@ -204,99 +205,12 @@ export default function LandingPage() {
                         </motion.h2>
                     </motion.div>
                 </div>
-
-                {/* Hero Bottom Content (Three-Column Strip) */}
-                <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8 pb-4">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.8, duration: 0.8 }}
-                        className="border-t border-white"
-                    >
-                        <div className="flex w-full flex-col md:flex-row">
-                            {/* What You'll Learn */}
-                            <div className="flex min-w-0 flex-1 flex-col pt-3 pb-3 md:pt-5 md:pb-7 text-left">
-                                <h3
-                                    className="m-0"
-                                    style={{
-                                        fontFamily: "'PP Fragment Glare Regular', 'Playfair Display', Georgia, serif",
-                                        fontStyle: "italic",
-                                        color: "#eee5da",
-                                        fontSize: "clamp(1.188rem, 1.077rem + 0.469vw, 1.5rem)",
-                                        lineHeight: "1.4",
-                                        fontWeight: "normal",
-                                    }}
-                                >
-                                    What You’ll Learn
-                                </h3>
-                                <a href="#chapters" onClick={(e) => {
-                                    e.preventDefault();
-                                    const section = document.getElementById("chapters");
-                                    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-                                    window.history.pushState(null, "", "#chapters");
-                                }} className="mt-0.5 inline-block w-fit font-sans text-[16px] text-white underline decoration-white underline-offset-4 transition-colors duration-200 hover:text-white">
-                                    Learn More
-                                </a>
-                            </div>
-
-                            {/* What You'll Gain */}
-                            <div className="relative flex min-w-0 flex-1 flex-col pt-3 pb-3 md:pt-5 md:pb-7 md:pl-6 text-left before:absolute before:left-0 before:top-0 before:h-px before:w-full md:before:h-[94px] md:before:w-px before:bg-white before:content-['']">
-                                <h3
-                                    className="m-0"
-                                    style={{
-                                        fontFamily: "'PP Fragment Glare Regular', 'Playfair Display', Georgia, serif",
-                                        fontStyle: "italic",
-                                        color: "#eee5da",
-                                        fontSize: "clamp(1.188rem, 1.077rem + 0.469vw, 1.5rem)",
-                                        lineHeight: "1.4",
-                                        fontWeight: "normal",
-                                    }}
-                                >
-                                    What You’ll Gain
-                                </h3>
-                                <a href="#chapters" onClick={(e) => {
-                                    e.preventDefault();
-                                    const section = document.getElementById("chapters");
-                                    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-                                    window.history.pushState(null, "", "#chapters");
-                                }} className="mt-0.5 inline-block w-fit font-sans text-[16px] text-white underline decoration-white underline-offset-4 transition-colors duration-200 hover:text-white">
-                                    Learn More
-                                </a>
-                            </div>
-
-                            {/* Who Should Attend */}
-                            <div className="relative flex min-w-0 flex-1 flex-col pt-3 pb-3 md:pt-5 md:pb-7 md:pl-6 text-left before:absolute before:left-0 before:top-0 before:h-px before:w-full md:before:h-[94px] md:before:w-px before:bg-white before:content-['']">
-                                <h3
-                                    className="m-0"
-                                    style={{
-                                        fontFamily: "'PP Fragment Glare Regular', 'Playfair Display', Georgia, serif",
-                                        fontStyle: "italic",
-                                        color: "#eee5da",
-                                        fontSize: "clamp(1.188rem, 1.077rem + 0.469vw, 1.5rem)",
-                                        lineHeight: "1.4",
-                                        fontWeight: "normal",
-                                    }}
-                                >
-                                    Who Should Attend?
-                                </h3>
-                                <a href="#leadership" onClick={(e) => {
-                                    e.preventDefault();
-                                    const section = document.getElementById("leadership");
-                                    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-                                    window.history.pushState(null, "", "#leadership");
-                                }} className="mt-0.5 inline-block w-fit font-sans text-[16px] text-white underline decoration-white underline-offset-4 transition-colors duration-200 hover:text-white">
-                                    Learn More
-                                </a>
-                            </div>
-                        </div>
-                    </motion.div>
-                </div>
             </section>
 
 
 
             {/* ── MAIN CONTENT CARD OVERLAY ───────────────────────────────────────────── */}
-            <main className="relative z-10 bg-[#f3ede5] rounded-t-[32px] md:rounded-t-[48px] border-t border-[#001e2d]/5">
+            <main className="relative z-10 -mt-8 md:-mt-12 bg-[#f3ede5] rounded-t-[32px] md:rounded-t-[48px] border-t border-[#001e2d]/5">
 
                 {/* ── LESSONS ──────────────────────────────────────────────────── */}
                 <section id="chapters" className="py-8 md:py-12 text-[#001e2d]">

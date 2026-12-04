@@ -9,9 +9,9 @@ function MobileDropdown({ link, isActive, handleHashLinkClick, setMenuOpen }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div>
-      <button 
+      <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-medium text-[#5F6F87] hover:bg-slate-200/40 hover:text-[#111B33] rounded-lg transition"
+        className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-medium text-[#5F6F87] hover:bg-slate-200/40 hover:text-[#CD5C3D] rounded-lg transition"
       >
         {link.label}
         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
@@ -27,9 +27,8 @@ function MobileDropdown({ link, isActive, handleHashLinkClick, setMenuOpen }) {
                 e.preventDefault();
                 handleHashLinkClick(subItem.to);
               } : () => setMenuOpen(false)}
-              className={`block px-4 py-2 text-sm font-medium rounded-lg transition ${
-                isActive(subItem.to) ? "text-[#111B33] bg-slate-200/40" : "text-[#5F6F87] hover:bg-slate-200/40 hover:text-[#111B33]"
-              }`}
+              className={`block px-4 py-2 text-sm font-medium rounded-lg transition ${isActive(subItem.to) ? "text-[#111B33] bg-slate-200/40" : "text-[#5F6F87] hover:bg-slate-200/40 hover:text-[#CD5C3D]"
+                }`}
             >
               {subItem.label}
             </Link>
@@ -54,13 +53,13 @@ function Navbar() {
     { label: "Tutorials", to: "/tutorials" },
     { label: "Videos", to: "/video" },
     { label: "Features", to: "/features" },
-    { 
-      label: "About", 
+    {
+      label: "About",
       dropdown: [
         { label: "About Us", to: "/about-us" },
         { label: "Vision & Mission", to: "/#vision-mission" },
         { label: "Leadership", to: "/#leadership" }
-      ] 
+      ]
     },
     { label: "Contact Us", to: "/contact-us" },
   ];
@@ -86,13 +85,13 @@ function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-[60] transition-all duration-300 border-b border-transparent bg-[#f3ede5] py-3">
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-[60] transition-all duration-300 border-b border-transparent bg-[#f3ede5] py-1.5">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
 
         {/* Logo */}
         <div className="flex items-center gap-3 cursor-pointer">
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-3 flex-shrink-0 group"
           >
@@ -115,11 +114,10 @@ function Navbar() {
               link.dropdown ? (
                 <div key={link.label} className="relative group">
                   <button
-                    className={`nav-link flex items-center gap-1 focus:outline-none cursor-pointer font-serif-display transition-colors duration-200 ${
-                      link.dropdown.some(d => isActive(d.to))
-                        ? "text-[#cd5c3d]"
-                        : "text-[#5D554D] hover:text-[#cd5c3d]"
-                    }`}
+                    className={`nav-link flex items-center gap-1 focus:outline-none cursor-pointer font-serif-display transition-colors duration-200 ${link.dropdown.some(d => isActive(d.to))
+                      ? "text-[#cd5c3d]"
+                      : "text-[#5D554D] hover:text-[#cd5c3d]"
+                      }`}
                   >
                     {link.label}
                     <ChevronDown className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-200" />
@@ -134,11 +132,10 @@ function Navbar() {
                           e.preventDefault();
                           handleHashLinkClick(subItem.to);
                         } : undefined}
-                        className={`px-4 py-2 text-sm font-medium transition ${
-                          isActive(subItem.to)
-                            ? "text-[#cd5c3d] bg-amber-500/10"
-                            : "text-[#5D554D] hover:bg-amber-500/10 hover:text-[#cd5c3d]"
-                        }`}
+                        className={`px-4 py-2 text-sm font-medium transition ${isActive(subItem.to)
+                          ? "text-[#cd5c3d] bg-amber-500/10"
+                          : "text-[#5D554D] hover:bg-amber-500/10 hover:text-[#cd5c3d]"
+                          }`}
                       >
                         {subItem.label}
                       </Link>
@@ -153,11 +150,10 @@ function Navbar() {
                     e.preventDefault();
                     handleHashLinkClick(link.to);
                   } : undefined}
-                  className={`nav-link font-serif-display transition-colors duration-200 ${
-                    (link.to === "/#chapters" && location.pathname === "/" && location.hash === "#chapters") || (link.to !== "/#chapters" && isActive(link.to))
-                      ? "text-[#cd5c3d]"
-                      : "text-[#5D554D] hover:text-[#cd5c3d]"
-                  }`}
+                  className={`nav-link font-serif-display transition-colors duration-200 ${(link.to === "/#chapters" && location.pathname === "/" && location.hash === "#chapters") || (link.to !== "/#chapters" && isActive(link.to))
+                    ? "text-[#cd5c3d]"
+                    : "text-[#5D554D] hover:text-[#cd5c3d]"
+                    }`}
                 >
                   {link.label}
                 </Link>
@@ -251,19 +247,19 @@ function Navbar() {
       {/* Mobile Menu Dropdown */}
       {menuOpen && (
         <>
-          <div 
-            className="md:hidden absolute top-full left-0 right-0 h-[100vh] z-20 bg-black/10 backdrop-blur-sm" 
+          <div
+            className="md:hidden absolute top-full left-0 right-0 h-[100vh] z-20 bg-black/10 backdrop-blur-sm"
             onClick={() => setMenuOpen(false)}
           ></div>
           <div className="md:hidden absolute left-0 right-0 top-full border-b border-[#E9E4DA] bg-[#FFFFFF] shadow-lg z-30">
             <nav className="flex flex-col px-4 py-4 space-y-2">
               {navLinks.map((link) => (
                 link.dropdown ? (
-                  <MobileDropdown 
-                    key={link.label} 
-                    link={link} 
-                    isActive={isActive} 
-                    handleHashLinkClick={handleHashLinkClick} 
+                  <MobileDropdown
+                    key={link.label}
+                    link={link}
+                    isActive={isActive}
+                    handleHashLinkClick={handleHashLinkClick}
                     setMenuOpen={setMenuOpen}
                   />
                 ) : (
@@ -275,11 +271,10 @@ function Navbar() {
                       e.preventDefault();
                       handleHashLinkClick(link.to);
                     } : () => setMenuOpen(false)}
-                    className={`block px-4 py-2.5 text-sm font-medium rounded-lg transition ${
-                      (link.to === "/#chapters" && location.pathname === "/" && location.hash === "#chapters") || (link.to !== "/#chapters" && isActive(link.to))
-                        ? "text-[#111B33] bg-slate-200/40"
-                        : "text-[#5F6F87] hover:bg-slate-200/40 hover:text-[#111B33]"
-                    }`}
+                    className={`block px-4 py-2.5 text-sm font-medium rounded-lg transition ${(link.to === "/#chapters" && location.pathname === "/" && location.hash === "#chapters") || (link.to !== "/#chapters" && isActive(link.to))
+                      ? "text-[#111B33] bg-slate-200/40"
+                      : "text-[#5F6F87] hover:bg-slate-200/40 hover:text-[#CD5C3D]"
+                      }`}
                   >
                     {link.label}
                   </Link>
