@@ -175,8 +175,12 @@ export default function Categories() {
   });
 
   const filteredLanguages = React.useMemo(() => {
-    if (usedLanguages.length === 0) return languages;
-    return languages.filter(l => usedLanguages.includes(l.id));
+    const base = usedLanguages.length === 0 ? languages : languages.filter(l => usedLanguages.includes(l.id));
+    return base.filter((l) => {
+      const sf = (l.shortForm || "").trim();
+      const nm = (l.name || "").trim();
+      return !sf.includes("-") && !/\bto\b/i.test(nm);
+    });
   }, [languages, usedLanguages]);
 
   useEffect(() => {
