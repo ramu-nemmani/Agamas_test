@@ -481,22 +481,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
     if (activeTab === "Translation") {
       targetLangKey = "EN";
     } else if (activeTab === "Language") {
-      targetLangKey = parallelLang.includes("-") ? parallelLang : `${parallelLang}-EN`;
-      const keysToTry = [];
-      if (parallelLang.includes("-")) {
-        keysToTry.push(parallelLang);
-      } else {
-        keysToTry.push(`${parallelLang}-EN`);
-        keysToTry.push(`EN-${parallelLang}`);
-      }
-
-      for (const key of keysToTry) {
-        const id = langMap[key];
-        if (id && visibleChapter?.pdfLink?.[id]) {
-          targetLangKey = key;
-          break;
-        }
-      }
+      targetLangKey = parallelLang;
     } else if (activeTab === "Source") {
       targetLangKey = "CN";
     }
@@ -1357,7 +1342,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                             onClick={() => {
                               setActiveTab("Language");
                               // Default to English if no language is selected or if parallelLang is not English
-                              if (!parallelLang || parallelLang === "CN" || parallelLang === "CN-EN") {
+                              if (!parallelLang || parallelLang === "CN-EN") {
                                 const hasEn = chapterAvailableLangs.some(l => l.shortForm === "EN");
                                 if (hasEn) setParallelLang("EN");
                               }
