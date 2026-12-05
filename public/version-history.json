@@ -24,6 +24,14 @@
                     "Filtered language dropdowns in both the All Chapters page and ChapterView to show single languages only, and highlighted the active language in None mode.",
                     "Added a mobile horizontal scroll indicator bar on the tabs bar and aligned the active tab underline flush with the bottom border."
                 ]
+            },
+            {
+                "category": "Bug Fixes",
+                "icon": "🐛",
+                "items": [
+                    "Updated PDF download in the Language tab to check the selected single language directly instead of falling back to combined language PDFs.",
+                    "Preserved Chinese language selection in None mode when opening the Language tab dropdown."
+                ]
             }
         ]
     },
