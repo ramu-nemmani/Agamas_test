@@ -18,6 +18,7 @@ import LanguageTab from "./LanguageTab";
 import TranslationTab from "./TranslationTab";
 import SourceTab from "./SourceTab";
 import ToastMSG from "../UI/ToastMSG";
+import { generateChapterPdfBlob } from "../../utils/pdfGenerator";
 import SearchOverlay from "../Search/SearchOverlay";
 export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setIsFullScreen: globalSetIsFullScreen }) {
   const { lessonId, chapterId } = useParams();
@@ -77,6 +78,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
   const [isStopScroll, setIsStopScroll] = useState(true);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [hasScrolledTabs, setHasScrolledTabs] = useState(false);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const [langMenuPos, setLangMenuPos] = useState({ top: 0, left: 0 });
 
   const containerRef = useRef(null);
@@ -477,39 +479,124 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
       return;
     }
 
-    let targetLangKey = lang;
-    if (activeTab === "Translation") {
-      targetLangKey = "EN";
-    } else if (activeTab === "Language") {
-      targetLangKey = parallelLang;
-    } else if (activeTab === "Source") {
-      targetLangKey = "CN";
-    }
+    setIsDownloadingPdf(true);
+    try {
+      const stripHtml = (html) => {
+        if (!html) return "";
+        const withBr = String(html).replace(/<br\s*\/?>/gi, "%%BR%%");
+        const docEl = new DOMParser().parseFromString(withBr, "text/html");
+        const blocks = Array.from(docEl.body.querySelectorAll("p, div, li, h1, h2, h3, h4"));
+        const normalizeBlock = (text) =>
+          (text || "")
+            .replace(/\s+/g, " ")
+            .replace(/\s*%%BR%%\s*/g, "\n")
+            .trim();
+        if (blocks.length > 0) {
+          return blocks
+            .map((el) => normalizeBlock(el.textContent))
+            .filter(Boolean)
+            .join("\n\n");
+        }
+        return normalizeBlock(docEl.body.textContent);
+      };
 
-    const langId = langMap[targetLangKey];
-    const pdfUrl = visibleChapter?.pdfLink?.[langId];
-    if (pdfUrl) {
-      window.open(pdfUrl, '_blank');
+      const fetchPostsForCode = async (code) => {
+        const lid = langMap[code] || langMap[code?.toUpperCase()];
+        if (!lid) return [];
+        const q = query(
+          collection(db, "posts"),
+          where("chapterId", "==", visibleChapter.id),
+          where("language", "==", lid),
+          orderBy("position")
+        );
+        const snap = await getDocs(q);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      };
 
-      const currentUser = auth.currentUser || user;
-      if (currentUser) {
-        try {
-          await addDoc(collection(db, "downloads"), {
+      const isDualOrParallel = activeTab === "Language" && (viewMode === "dual" || viewMode === "parallel");
+      const primaryCode =
+        activeTab === "Source"
+          ? "CN"
+          : activeTab === "Front" || activeTab === "Translation"
+            ? "EN"
+            : isDualOrParallel
+              ? dualLang1 || "EN"
+              : parallelLang || "EN";
+      const parallelCode = isDualOrParallel ? dualLang2 : null;
+
+      const [primaryPosts, parallelPosts] = await Promise.all([
+        fetchPostsForCode(primaryCode),
+        parallelCode ? fetchPostsForCode(parallelCode) : Promise.resolve([]),
+      ]);
+
+      const maxLen = Math.max(primaryPosts.length, parallelPosts.length);
+      if (maxLen === 0) {
+        ToastMSG("info", "No content available to download for this chapter.");
+        return;
+      }
+
+      const verses = Array.from({ length: maxLen }, (_, idx) => {
+        const p1 = primaryPosts[idx];
+        const p2 = parallelPosts[idx];
+        return {
+          engTitle: p1?.post_title || "",
+          engText: stripHtml(p1?.post_content || ""),
+          hinTitle: p2?.post_title || "",
+          hinText: stripHtml(p2?.post_content || ""),
+        };
+      });
+
+      const chapterIndex = chapters.findIndex((c) => c.id === visibleChapter.id);
+      const chapterNum = visibleChapter.position ?? (chapterIndex >= 0 ? chapterIndex + 1 : 1);
+      const eyebrowLabel = chapters.length > 1 ? `CHAPTER ${chapterNum}` : "CHAPTER";
+      const chapterTitle = chapters.length > 1 ? (visibleChapter.name || "") : "";
+
+      const pdfBlob = await generateChapterPdfBlob({
+        sutraName: lesson?.name || "",
+        chapterTitle,
+        eyebrowLabel,
+        verses,
+        primaryLang: "engText",
+        parallelLang: parallelCode ? "hinText" : null,
+        primaryTitleLang: "engTitle",
+        parallelTitleLang: parallelCode ? "hinTitle" : null,
+        fontSize: Number(fontSize) || 16,
+      });
+
+      const url = URL.createObjectURL(pdfBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${visibleChapter.name || "Chapter"}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      // Non-blocking background tracking (isolated so it never triggers PDF error toast)
+      Promise.resolve()
+        .then(() => {
+          const storageRef = ref(storage, `generated_pdfs/${currentUser.uid}/${visibleChapter.id}_${Date.now()}.pdf`);
+          return uploadBytes(storageRef, pdfBlob);
+        })
+        .then((snap) => getDownloadURL(snap.ref))
+        .then((downloadUrl) =>
+          addDoc(collection(db, "downloads"), {
             userId: currentUser.uid,
-            lessonId: lessonId,
+            lessonId,
             lessonName: lesson?.name || "",
             chapterId: visibleChapter.id,
-            chapterName: visibleChapter?.name || "",
-            language: targetLangKey,
-            pdfLink: pdfUrl,
-            timestamp: new Date().toISOString()
-          });
-        } catch (err) {
-          console.error("Error tracking download:", err);
-        }
-      }
-    } else {
-      ToastMSG("error", `PDF not available for this chapter in ${targetLangKey}.`);
+            chapterName: visibleChapter.name || "",
+            language: parallelCode ? `${primaryCode}-${parallelCode}` : primaryCode,
+            pdfLink: downloadUrl,
+            timestamp: new Date().toISOString(),
+          })
+        )
+        .catch((err) => console.error("Background PDF tracking error:", err));
+    } catch (error) {
+      console.error("PDF generation error:", error);
+      ToastMSG("error", "Failed to generate PDF.");
+    } finally {
+      setIsDownloadingPdf(false);
     }
   };
 
