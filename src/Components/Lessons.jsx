@@ -18,7 +18,7 @@ function Lessons() {
       setLoading(true);
       const q = query(collection(db, "lessons"), orderBy("position"));
       const snapshot = await getDocs(q);
-      
+
       const initialLessons = snapshot.docs.map((docSnap) => ({
         id: docSnap.id,
         ...docSnap.data(),
@@ -76,8 +76,8 @@ function Lessons() {
 
 
   return (
-    <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-16" id="chapters">
-      
+    <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12" id="chapters">
+
 
 
       <div className="mb-12 max-w-2xl">
@@ -88,8 +88,8 @@ function Lessons() {
           All Sacred <span style={{ fontStyle: 'italic', color: '#cd5c3d' }}>Sutras</span>
         </h2>
         <p className="section-description">
-              A carefully preserved library of e-books. Click on the read button of any book below to explore the chapters.
-            </p>
+          A carefully preserved library of e-books. Click on the read button of any book below to explore the chapters.
+        </p>
       </div>
 
       <div className="border-b border-[#e8e0d8] mb-12" />
