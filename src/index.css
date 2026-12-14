@@ -50,6 +50,27 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Editorial Library Design Tokens */
+  --color-cream: #FAF8F3;
+  --color-alabaster: #F4EFE6;
+  --color-ink: #141413;
+  --color-muted: #57544D;
+  --color-hairline: #E6E1D6;
+  --color-terracotta: #C95224;
+  --color-terracottaDark: #A84119;
+  --color-emeraldDeep: #133A2E;
+  --color-indigoNight: #162038;
+  --color-marigold: #F6E5BE;
+  --color-warmGold: #E8BA6E;
+  --color-mistSage: #DCECE3;
+  --color-sageBand: #EBF2EE;
+  --color-blushClay: #F7E0D6;
+  --color-paleSky: #E5EEF5;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-zh: "Noto Serif SC", "Songti SC", "SimSun", serif;
 }
 
 :root {
