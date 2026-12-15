@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { collection, getDocs, limit, orderBy, query, where } from "firebase/firestore";
 import { ArrowRight, BookOpen, Globe, Play, Plus, Sparkles } from "lucide-react";
 import { db, dbVideos } from "../firebase";
 import SEO from "./SEO";
+import { scrollToSectionById } from "../utils/scrollToSection";
 import BookCover from "./common/BookCover";
 import drLimImg from "../assets/dr_lim.webp";
 import drRajeshImg from "../assets/dr_savera.webp";
@@ -11,6 +12,30 @@ import bgTrain from "../assets/bg_train.webp";
 import heroImg from "../assets/herobg-new.webp";
 import floralImg from "../assets/floral.webp";
 import wisdomImg from "../assets/wisdom.webp";
+import talk1Thumb from "../assets/talk1-thumb.jpg";
+import talk2Thumb from "../assets/talk2-thumb.jpg";
+import talk3Thumb from "../assets/talk3-thumb.jpg";
+import journeyHeritageImg from "../assets/journey-heritage.jpg";
+import journeyMindfulnessImg from "../assets/journey-mindfulness.jpg";
+import journeyTranslationImg from "../assets/journey-translation.jpg";
+import journeyModernStudyImg from "../assets/journey-modern-study.jpg";
+import bentoLearnImg from "../assets/bento-learn.jpg";
+import bentoGainImg from "../assets/bento-gain.jpg";
+import bentoForImg from "../assets/bento-for.jpg";
+import hero1Img from "../assets/hero-1.jpg";
+import hero2Img from "../assets/hero-2.jpg";
+import hero3Img from "../assets/hero-3.jpg";
+
+const formatDuration = (duration) => {
+  if (!duration) return "";
+  const num = Number(duration);
+  if (!Number.isNaN(num) && num >= 0) {
+    const mins = Math.floor(num / 60);
+    const secs = Math.floor(num % 60);
+    return `${mins}:${String(secs).padStart(2, "0")}`;
+  }
+  return String(duration);
+};
 
 const bentoDoors = [
   {
@@ -219,6 +244,7 @@ const interactiveChapters = [
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [lessons, setLessons] = useState([]);
   const [lessonsLoading, setLessonsLoading] = useState(true);
   const [talks, setTalks] = useState([]);
@@ -333,11 +359,25 @@ export default function LandingPage() {
     };
   }, []);
 
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+  const lastScrolledHashRef = useRef("");
+
+  useEffect(() => {
+    if (!location.hash) {
+      lastScrolledHashRef.current = "";
+      return;
     }
+    const id = location.hash.replace("#", "");
+    if (lastScrolledHashRef.current === id) return;
+    lastScrolledHashRef.current = id;
+
+    const frame = requestAnimationFrame(() => {
+      scrollToSectionById(id, "smooth");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.hash]);
+
+  const scrollToSection = (id) => {
+    scrollToSectionById(id);
   };
 
   return (
@@ -402,7 +442,7 @@ export default function LandingPage() {
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigoNight" />
-                Parallel EN &amp; Classical 中文
+                Dual EN &amp; Classical 中文
               </span>
             </div>
           </div>
@@ -413,7 +453,7 @@ export default function LandingPage() {
               <div className="col-span-7 space-y-4">
                 <div className="rounded-2xl overflow-hidden border border-hairline shadow-md aspect-[4/5] bg-alabaster">
                   <img
-                    src={heroImg}
+                    src={hero1Img}
                     alt="The Agamas Sanctuary"
                     className="w-full h-full object-cover"
                   />
@@ -422,14 +462,14 @@ export default function LandingPage() {
               <div className="col-span-5 space-y-4">
                 <div className="rounded-2xl overflow-hidden border border-hairline shadow-sm aspect-square bg-alabaster">
                   <img
-                    src={wisdomImg}
+                    src={hero2Img}
                     alt="Sacred Wisdom"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="rounded-2xl overflow-hidden border border-hairline shadow-sm aspect-[4/3] bg-alabaster">
                   <img
-                    src={floralImg}
+                    src={hero3Img}
                     alt="Contemplative Offering"
                     className="w-full h-full object-cover"
                   />
@@ -443,7 +483,7 @@ export default function LandingPage() {
                 Open Digital Sanctuary
               </p>
               <p className="text-sm font-medium leading-snug text-cream">
-                100% Free Access · Chapter-by-Chapter · Parallel EN / 中文
+                100% Free Access · Chapter-by-Chapter · Dual Mode EN / 中文
               </p>
             </div>
           </div>
@@ -476,7 +516,7 @@ export default function LandingPage() {
               <div>
                 <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-terracottaDark/40">
                   <img
-                    src={heroImg}
+                    src={bentoLearnImg}
                     alt="Warm sunlit pages of a classical book"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -505,7 +545,7 @@ export default function LandingPage() {
               <div>
                 <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-black/20">
                   <img
-                    src={wisdomImg}
+                    src={bentoGainImg}
                     alt="Calm nature and morning sunlight for reflection"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -534,7 +574,7 @@ export default function LandingPage() {
               <div>
                 <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-black/20">
                   <img
-                    src={floralImg}
+                    src={bentoForImg}
                     alt="Quiet desk with journal and books for study"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -965,24 +1005,25 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
-                img: heroImg,
+                img: journeyHeritageImg,
                 num: "01 · Heritage",
                 text: "Preserving centuries-old discourses with scholarly care.",
               },
               {
-                img: wisdomImg,
+                img: journeyMindfulnessImg,
                 num: "02 · Mindfulness",
                 text: "Simple, steady practices for breath and awareness.",
               },
               {
-                img: floralImg,
-                num: "03 · Translation",
+                img: journeyTranslationImg,
+                num: "03 · Translnpm run ation",
                 text: "Classical Chinese rendered faithfully into living English.",
               },
               {
-                img: bgTrain,
+                img: journeyModernStudyImg,
                 num: "04 · Modern Study",
                 text: "Built for peaceful reading on any phone, tablet, or desk.",
+                imgClass: "object-[70%_center]",
               },
             ].map((item) => (
               <figure key={item.num} className="group">
@@ -990,7 +1031,7 @@ export default function LandingPage() {
                   <img
                     src={item.img}
                     alt={item.num}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={`w-full h-full object-cover ${item.imgClass || "object-center"} transition-transform duration-700 group-hover:scale-105`}
                   />
                 </div>
                 <figcaption>
@@ -1137,9 +1178,9 @@ export default function LandingPage() {
                   className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden group hover:border-warmGold/50 transition-all flex flex-col justify-between cursor-pointer"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] overflow-hidden bg-black/30">
+                    <div className="relative aspect-video overflow-hidden bg-black/30">
                       <img
-                        src={thumbnailImg}
+                        src={[talk1Thumb, talk2Thumb, talk3Thumb][idx] || thumbnailImg}
                         alt={title || "Video discourse"}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
@@ -1150,7 +1191,7 @@ export default function LandingPage() {
                       </div>
                       {duration && (
                         <span className="absolute bottom-3 right-3 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-black/65 text-white">
-                          {duration}
+                          {formatDuration(duration)}
                         </span>
                       )}
                     </div>

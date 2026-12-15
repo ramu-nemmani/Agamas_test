@@ -4,6 +4,7 @@ import logo from "../assets/favicon.webp";
 import { useAuth } from "../context/AuthContext";
 import AuthModal from "./AuthModal";
 import { ChevronDown, Video } from "lucide-react";
+import { scrollToSectionById } from "../utils/scrollToSection";
 
 function MobileDropdown({ link, isActive, handleHashLinkClick, setMenuOpen }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -64,15 +65,12 @@ function Navbar() {
   };
 
   const handleHashLinkClick = (path) => {
+    const sectionId = path.substring(2); // strip "/#"
     if (location.pathname === "/") {
-      const sectionId = path.substring(2); // strip "/#"
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      window.location.hash = sectionId;
+      scrollToSectionById(sectionId);
+      window.history.replaceState(null, "", `/#${sectionId}`);
     } else {
-      navigate({ pathname: "/", hash: path.substring(1) });
+      navigate({ pathname: "/", hash: `#${sectionId}` });
     }
   };
 

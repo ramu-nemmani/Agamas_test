@@ -49,8 +49,8 @@ export default function VersionHistory() {
 
                 {/* Back */}
                 <button
-                    onClick={() => navigate(-1)}
-                    className="flex items-center gap-1.5 text-sm text-black hover:text-[#cd5c3d] transition-colors mb-8"
+                    onClick={() => navigate("/")}
+                    className="flex items-center gap-1.5 text-sm text-black hover:text-[#cd5c3d] transition-colors mb-8 cursor-pointer"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back
