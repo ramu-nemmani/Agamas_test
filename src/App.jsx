@@ -13,6 +13,13 @@ import { ToastContainer } from "react-toastify";
 const App = () => {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0);
     }

@@ -2079,3 +2079,305 @@ html {
     transition: background-color 5000s ease-in-out 0s;
   }
 }
+
+/* ==========================================================================
+   Hero Sanctuary Choreography, Ambient Dust, & Micro-interactions
+   ========================================================================== */
+:root {
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 73px;
+}
+
+@media (min-width: 1024px) {
+  .hero-viewport-fit,
+  .wtb-viewport-fit,
+  .library-viewport-fit {
+    min-height: calc(100svh - var(--nav-height));
+    max-height: calc(100svh - var(--nav-height));
+  }
+}
+
+/* 3D Book Object */
+.book-3d-scene {
+  perspective: 1200px;
+}
+
+.book-3d-object {
+  transform-style: preserve-3d;
+  transform: rotateY(-18deg) rotateX(4deg);
+  transition: transform 700ms var(--hero-ease);
+  will-change: transform;
+}
+
+.book-3d-cover {
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform 700ms var(--hero-ease);
+  backface-visibility: hidden;
+}
+
+.group:hover .book-3d-object,
+.group:focus-visible .book-3d-object {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-8px);
+}
+
+.group:hover .book-3d-cover,
+.group:focus-visible .book-3d-cover {
+  transform: rotateY(-25deg);
+}
+
+.book-3d-pages {
+  background: repeating-linear-gradient(
+    to right,
+    #faf6ee 0px,
+    #faf6ee 2px,
+    #e8e0d0 2px,
+    #e8e0d0 3px
+  );
+}
+
+@keyframes bookIdleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.book-idle-float {
+  animation: bookIdleFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes wtbKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.wtb-ken-burns {
+  animation: wtbKenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroKenBurns {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes heroUnderlineDraw {
+  from {
+    stroke-dashoffset: 300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-underline-draw {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: heroUnderlineDraw 1.2s var(--hero-ease) 450ms forwards;
+}
+
+@keyframes heroWheelBreathe {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.055;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+    opacity: 0.085;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.055;
+  }
+}
+
+.hero-wheel-breathe {
+  animation: heroWheelBreathe 48s linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes heroScrollLine {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 0.85;
+  }
+}
+
+.hero-scroll-cue {
+  animation: heroScrollLine 2.4s ease-in-out infinite;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-reveal {
+  opacity: 0;
+  animation: heroFadeUp 750ms var(--hero-ease) forwards;
+  will-change: transform, opacity;
+}
+.hero-reveal-1 { animation-delay: 40ms; }
+.hero-reveal-2 { animation-delay: 140ms; }
+.hero-reveal-3 { animation-delay: 260ms; }
+.hero-reveal-4 { animation-delay: 380ms; }
+.hero-reveal-5 { animation-delay: 480ms; }
+.hero-reveal-6 { animation-delay: 320ms; }
+
+@keyframes heroBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.hero-badge-pulse {
+  animation: heroBadgePulse 3.6s ease-in-out infinite;
+}
+
+@keyframes heroPlayRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%, 100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.hero-play-ring {
+  animation: heroPlayRing 2.8s ease-out infinite;
+}
+
+@keyframes heroFloatCard {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.hero-float-card {
+  animation: heroFloatCard 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes heroDustDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(18px, -28px, 0) scale(1.15);
+    opacity: 0.35;
+  }
+}
+
+.hero-dust {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(232, 186, 110, 0.7) 0%, rgba(201, 82, 36, 0) 70%);
+  animation: heroDustDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.hero-dust-1 { width: 10px; height: 10px; top: 18%; left: 12%; animation-duration: 15s; }
+.hero-dust-2 { width: 14px; height: 14px; top: 62%; left: 28%; animation-duration: 19s; animation-delay: -4s; }
+.hero-dust-3 { width: 8px; height: 8px; top: 26%; right: 18%; animation-duration: 13s; animation-delay: -7s; }
+.hero-dust-4 { width: 12px; height: 12px; bottom: 20%; right: 34%; animation-duration: 17s; animation-delay: -2s; }
+
+.hero-ambient-paused .hero-dust {
+  animation-play-state: paused;
+}
+
+/* Subtle ~3% paper/film grain overlay */
+.hero-grain-overlay {
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes heroModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes heroModalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-modal-backdrop {
+  animation: heroModalFadeIn 220ms var(--hero-ease) forwards;
+}
+
+.hero-modal-panel {
+  animation: heroModalScaleIn 280ms var(--hero-ease) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-modal-backdrop,
+  .hero-modal-panel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-badge-pulse,
+  .hero-play-ring,
+  .hero-float-card,
+  .hero-dust,
+  .hero-ken-burns,
+  .wtb-ken-burns,
+  .book-idle-float,
+  .hero-wheel-breathe,
+  .hero-scroll-cue {
+    animation: none !important;
+  }
+  .hero-underline-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .book-3d-object,
+  .book-3d-cover {
+    transform: none !important;
+    transition: transform 250ms ease-out !important;
+  }
+}

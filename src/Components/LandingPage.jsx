@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { collection, getDocs, limit, orderBy, query, where } from "firebase/firestore";
-import { ArrowRight, BookOpen, Globe, Play, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Globe, Play, Plus, Quote, Sparkles } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { db, dbVideos } from "../firebase";
 import SEO from "./SEO";
 import { scrollToSectionById } from "../utils/scrollToSection";
 import BookCover from "./common/BookCover";
+import HeroSection from "./HeroSection";
+import WhereToBeginSection from "./WhereToBeginSection";
+import InteractiveReadingRoom from "./InteractiveReadingRoom";
+import CompleteLibrarySection from "./CompleteLibrarySection";
 import drLimImg from "../assets/dr_lim.webp";
 import drRajeshImg from "../assets/dr_savera.webp";
 import bgTrain from "../assets/bg_train.webp";
@@ -159,12 +164,12 @@ const interactiveChapters = [
       {
         num: "3.1",
         en: "“Breathing in long, one knows: ‘I breathe in long.’ Breathing out long, one knows: ‘I breathe out long.’”",
-        zh: "「入息長時，如實知入息長；出息長時，如實知出息長。」",
+        zh: "ã€Œå…¥æ¯é•·æ™‚ï¼Œå¦‚å¯¦çŸ¥å…¥æ¯é•·ï¼›å‡ºæ¯é•·æ™‚ï¼Œå¦‚å¯¦çŸ¥å‡ºæ¯é•·ã€‚ã€",
       },
       {
         num: "3.2",
         en: "“Training thus: ‘Experiencing the whole body, I shall breathe in; experiencing the whole body, I shall breathe out.’ Thus one calms bodily tension.”",
-        zh: "「覺知一切身入息，覺知一切身出息，如是學。」",
+        zh: "ã€Œè¦ºçŸ¥ä¸€åˆ‡èº«å…¥æ¯ï¼Œè¦ºçŸ¥ä¸€åˆ‡èº«å‡ºæ¯ï¼Œå¦‚æ˜¯å­¸ã€‚ã€",
       },
     ],
   },
@@ -177,12 +182,12 @@ const interactiveChapters = [
       {
         num: "5.1",
         en: "“Good friendship, good companionship, and good association—this is the entire noble life, not merely half of it.”",
-        zh: "「善知識、善伴黨、善隨從者，此則是全梵行，非唯半也。」",
+        zh: "ã€Œå–„çŸ¥è­˜ã€å–„ä¼´é»¨ã€å–„éš¨å¾žè€…ï¼Œæ­¤å‰‡æ˜¯å…¨æ¢µè¡Œï¼Œéžå”¯åŠä¹Ÿã€‚ã€",
       },
       {
         num: "5.2",
         en: "“Relying on a wise friend, one cultivates clarity, ethical conduct, and freedom from needless suffering.”",
-        zh: "「依善知識故，能修習明淨、戒行，得離諸苦。」",
+        zh: "ã€Œä¾å–„çŸ¥è­˜æ•…ï¼Œèƒ½ä¿®ç¿’æ˜Žæ·¨ã€æˆ’è¡Œï¼Œå¾—é›¢è«¸è‹¦ã€‚ã€",
       },
     ],
   },
@@ -195,12 +200,12 @@ const interactiveChapters = [
       {
         num: "7.1",
         en: "“A person of integrity refrains from harming living beings, from taking what is not freely given, from misconduct that wounds trust, from false or divisive speech, and from intoxicants that cloud clear judgment.”",
-        zh: "「善男子不殺生、不偷盜、不邪淫、不妄語、不飲酒。」",
+        zh: "ã€Œå–„ç”·å­ä¸æ®ºç”Ÿã€ä¸å·ç›œã€ä¸é‚ªæ·«ã€ä¸å¦„èªžã€ä¸é£²é…’ã€‚ã€",
       },
       {
         num: "7.2",
         en: "“By upholding these five trainings, one offers the gift of fearlessness to countless beings—and in return, enjoys a heart free from remorse.”",
-        zh: "「持此五戒者，施無量眾生無畏，亦自得心無悔恨。」",
+        zh: "ã€ŒæŒæ­¤äº”æˆ’è€…ï¼Œæ–½ç„¡é‡çœ¾ç”Ÿç„¡ç•ï¼Œäº¦è‡ªå¾—å¿ƒç„¡æ‚”æ¨ã€‚ã€",
       },
     ],
   },
@@ -213,12 +218,12 @@ const interactiveChapters = [
       {
         num: "9.1",
         en: "“If beings knew, as I know, the fruit of sharing and giving, they would not eat without first sharing even their final morsel.”",
-        zh: "「若諸眾生如我所知布施之果報，終不獨食而不惠施。」",
+        zh: "ã€Œè‹¥è«¸çœ¾ç”Ÿå¦‚æˆ‘æ‰€çŸ¥å¸ƒæ–½ä¹‹æžœå ±ï¼Œçµ‚ä¸ç¨é£Ÿè€Œä¸æƒ æ–½ã€‚ã€",
       },
       {
         num: "9.2",
         en: "“A generous heart is free from the stain of stinginess, open-handed, delighting in giving and sharing.”",
-        zh: "「離慳貪垢，常樂惠施，心無吝惜。」",
+        zh: "ã€Œé›¢æ…³è²ªåž¢ï¼Œå¸¸æ¨‚æƒ æ–½ï¼Œå¿ƒç„¡åæƒœã€‚ã€",
       },
     ],
   },
@@ -231,20 +236,23 @@ const interactiveChapters = [
       {
         num: "11.1",
         en: "“Understanding what is unwholesome and its root, and what is wholesome and its root—this is called Right View.”",
-        zh: "「如實知不善及不善根，如實知善及善根，是名正見。」",
+        zh: "ã€Œå¦‚å¯¦çŸ¥ä¸å–„åŠä¸å–„æ ¹ï¼Œå¦‚å¯¦çŸ¥å–„åŠå–„æ ¹ï¼Œæ˜¯åæ­£è¦‹ã€‚ã€",
       },
       {
         num: "11.2",
         en: "“When Right View leads the way, intention, speech, and action naturally align with wisdom and compassion.”",
-        zh: "「正見為首，則正思惟、正語、正業皆隨順而生。」",
+        zh: "ã€Œæ­£è¦‹ç‚ºé¦–ï¼Œå‰‡æ­£æ€æƒŸã€æ­£èªžã€æ­£æ¥­çš†éš¨é †è€Œç”Ÿã€‚ã€",
       },
     ],
   },
 ];
 
+let handledInitialReload = false;
+
 export default function LandingPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
   const [lessons, setLessons] = useState([]);
   const [lessonsLoading, setLessonsLoading] = useState(true);
   const [talks, setTalks] = useState([]);
@@ -362,6 +370,19 @@ export default function LandingPage() {
   const lastScrolledHashRef = useRef("");
 
   useEffect(() => {
+    if (!handledInitialReload) {
+      handledInitialReload = true;
+      const navEntry = performance.getEntriesByType?.("navigation")?.[0];
+      if (navEntry?.type === "reload") {
+        if (location.hash) {
+          window.history.replaceState(null, "", location.pathname);
+        }
+        window.scrollTo(0, 0);
+        lastScrolledHashRef.current = "";
+        return;
+      }
+    }
+
     if (!location.hash) {
       lastScrolledHashRef.current = "";
       return;
@@ -374,7 +395,7 @@ export default function LandingPage() {
       scrollToSectionById(id, "smooth");
     });
     return () => cancelAnimationFrame(frame);
-  }, [location.hash]);
+  }, [location.hash, location.pathname]);
 
   const scrollToSection = (id) => {
     scrollToSectionById(id);
@@ -388,605 +409,16 @@ export default function LandingPage() {
       />
 
       {/* 1. EDITORIAL HERO SECTION */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 px-5 sm:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-marigold/70 border border-warmGold/40 text-xs font-semibold tracking-wider uppercase text-ink mb-7">
-              <span className="w-2 h-2 rounded-full bg-terracotta" />
-              Free &amp; Open Digital Sanctuary · English &amp; 中文
-            </div>
-
-            <h1 className="font-serif text-4xl sm:text-5xl xl:text-[3.65rem] font-normal tracking-tight text-ink leading-[1.08]">
-              You don’t need to have it all figured out.{" "}
-              <span className="italic text-terracotta">Just a place to start.</span>
-            </h1>
-
-            <p className="mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-xl">
-              The Agamas is a free, faithfully translated digital library of
-              classical Buddhist and Indian wisdom—organized chapter by chapter
-              in clear, modern language for anyone seeking calm, clarity, and
-              understanding.
-            </p>
-
-            {/* CTAs */}
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => scrollToSection("reading-room")}
-                className="inline-flex items-center justify-center gap-2.5 bg-terracotta text-white hover:bg-terracottaDark transition-all text-sm font-semibold px-7 py-4 rounded-full shadow-md shadow-terracotta/20 cursor-pointer"
-              >
-                Open Reading Room
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <Link
-                to="/video"
-                className="inline-flex items-center justify-center gap-2.5 bg-white text-ink border border-hairline hover:border-ink transition-all text-sm font-semibold px-6 py-4 rounded-full"
-              >
-                <span className="w-6 h-6 rounded-full bg-emeraldDeep text-white flex items-center justify-center">
-                  <Play className="w-3 h-3 ml-0.5 fill-current" />
-                </span>
-                Watch Introduction
-              </Link>
-            </div>
-
-            {/* Micro-proof strip */}
-            <div className="mt-10 pt-7 border-t border-hairline flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-muted font-medium">
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emeraldDeep" />
-                Sunyatee International Foundation
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
-                Zero Ads · Always Free
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigoNight" />
-                Dual EN &amp; Classical 中文
-              </span>
-            </div>
-          </div>
-
-          {/* Right Image Collage */}
-          <div className="lg:col-span-6 relative">
-            <div className="grid grid-cols-12 gap-4 items-center">
-              <div className="col-span-7 space-y-4">
-                <div className="rounded-2xl overflow-hidden border border-hairline shadow-md aspect-[4/5] bg-alabaster">
-                  <img
-                    src={hero1Img}
-                    alt="The Agamas Sanctuary"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-              <div className="col-span-5 space-y-4">
-                <div className="rounded-2xl overflow-hidden border border-hairline shadow-sm aspect-square bg-alabaster">
-                  <img
-                    src={hero2Img}
-                    alt="Sacred Wisdom"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="rounded-2xl overflow-hidden border border-hairline shadow-sm aspect-[4/3] bg-alabaster">
-                  <img
-                    src={hero3Img}
-                    alt="Contemplative Offering"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Floating Sanctuary Card */}
-            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 bg-emeraldDeep text-white rounded-2xl px-5 py-4 shadow-xl border border-white/10 max-w-sm">
-              <p className="text-[11px] uppercase tracking-widest text-warmGold font-semibold mb-1">
-                Open Digital Sanctuary
-              </p>
-              <p className="text-sm font-medium leading-snug text-cream">
-                100% Free Access · Chapter-by-Chapter · Dual Mode EN / 中文
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection onOpenReadingRoom={() => scrollToSection("reading-room")} />
 
       {/* 2. START HERE: 3 COLOR-BLOCKED BENTO CARDS */}
-      <section id="start-here" className="py-16 sm:py-24 px-5 sm:px-8 scroll-mt-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-terracotta mb-2.5">
-                Where to Begin
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-ink">
-                Ancient wisdom, made <span className="italic">immediately clear.</span>
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-muted max-w-md">
-              Whether you have five minutes over morning tea or hours for
-              scholarly research, everything here is structured to welcome you
-              in.
-            </p>
-          </div>
-
-          {/* 3 Bold Color-Blocked Bento Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Card 1: Deep Terracotta */}
-            <article className="bg-terracotta text-cream rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden group">
-              <div>
-                <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-terracottaDark/40">
-                  <img
-                    src={bentoLearnImg}
-                    alt="Warm sunlit pages of a classical book"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <span className="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/15 text-marigold mb-4">
-                  01 · What You’ll Learn
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white mb-3">
-                  Timeless foundations in plain language
-                </h3>
-                <p className="text-sm sm:text-base text-cream/90 leading-relaxed">
-                  Explore awareness, mindful breathing, good conduct, generosity,
-                  and the Five Precepts—explained clearly without dense academic
-                  jargon.
-                </p>
-              </div>
-              <div className="mt-7 pt-5 border-t border-white/15 flex flex-wrap gap-2 text-xs font-medium text-marigold">
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Awareness</span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Breathing</span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Five Precepts</span>
-              </div>
-            </article>
-
-            {/* Card 2: Deep Forest Emerald */}
-            <article className="bg-emeraldDeep text-cream rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden group">
-              <div>
-                <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-black/20">
-                  <img
-                    src={bentoGainImg}
-                    alt="Calm nature and morning sunlight for reflection"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <span className="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-warmGold/20 text-warmGold mb-4">
-                  02 · What You’ll Gain
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white mb-3">
-                  A calmer mind &amp; grounded perspective
-                </h3>
-                <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
-                  Move beyond theory into daily clarity. Each chapter offers
-                  practical reflection you can actually apply to work,
-                  relationships, and inner peace.
-                </p>
-              </div>
-              <div className="mt-7 pt-5 border-t border-white/15 flex flex-wrap gap-2 text-xs font-medium text-warmGold">
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Daily Clarity</span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Inner Calm</span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Practical Wisdom</span>
-              </div>
-            </article>
-
-            {/* Card 3: Midnight Indigo */}
-            <article className="bg-indigoNight text-cream rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden group">
-              <div>
-                <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-black/20">
-                  <img
-                    src={bentoForImg}
-                    alt="Quiet desk with journal and books for study"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <span className="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-paleSky/15 text-paleSky mb-4">
-                  03 · Who It’s For
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white mb-3">
-                  Open to every curious mind
-                </h3>
-                <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
-                  Designed equally for complete beginners, daily contemplative
-                  readers, philosophy students, and academic researchers comparing
-                  classical texts.
-                </p>
-              </div>
-              <div className="mt-7 pt-5 border-t border-white/15 flex flex-wrap gap-2 text-xs font-medium text-paleSky">
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Beginners</span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Daily Readers</span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10">Researchers</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
+      <WhereToBeginSection />
 
       {/* 3. INTERACTIVE READING ROOM */}
-      <section
-        id="reading-room"
-        className="py-16 sm:py-24 px-5 sm:px-8 bg-alabaster/70 border-y border-hairline scroll-mt-16"
-      >
-        <div className="max-w-7xl mx-auto">
-          {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-terracotta mb-2">
-                Interactive Reading Room
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-ink">
-                Read a chapter right now.
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-muted max-w-md">
-              Switch between English and parallel classical Chinese, adjust
-              typography size, or pick a gentle paper tint that suits your eyes.
-            </p>
-          </div>
+      <InteractiveReadingRoom />
 
-          {/* Reader Frame */}
-          <div className="bg-white border border-hairline rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 mb-16">
-            {/* Left Sidebar: Chapter Selector */}
-            <aside className="lg:col-span-4 xl:col-span-3 border-b lg:border-b-0 lg:border-r border-hairline bg-cream/70 p-4 sm:p-6">
-              <div className="flex items-center justify-between mb-4 px-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-ink">
-                  Core Chapters
-                </span>
-                <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-marigold text-ink">
-                  5 Featured
-                </span>
-              </div>
-
-              <div
-                className="flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0"
-                role="tablist"
-                aria-label="Scripture Chapters"
-              >
-                {interactiveChapters.map((chap, idx) => {
-                  const isSelected = idx === activeChapterIdx;
-                  return (
-                    <button
-                      key={chap.title}
-                      type="button"
-                      role="tab"
-                      aria-selected={isSelected}
-                      onClick={() => setActiveChapterIdx(idx)}
-                      className={`shrink-0 lg:shrink text-left px-4 py-3 rounded-2xl transition-all border cursor-pointer ${
-                        isSelected
-                          ? "bg-emeraldDeep text-white border-emeraldDeep shadow-sm"
-                          : "bg-white border-hairline text-ink hover:border-terracotta/50"
-                      }`}
-                    >
-                      <span className="block text-sm font-semibold whitespace-nowrap lg:whitespace-normal">
-                        {chap.title}
-                      </span>
-                      <span
-                        className={`block text-xs mt-0.5 whitespace-nowrap lg:whitespace-normal ${
-                          isSelected ? "text-warmGold" : "text-muted"
-                        }`}
-                      >
-                        {chap.subtitle}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </aside>
-
-            {/* Main Reader Pane */}
-            <div
-              className={`lg:col-span-8 xl:col-span-9 flex flex-col transition-colors duration-300 ${
-                readerTheme === "sepia"
-                  ? "bg-[#F7EFE2] text-[#261F18]"
-                  : readerTheme === "sage"
-                  ? "bg-[#EEF5F0] text-[#14241D]"
-                  : "bg-white text-ink"
-              }`}
-            >
-              {/* Toolbar */}
-              <div className="px-5 sm:px-8 py-4 border-b border-hairline/80 bg-white/70 backdrop-blur-sm flex flex-wrap items-center justify-between gap-3">
-                {/* Language Toggle */}
-                <div
-                  className="inline-flex items-center p-1 rounded-full bg-cream border border-hairline text-xs font-semibold"
-                  role="group"
-                  aria-label="Language Mode"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setReaderLang("en")}
-                    className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
-                      readerLang === "en"
-                        ? "bg-ink text-white"
-                        : "text-muted hover:text-ink"
-                    }`}
-                  >
-                    English
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setReaderLang("parallel")}
-                    className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
-                      readerLang === "parallel"
-                        ? "bg-ink text-white"
-                        : "text-muted hover:text-ink"
-                    }`}
-                  >
-                    Dual Mode (EN + 中文)
-                  </button>
-                </div>
-
-                {/* Right Controls */}
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {/* Reading Theme Tint Switcher */}
-                  <div
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-cream border border-hairline"
-                    role="group"
-                    aria-label="Reading theme tint"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setReaderTheme("paper")}
-                      title="Paper White"
-                      className={`w-4 h-4 rounded-full bg-white transition-transform cursor-pointer ${
-                        readerTheme === "paper"
-                          ? "border-2 border-terracotta scale-110"
-                          : "border border-hairline hover:scale-110"
-                      }`}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setReaderTheme("sepia")}
-                      title="Warm Sepia"
-                      className={`w-4 h-4 rounded-full bg-[#F3E5CE] transition-transform cursor-pointer ${
-                        readerTheme === "sepia"
-                          ? "border-2 border-terracotta scale-110"
-                          : "border border-hairline hover:scale-110"
-                      }`}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setReaderTheme("sage")}
-                      title="Calm Sage"
-                      className={`w-4 h-4 rounded-full bg-[#DCECE3] transition-transform cursor-pointer ${
-                        readerTheme === "sage"
-                          ? "border-2 border-terracotta scale-110"
-                          : "border border-hairline hover:scale-110"
-                      }`}
-                    />
-                  </div>
-
-                  {/* Plain-English Note Toggle */}
-                  <button
-                    type="button"
-                    aria-pressed={showPlainNote}
-                    onClick={() => setShowPlainNote((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
-                      showPlainNote
-                        ? "border-terracotta bg-marigold/60 text-ink"
-                        : "border-hairline bg-cream text-muted hover:text-ink"
-                    }`}
-                  >
-                    <span>Plain-English Note</span>
-                  </button>
-
-                  {/* Font Size */}
-                  <div
-                    className="inline-flex items-center rounded-full border border-hairline bg-cream overflow-hidden"
-                    role="group"
-                    aria-label="Adjust font size"
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setReaderFontScale((s) => Math.max(0.85, +(s - 0.1).toFixed(2)))
-                      }
-                      className="px-3 py-1.5 text-xs font-semibold text-muted hover:text-ink hover:bg-white transition-colors cursor-pointer"
-                      title="Decrease text size"
-                    >
-                      A−
-                    </button>
-                    <span className="w-px h-4 bg-hairline" />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setReaderFontScale((s) => Math.min(1.25, +(s + 0.1).toFixed(2)))
-                      }
-                      className="px-3 py-1.5 text-xs font-semibold text-muted hover:text-ink hover:bg-white transition-colors cursor-pointer"
-                      title="Increase text size"
-                    >
-                      A+
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Scripture Content */}
-              <div className="p-6 sm:p-10 lg:p-12 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="mb-6">
-                    <p className="text-xs font-bold uppercase tracking-widest text-terracotta mb-2">
-                      {currentChapter.source}
-                    </p>
-                    <h3 className="font-serif text-2xl sm:text-4xl font-normal tracking-tight">
-                      {currentChapter.title} ({currentChapter.subtitle})
-                    </h3>
-                  </div>
-
-                  {showPlainNote && (
-                    <div className="mb-8 p-5 rounded-2xl bg-marigold/65 border border-warmGold/50">
-                      <p className="text-[11px] font-bold uppercase tracking-widest text-terracotta mb-1.5">
-                        Plain-English Note for First-Time Readers
-                      </p>
-                      <p className="text-sm text-ink/90 leading-relaxed">
-                        {currentChapter.note}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="space-y-6">
-                    {currentChapter.verses.map((v) => (
-                      <div key={v.num} className="flex gap-3.5 sm:gap-4">
-                        <span className="font-sans text-xs font-bold text-terracotta/80 pt-1.5 select-none shrink-0">
-                          {v.num}
-                        </span>
-                        {readerLang === "parallel" ? (
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 flex-1">
-                            <p
-                              className="font-serif leading-[1.75]"
-                              style={{ fontSize: `${1.15 * readerFontScale}rem` }}
-                            >
-                              {v.en}
-                            </p>
-                            <p
-                              className="font-zh text-muted leading-relaxed md:border-l md:border-hairline md:pl-6"
-                              style={{ fontSize: `${1.05 * readerFontScale}rem` }}
-                            >
-                              {v.zh}
-                            </p>
-                          </div>
-                        ) : (
-                          <div className="max-w-prose">
-                            <p
-                              className="font-serif leading-[1.75]"
-                              style={{ fontSize: `${1.15 * readerFontScale}rem` }}
-                            >
-                              {v.en}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Footer Navigation */}
-                <div className="mt-10 pt-6 border-t border-hairline/80 flex flex-wrap items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveChapterIdx(
-                        (i) =>
-                          (i - 1 + interactiveChapters.length) %
-                          interactiveChapters.length
-                      )
-                    }
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink transition-colors py-2 px-3 -ml-3 rounded-full cursor-pointer"
-                  >
-                    <span aria-hidden="true">←</span>
-                    <span>Previous</span>
-                  </button>
-
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-                    Chapter {activeChapterIdx + 1} of {interactiveChapters.length}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveChapterIdx(
-                        (i) => (i + 1) % interactiveChapters.length
-                      )
-                    }
-                    className="inline-flex items-center gap-2 text-sm font-semibold bg-ink text-white hover:bg-terracotta transition-colors py-2.5 px-5 rounded-full cursor-pointer"
-                  >
-                    <span>Next: {nextChapter.title}</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* All Sacred Sutras (Dynamic Firebase Books) */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.2em] uppercase text-muted mb-2">
-                COMPLETE LIBRARY
-              </p>
-              <h3 className="font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight">
-                All Sacred <span className="italic text-terracotta">Sutras</span>
-              </h3>
-              <p className="text-sm sm:text-base text-muted mt-2 leading-relaxed">
-                Select any volume below to browse its chapters, read
-                side-by-side translations, or download study PDFs.
-              </p>
-            </div>
-          </div>
-
-          {lessonsLoading ? (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {[...Array(4)].map((_, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-3xl p-6 border border-hairline flex flex-col sm:flex-row gap-6 animate-pulse"
-                >
-                  <div className="w-full sm:w-44 aspect-[2/3] bg-alabaster rounded-xl shrink-0" />
-                  <div className="flex-1 space-y-3 py-2">
-                    <div className="h-6 w-3/4 bg-alabaster rounded" />
-                    <div className="h-4 w-1/2 bg-alabaster rounded" />
-                    <div className="h-16 w-full bg-alabaster rounded" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : lessons.length === 0 ? (
-            <div className="text-center text-muted bg-white border border-hairline rounded-3xl py-16">
-              <p className="text-base font-medium">No texts available yet.</p>
-              <p className="text-sm mt-1">Check back soon.</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-              {lessons.map(
-                ({ id, name, imageUrl, description, author, chapterCount = 0 }, i) => {
-                  const bookAuthor =
-                    author || "Datuk Dr Lim Siow Jin (Acharya Nagajiva)";
-                  return (
-                    <div
-                      key={id || i}
-                      onClick={() => navigate(`/chapters/${id}`)}
-                      className="bg-white rounded-3xl p-6 sm:p-7 border border-hairline shadow-xs hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-stretch gap-6 group cursor-pointer"
-                    >
-                      <div className="relative aspect-[2/3] w-full max-w-[200px] sm:w-[175px] shrink-0 rounded-xl overflow-hidden border border-hairline shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
-                        <BookCover
-                          imageUrl={imageUrl}
-                          title={name}
-                          author={bookAuthor}
-                        />
-                        <div className="absolute top-2.5 right-2.5 z-20">
-                          <span className="bg-ink/90 text-cream text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
-                            {chapterCount} CHAPTER{chapterCount !== 1 ? "S" : ""}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex-1 flex flex-col justify-between text-center sm:text-left min-w-0">
-                        <div>
-                          <h3 className="font-serif text-2xl sm:text-[26px] font-normal text-ink leading-snug mb-1.5 group-hover:text-terracotta transition-colors">
-                            {name}
-                          </h3>
-                          <p className="font-serif italic text-sm text-terracotta mb-3">
-                            By {bookAuthor}
-                          </p>
-                          <p className="text-sm sm:text-[15px] text-muted leading-relaxed line-clamp-3">
-                            {description ||
-                              "Authentic ancient scriptures translated with care and devotion."}
-                          </p>
-                        </div>
-
-                        <div className="mt-5 pt-4 border-t border-hairline/70 flex justify-center sm:justify-start">
-                          <span className="inline-flex items-center gap-2 text-sm font-bold text-ink group-hover:text-terracotta transition-colors">
-                            <span>Read Book</span>
-                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                }
-              )}
-            </div>
-          )}
-        </div>
-      </section>
+      {/* LIBRARY SHELF */}
+      <CompleteLibrarySection lessons={lessons} lessonsLoading={lessonsLoading} />
 
       {/* 4. EMERALD DEEP VISUAL STORY BAND */}
       <section className="bg-emeraldDeep text-cream py-20 sm:py-28 px-5 sm:px-8">
@@ -996,79 +428,106 @@ export default function LandingPage() {
               Every Journey is Unique
             </p>
             <blockquote className="font-serif text-3xl sm:text-5xl font-normal leading-[1.15] text-white">
-              “Wisdom is not meant to remain locked inside dusty archives. It
-              belongs in the quiet moments of ordinary life.”
+              &ldquo;Wisdom is not meant to remain locked inside dusty archives. It
+              belongs in the quiet moments of ordinary life.&rdquo;
             </blockquote>
           </div>
 
           {/* 4-Photo Horizontal Visual Story Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 img: journeyHeritageImg,
-                num: "01 · Heritage",
+                badge: "01",
+                num: "Heritage",
                 text: "Preserving centuries-old discourses with scholarly care.",
               },
               {
                 img: journeyMindfulnessImg,
-                num: "02 · Mindfulness",
+                badge: "02",
+                num: "Mindfulness",
                 text: "Simple, steady practices for breath and awareness.",
               },
               {
                 img: journeyTranslationImg,
-                num: "03 · Translnpm run ation",
+                badge: "03",
+                num: "Translation",
                 text: "Classical Chinese rendered faithfully into living English.",
               },
               {
                 img: journeyModernStudyImg,
-                num: "04 · Modern Study",
+                badge: "04",
+                num: "Modern Study",
                 text: "Built for peaceful reading on any phone, tablet, or desk.",
                 imgClass: "object-[70%_center]",
               },
-            ].map((item) => (
-              <figure key={item.num} className="group">
-                <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-black/20 mb-3.5 border border-white/10">
+            ].map((item, idx) => (
+              <motion.figure
+                key={item.num}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative rounded-2xl bg-white/[0.04] border border-white/10 p-2.5 hover:border-warmGold/40 hover:bg-white/[0.07] transition-all duration-300"
+              >
+                <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-black/20 mb-4">
                   <img
                     src={item.img}
-                    alt={item.num}
+                    alt={`${item.badge} · ${item.num}`}
                     className={`w-full h-full object-cover ${item.imgClass || "object-center"} transition-transform duration-700 group-hover:scale-105`}
                   />
-                </div>
-                <figcaption>
-                  <span className="text-xs font-bold uppercase tracking-widest text-warmGold block mb-1">
-                    {item.num}
+                  <div className="absolute inset-0 bg-gradient-to-t from-emeraldDeep/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                  <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-widest bg-black/45 backdrop-blur-md text-warmGold border border-white/15">
+                    {item.badge}
                   </span>
-                  <p className="text-sm text-cream/85">{item.text}</p>
+                </div>
+                <figcaption className="px-1.5 pb-2">
+                  <span className="text-xs font-bold uppercase tracking-widest text-warmGold block mb-1.5">
+                    {item.badge} · {item.num}
+                  </span>
+                  <p className="text-sm text-cream/85 leading-relaxed">{item.text}</p>
                 </figcaption>
-              </figure>
+              </motion.figure>
             ))}
           </div>
         </div>
       </section>
 
       {/* 5. VISION, MISSION & IMPORTANCE */}
-      <section id="mission" className="py-20 sm:py-28 px-5 sm:px-8 scroll-mt-16">
+      <section id="mission" className="py-20 sm:py-28 px-5 sm:px-8 scroll-mt-16 bg-cream">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl mb-14"
+          >
             <p className="text-xs font-bold uppercase tracking-widest text-terracotta mb-2.5">
               Sunyatee International Foundation
             </p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-ink">
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-ink leading-[1.12]">
               Why we built this library—and why it stays free.
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* 01 VISION (Warm Marigold) */}
-            <div className="bg-marigold rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-warmGold/40">
-              <div>
-                <span className="font-serif text-4xl font-light text-terracotta block mb-6">
-                  01
-                </span>
-                <p className="text-xs font-bold uppercase tracking-widest text-ink/70 mb-2">
-                  Vision
-                </p>
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink mb-4">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative overflow-hidden bg-marigold rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-warmGold/50 hover:-translate-y-1.5 transition-all duration-300"
+            >
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-6">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-white/70 text-terracotta border border-warmGold/40">
+                    01 · Vision
+                  </span>
+                  <Sparkles className="w-5 h-5 text-terracotta/70 group-hover:scale-110 transition-transform" />
+                </div>
+                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink mb-4 leading-snug">
                   Agama wisdom within reach of every sincere reader.
                 </h3>
                 <p className="text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -1077,18 +536,30 @@ export default function LandingPage() {
                   open to anyone seeking clarity.
                 </p>
               </div>
-            </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -bottom-6 -right-3 font-serif text-[8rem] leading-none font-light text-terracotta/[0.08]"
+              >
+                01
+              </span>
+            </motion.div>
 
             {/* 02 MISSION (Mist Sage) */}
-            <div className="bg-mistSage rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-emeraldDeep/10">
-              <div>
-                <span className="font-serif text-4xl font-light text-emeraldDeep block mb-6">
-                  02
-                </span>
-                <p className="text-xs font-bold uppercase tracking-widest text-emeraldDeep/80 mb-2">
-                  Mission
-                </p>
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink mb-4">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative overflow-hidden bg-mistSage rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-emeraldDeep/15 hover:-translate-y-1.5 transition-all duration-300"
+            >
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-6">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-white/70 text-emeraldDeep border border-emeraldDeep/15">
+                    02 · Mission
+                  </span>
+                  <Globe className="w-5 h-5 text-emeraldDeep/70 group-hover:scale-110 transition-transform" />
+                </div>
+                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink mb-4 leading-snug">
                   Preserve, retranslate clearly, and share freely worldwide.
                 </h3>
                 <p className="text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -1097,18 +568,30 @@ export default function LandingPage() {
                   without barriers across the globe.
                 </p>
               </div>
-            </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -bottom-6 -right-3 font-serif text-[8rem] leading-none font-light text-emeraldDeep/[0.08]"
+              >
+                02
+              </span>
+            </motion.div>
 
             {/* 03 IMPORTANCE (Blush Clay) */}
-            <div className="bg-blushClay rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-terracotta/15">
-              <div>
-                <span className="font-serif text-4xl font-light text-terracotta block mb-6">
-                  03
-                </span>
-                <p className="text-xs font-bold uppercase tracking-widest text-terracotta/90 mb-2">
-                  Importance
-                </p>
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink mb-4">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative overflow-hidden bg-blushClay rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-terracotta/20 hover:-translate-y-1.5 transition-all duration-300"
+            >
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-6">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-white/70 text-terracotta border border-terracotta/20">
+                    03 · Importance
+                  </span>
+                  <BookOpen className="w-5 h-5 text-terracotta/70 group-hover:scale-110 transition-transform" />
+                </div>
+                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink mb-4 leading-snug">
                   A stable reference for generations yet to come.
                 </h3>
                 <p className="text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -1117,7 +600,13 @@ export default function LandingPage() {
                   living, compassion, and quiet study.
                 </p>
               </div>
-            </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -bottom-6 -right-3 font-serif text-[8rem] leading-none font-light text-terracotta/[0.08]"
+              >
+                03
+              </span>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -1172,44 +661,51 @@ export default function LandingPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {talks.map(({ id, title, description, thumbnailImg, position, category, duration }, idx) => (
-                <Link
+                <motion.div
                   key={id ?? idx}
-                  to={`/video?id=${position}`}
-                  className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden group hover:border-warmGold/50 transition-all flex flex-col justify-between cursor-pointer"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div>
-                    <div className="relative aspect-video overflow-hidden bg-black/30">
-                      <img
-                        src={[talk1Thumb, talk2Thumb, talk3Thumb][idx] || thumbnailImg}
-                        alt={title || "Video discourse"}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-indigoNight/30 group-hover:bg-indigoNight/15 transition-colors flex items-center justify-center">
-                        <span className="w-12 h-12 rounded-full bg-terracotta text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                          <Play className="w-5 h-5 fill-current ml-0.5" />
-                        </span>
+                  <Link
+                    to={`/video?id=${position}`}
+                    className="h-full bg-white/[0.04] border border-white/10 rounded-3xl overflow-hidden group hover:border-warmGold/50 hover:bg-white/[0.07] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                  >
+                    <div>
+                      <div className="relative aspect-video overflow-hidden bg-black/30">
+                        <img
+                          src={[talk1Thumb, talk2Thumb, talk3Thumb][idx] || thumbnailImg}
+                          alt={title || "Video discourse"}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-indigoNight/70 via-indigoNight/20 to-transparent group-hover:via-indigoNight/10 transition-colors flex items-center justify-center">
+                          <span className="w-14 h-14 rounded-full bg-terracotta/90 backdrop-blur-md text-white flex items-center justify-center shadow-xl ring-4 ring-white/15 group-hover:scale-110 group-hover:bg-terracotta transition-all duration-300">
+                            <Play className="w-5 h-5 fill-current ml-0.5" />
+                          </span>
+                        </div>
+                        {duration && (
+                          <span className="absolute bottom-3 right-3 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white">
+                            {formatDuration(duration)}
+                          </span>
+                        )}
                       </div>
-                      {duration && (
-                        <span className="absolute bottom-3 right-3 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-black/65 text-white">
-                          {formatDuration(duration)}
+                      <div className="p-6 sm:p-7">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest text-warmGold bg-warmGold/10 border border-warmGold/20 mb-3">
+                          {category || "Discourse"}
                         </span>
-                      )}
+                        <h3 className="font-serif text-xl sm:text-2xl text-white mb-2.5 group-hover:text-warmGold transition-colors leading-snug">
+                          {title}
+                        </h3>
+                        {description && (
+                          <p className="text-sm text-cream/75 leading-relaxed line-clamp-3">
+                            {description}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <div className="p-6">
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-warmGold block mb-2">
-                        {category || "Discourse"}
-                      </span>
-                      <h3 className="font-serif text-xl sm:text-2xl text-white mb-2 group-hover:text-warmGold transition-colors leading-snug">
-                        {title}
-                      </h3>
-                      {description && (
-                        <p className="text-sm text-cream/75 leading-relaxed line-clamp-3">
-                          {description}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </Link>
+                  </Link>
+                </motion.div>
               ))}
             </div>
           )}
@@ -1233,61 +729,81 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Teacher 1 */}
-            <article className="bg-white rounded-3xl border border-hairline overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-              <div className="sm:col-span-5 bg-emeraldDeep/10 min-h-[240px] overflow-hidden">
+            <motion.article
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="group bg-white rounded-3xl border border-hairline overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-terracotta/30 transition-all duration-300"
+            >
+              <div className="sm:col-span-5 bg-emeraldDeep/10 min-h-[260px] overflow-hidden relative">
                 <img
                   src={drLimImg}
                   alt="Datuk Dr. Lim Siow Jin (Acharya Nagajiva)"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
               </div>
-              <div className="sm:col-span-7 p-7 sm:p-8 flex flex-col justify-between">
-                <blockquote className="font-serif italic text-xl sm:text-2xl text-ink leading-relaxed mb-6">
-                  “By preserving these ancient Agama scriptures, we keep the
-                  eternal flame of the Buddha’s wisdom alive for the generations
-                  yet to come.”
-                </blockquote>
+              <div className="sm:col-span-7 p-7 sm:p-9 flex flex-col justify-between relative">
+                <div>
+                  <Quote className="w-7 h-7 text-terracotta/25 mb-4" />
+                  <blockquote className="font-serif italic text-xl sm:text-2xl text-ink leading-relaxed mb-6">
+                    “By preserving these ancient Agama scriptures, we keep the
+                    eternal flame of the Buddha’s wisdom alive for the generations
+                    yet to come.”
+                  </blockquote>
+                </div>
                 <div className="pt-5 border-t border-hairline">
                   <h3 className="font-semibold text-ink text-base">
                     Datuk Dr. Lim Siow Jin
                   </h3>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-terracotta mt-0.5">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-terracotta bg-blushClay/60 px-2.5 py-0.5 rounded-full mt-1.5">
                     Acharya Nagajiva
-                  </p>
-                  <p className="text-xs text-muted mt-1">
+                  </span>
+                  <p className="text-xs text-muted mt-1.5">
                     Founder of DXN &amp; Sunyatee International Foundation
                   </p>
                 </div>
               </div>
-            </article>
+            </motion.article>
 
             {/* Teacher 2 */}
-            <article className="bg-white rounded-3xl border border-hairline overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-              <div className="sm:col-span-5 bg-terracotta/10 min-h-[240px] overflow-hidden">
+            <motion.article
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="group bg-white rounded-3xl border border-hairline overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-emeraldDeep/30 transition-all duration-300"
+            >
+              <div className="sm:col-span-5 bg-terracotta/10 min-h-[260px] overflow-hidden relative">
                 <img
                   src={drRajeshImg}
                   alt="Dr. Rajesh Savera"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
               </div>
-              <div className="sm:col-span-7 p-7 sm:p-8 flex flex-col justify-between">
-                <blockquote className="font-serif italic text-xl sm:text-2xl text-ink leading-relaxed mb-6">
-                  “Translation is more than converting words; it is the sacred
-                  act of carrying ancient spiritual light into the modern mind.”
-                </blockquote>
+              <div className="sm:col-span-7 p-7 sm:p-9 flex flex-col justify-between relative">
+                <div>
+                  <Quote className="w-7 h-7 text-emeraldDeep/25 mb-4" />
+                  <blockquote className="font-serif italic text-xl sm:text-2xl text-ink leading-relaxed mb-6">
+                    “Translation is more than converting words; it is the sacred
+                    act of carrying ancient spiritual light into the modern mind.”
+                  </blockquote>
+                </div>
                 <div className="pt-5 border-t border-hairline">
                   <h3 className="font-semibold text-ink text-base">
                     Dr. Rajesh Savera
                   </h3>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-emeraldDeep mt-0.5">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-emeraldDeep bg-mistSage/80 px-2.5 py-0.5 rounded-full mt-1.5">
                     Teacher &amp; Contributor
-                  </p>
-                  <p className="text-xs text-muted mt-1">
+                  </span>
+                  <p className="text-xs text-muted mt-1.5">
                     Editorial &amp; Contemplative Study Guide
                   </p>
                 </div>
               </div>
-            </article>
+            </motion.article>
           </div>
         </div>
       </section>
@@ -1304,46 +820,82 @@ export default function LandingPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                quote:
-                  "I read one short chapter every morning before checking my phone. The plain-English notes make it immediately grounding.",
-                name: "Anjali P.",
-                role: "Daily Reader",
-              },
-              {
-                quote:
-                  "Finally a scripture website that feels calm and modern. The typography makes long reading sessions effortless.",
-                name: "Rohan K.",
-                role: "Student of Philosophy",
-              },
-              {
-                quote:
-                  "Being able to toggle the classical Chinese side-by-side with the English translation saves hours of cross-referencing.",
-                name: "Meera S.",
-                role: "Researcher",
-              },
-              {
-                quote:
-                  "I knew nothing about the Agamas before visiting. Within five minutes I was reading about good friendship and feeling right at home.",
-                name: "Vikram D.",
-                role: "General Reader",
-              },
-            ].map((item) => (
-              <article
-                key={item.name}
-                className="bg-white rounded-2xl p-6 border border-emeraldDeep/10 flex flex-col justify-between"
-              >
-                <p className="font-serif text-lg text-ink leading-relaxed mb-6">
-                  “{item.quote}”
-                </p>
-                <div className="pt-4 border-t border-hairline">
-                  <p className="font-semibold text-sm text-ink">{item.name}</p>
-                  <p className="text-xs text-muted">{item.role}</p>
+          <div className="w-full overflow-hidden">
+            <div className="testimonials-marquee-container">
+              {[false, true].map((isDuplicate, groupIdx) => (
+                <div
+                  key={groupIdx}
+                  className="testimonials-marquee-group"
+                  aria-hidden={isDuplicate ? "true" : undefined}
+                >
+                  {[
+                    {
+                      quote:
+                        "The Agamas website has completely transformed my morning reading routine. The translations are clear, respectful, and deeply resonant.",
+                      name: "Anjali P.",
+                      initial: "A",
+                      role: "Daily Reader",
+                    },
+                    {
+                      quote:
+                        "A treasure trove of ancient wisdom made accessible for the modern seeker. I find myself returning here whenever I need clarity and peace.",
+                      name: "Rohan K.",
+                      initial: "R",
+                      role: "Student of Philosophy",
+                    },
+                    {
+                      quote:
+                        "The careful organization of these sacred texts allows me to study chapter by chapter at my own pace. Truly a gift to the world.",
+                      name: "Meera S.",
+                      initial: "M",
+                      role: "Researcher",
+                    },
+                    {
+                      quote:
+                        "A valuable digital space for exploring Agamas and timeless wisdom.",
+                      name: "Vikram D.",
+                      initial: "V",
+                      role: "General Reader",
+                    },
+                  ].map((item) => (
+                    <div
+                      key={`${groupIdx}-${item.name}`}
+                      className="testimonials-card group flex flex-col justify-between bg-white border border-[#ECECEC] rounded-[20px] p-[18px] lg:p-[24px] min-h-[220px] transition-colors duration-300 ease-in-out hover:border-[#cd5c3d] cursor-pointer"
+                    >
+                      <div className="flex flex-col">
+                        <svg
+                          className="w-[32px] h-[32px] text-[#cd5c3d] fill-current mb-[16px]"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+                        </svg>
+                        <p className="text-left text-[16px] lg:text-[16px] font-normal text-[#555555] leading-[1.8] font-sans">
+                          “{item.quote}”
+                        </p>
+                      </div>
+                      <div className="flex flex-col mt-4">
+                        <div className="border-t border-[#ECECEC] my-[12px]" />
+                        <div className="flex items-center gap-[12px]">
+                          <div className="w-[40px] h-[40px] lg:w-[48px] lg:h-[48px] rounded-full bg-[#fdf8f4] border border-[#ECECEC] flex items-center justify-center shrink-0">
+                            <span className="font-sans text-[18px] lg:text-[22px] font-bold text-[#cd5c3d] select-none">
+                              {item.initial}
+                            </span>
+                          </div>
+                          <div className="flex flex-col text-left">
+                            <h4 className="font-sans text-[16px] lg:text-[16px] font-medium text-[#001E2D] mb-[4px] leading-none">
+                              {item.name}
+                            </h4>
+                            <p className="font-sans text-[14px] lg:text-[15px] font-normal text-[#555555] leading-none">
+                              {item.role}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -1352,7 +904,7 @@ export default function LandingPage() {
       <section id="faq" className="bg-white py-20 sm:py-28 px-5 sm:px-8 scroll-mt-16">
         <div className="max-w-[900px] mx-auto">
           <div className="text-center mb-12">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-muted mb-2">
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-terracotta mb-2">
               QUESTIONS &amp; ANSWERS
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink">
@@ -1360,30 +912,50 @@ export default function LandingPage() {
             </h2>
           </div>
 
-          <div className="divide-y divide-hairline border-y border-hairline">
+          <div className="space-y-3">
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className="py-5">
+                <div
+                  key={idx}
+                  className={`rounded-2xl border transition-colors duration-200 ${isOpen
+                    ? "bg-cream/70 border-terracotta/30"
+                    : "bg-white border-hairline hover:border-ink/20"
+                    }`}
+                >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                    className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
                   >
                     <span className="font-serif text-lg sm:text-xl text-ink">
                       {faq.q}
                     </span>
-                    <Plus
-                      className={`w-5 h-5 text-terracotta shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-45" : ""
-                      }`}
-                    />
+                    <span
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${isOpen ? "bg-terracotta text-white" : "bg-alabaster text-terracotta"
+                        }`}
+                    >
+                      <Plus
+                        className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-45" : ""
+                          }`}
+                      />
+                    </span>
                   </button>
-                  {isOpen && (
-                    <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed pr-8">
-                      {faq.a}
-                    </p>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={shouldReduceMotion ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed pr-12">
+                          {faq.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -1393,7 +965,23 @@ export default function LandingPage() {
 
       {/* 10. FINAL CTA BANNER */}
       <section className="px-5 sm:px-8 py-12 sm:py-16 bg-cream">
-        <div className="max-w-7xl mx-auto bg-terracotta text-white rounded-3xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative overflow-hidden">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-7xl mx-auto bg-gradient-to-br from-terracotta via-terracotta to-terracottaDark text-white rounded-3xl p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative overflow-hidden"
+        >
+          {/* Decorative editorial rings */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-white/10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -top-12 w-72 h-72 rounded-full border border-white/15 bg-white/[0.03]"
+          />
+
           <div className="max-w-xl relative z-10">
             <p className="text-xs font-bold uppercase tracking-widest text-marigold mb-3">
               Sunyatee International Foundation
@@ -1411,9 +999,10 @@ export default function LandingPage() {
           <div className="flex flex-wrap items-center gap-3.5 shrink-0 relative z-10">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center whitespace-nowrap bg-white text-ink hover:bg-marigold transition-colors text-sm font-semibold px-7 py-3.5 rounded-full shadow-md"
+              className="group inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white text-ink hover:bg-marigold transition-colors text-sm font-semibold px-7 py-3.5 rounded-full shadow-md"
             >
-              Contact the Foundation
+              <span>Contact the Foundation</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <button
               type="button"
@@ -1423,7 +1012,7 @@ export default function LandingPage() {
               Return to Reading Room
             </button>
           </div>
-        </div>
+        </motion.div>
       </section>
     </div>
   );

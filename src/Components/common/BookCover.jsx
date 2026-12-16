@@ -8,7 +8,7 @@ export default function BookCover({ imageUrl, title, author, className = "", inn
   if (imageUrl && !imgError) {
     if (variant === "large") {
       return (
-        <div className={`rmsp-book-cover relative h-full w-full rounded-2xl overflow-hidden shadow-[0_8px_20px_rgba(0,0,0,0.15)] aspect-[2/3] max-w-[400px] bg-[#f5efe6] ${className}`}>
+        <div className={`rmsp-book-cover relative h-full w-full rounded-2xl overflow-hidden aspect-[2/3] max-w-[400px] bg-[#f5efe6] ${className}`}>
            <img
              src={imageUrl}
              alt={title}
@@ -41,9 +41,7 @@ export default function BookCover({ imageUrl, title, author, className = "", inn
 
   if (variant === "large") {
     return (
-      <div className={`rmsp-book-cover relative h-full w-full bg-[#eee5da] p-6 flex flex-col justify-between items-center text-[#001e2d] rounded-2xl overflow-hidden shadow-[0_8px_20px_rgba(0,0,0,0.15)] aspect-[2/3] max-w-[400px] ${className} ${innerClassName}`}>
-        <div className="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
-        <div className="absolute inset-y-0 left-4 w-[1px] bg-white/10 z-10"></div>
+      <div className={`rmsp-book-cover relative h-full w-full bg-[#eee5da] p-6 flex flex-col justify-between items-center text-[#001e2d] rounded-2xl overflow-hidden aspect-[2/3] max-w-[400px] ${className} ${innerClassName}`}>
         <div className="absolute inset-0 bg-[radial-gradient(#d3c6b5_1px,transparent_1px)] [background-size:16px_16px] opacity-35"></div>
         <div className="absolute inset-3 border border-[#001e2d]/10 rounded-xl pointer-events-none"></div>
         <div className="absolute inset-4 border border-[#001e2d]/5 rounded-xl pointer-events-none"></div>

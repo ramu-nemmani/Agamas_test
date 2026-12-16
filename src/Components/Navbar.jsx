@@ -110,7 +110,7 @@ function Navbar() {
                   handleHashLinkClick(link.to);
                 }
               }}
-              className={`hover:text-ink transition-colors ${
+              className={`hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/70 focus-visible:ring-offset-2 focus-visible:ring-offset-cream rounded-md px-1 -mx-1 ${
                 location.pathname === "/" && location.hash === link.to.substring(1)
                   ? "text-ink"
                   : ""
