@@ -1,7 +1,8 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 // import AdminHomePage from "./Components/Admin/AdminHomePage";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "./App.css";
+import SplashScreen from "./Components/SplashScreen";
 import AdminHomePage from "./Components/Admin/AdminHomePage";
 import HomePage from "./Components/HomePage";
 import { LanguagesProvider } from "./context/LanguageContext";
@@ -12,6 +13,8 @@ import { ToastContainer } from "react-toastify";
 
 const App = () => {
   const { pathname, hash } = useLocation();
+  const [showSplash, setShowSplash] = useState(true);
+  const handleSplashComplete = useCallback(() => setShowSplash(false), []);
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
@@ -26,6 +29,7 @@ const App = () => {
   }, [pathname, hash]);
   return (
     <div className="">
+      {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
       <LoadingProvider>
         <LanguagesProvider>
           <Routes>

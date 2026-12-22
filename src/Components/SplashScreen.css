@@ -1,0 +1,116 @@
+.agamas-splash {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #141413;
+  color: #faf8f3;
+  user-select: none;
+  pointer-events: all;
+  will-change: transform, opacity;
+}
+
+.agamas-splash__glow {
+  position: absolute;
+  width: min(72vw, 760px);
+  height: min(72vw, 760px);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(232, 186, 110, 0.14) 0%,
+    rgba(201, 82, 36, 0.08) 38%,
+    rgba(20, 20, 19, 0) 72%
+  );
+  filter: blur(40px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.agamas-splash__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.5rem;
+  max-width: 92vw;
+  will-change: transform, opacity;
+}
+
+.agamas-splash__title {
+  margin: 0;
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 6vw, 4.75rem);
+  line-height: 1.08;
+  letter-spacing: 0.2em;
+  color: #faf8f3;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  justify-content: center;
+  text-indent: 0.2em;
+}
+
+@media (max-width: 480px) {
+  .agamas-splash__title {
+    font-size: clamp(1.3rem, 6.2vw, 2rem);
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
+  }
+}
+
+.agamas-splash__char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.agamas-splash__char--space {
+  width: 0.38em;
+}
+
+.agamas-splash__line {
+  width: clamp(110px, 18vw, 210px);
+  height: 1px;
+  margin-top: clamp(1rem, 2.4vh, 1.75rem);
+  margin-bottom: clamp(1rem, 2.2vh, 1.5rem);
+  background: linear-gradient(
+    90deg,
+    rgba(232, 186, 110, 0) 0%,
+    rgba(232, 186, 110, 0.85) 50%,
+    rgba(232, 186, 110, 0) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.agamas-splash__tagline {
+  margin: 0;
+  font-family: "Questrial", Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  letter-spacing: 0.14em;
+  color: rgba(250, 248, 243, 0.78);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agamas-splash__char,
+  .agamas-splash__line,
+  .agamas-splash__tagline,
+  .agamas-splash__glow {
+    will-change: opacity;
+  }
+}

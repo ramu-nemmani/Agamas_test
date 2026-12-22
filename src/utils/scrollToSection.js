@@ -8,6 +8,10 @@ export function scrollToSectionById(sectionId, behavior = "smooth") {
   const targetTop =
     target.getBoundingClientRect().top + window.scrollY - headerHeight;
 
+  if (sectionId !== "library") {
+    window.__agamasProgrammaticScrollUntil = performance.now() + 1400;
+  }
+
   window.scrollTo({
     top: Math.max(0, targetTop),
     behavior,

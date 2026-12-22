@@ -1,0 +1,200 @@
+/* Scoped design tokens & typography for Interactive Reading Room
+   Matching #reading-room-theme in agamas-larger-vision-icons.html */
+#reading-room.agamas-reading-room {
+  --cream: #f6efe6;
+  --burgundy: #63001e;
+  --ink: #2a0d10;
+  --body-color: rgba(42, 13, 16, 0.75);
+  --eyebrow-color: rgba(99, 0, 30, 0.7);
+  --divider-color: rgba(99, 0, 30, 0.35);
+  --paper: #fffdf9;
+  --rail: #f5ece2;
+  --blush: #f7dee3;
+  --muted: #705054;
+  --line: #e4d5ca;
+  --button-rose: #ff99d3;
+  --button-burgundy: #3d0012;
+  --button-cream: #f6efe6;
+
+  --edge: clamp(4%, calc(15% - 112px), 7%);
+  --nav-height: 84px;
+  --section-title-size: clamp(32px, 3.4vw, 46.0484px);
+  --section-leading: 1.06;
+
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 400;
+  padding-block: clamp(28px, 3.2vh, 52px);
+  padding-inline: var(--edge);
+  scroll-margin-top: var(--nav-height);
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  #reading-room.agamas-reading-room {
+    min-height: calc(100svh - var(--nav-height));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1020px) {
+  #reading-room.agamas-reading-room {
+    --nav-height: 74px;
+    --section-title-size: clamp(30px, 4.5vw, 42px);
+    --section-leading: 1.1;
+    padding-block: clamp(36px, 5vw, 64px);
+  }
+}
+
+@media (max-width: 600px) {
+  #reading-room.agamas-reading-room {
+    --edge: max(14px, 4%);
+    --section-title-size: clamp(26px, 7.9vw, 34px);
+    padding-block: 36px;
+  }
+}
+
+#reading-room.agamas-reading-room .rr-container {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vh, 30px);
+}
+
+#reading-room.agamas-reading-room .rr-kicker {
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--eyebrow-color);
+  margin: 0 0 8px;
+}
+
+#reading-room.agamas-reading-room .rr-title {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  font-size: var(--section-title-size);
+  line-height: var(--section-leading);
+  letter-spacing: -0.03em;
+  color: var(--burgundy);
+  margin: 0;
+}
+
+#reading-room.agamas-reading-room .rr-title span {
+  font: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
+  color: var(--burgundy);
+}
+
+#reading-room.agamas-reading-room .rr-intro {
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.5;
+  color: var(--body-color);
+  border-left: 2px solid var(--divider-color);
+  padding-left: 18px;
+  margin: 0;
+  max-width: 46ch;
+}
+
+#reading-room.agamas-reading-room .rr-shell {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  #reading-room.agamas-reading-room .rr-shell {
+    height: clamp(430px, 60svh, 590px);
+  }
+}
+
+#reading-room.agamas-reading-room .rr-sidebar {
+  background-color: var(--rail);
+  border-color: var(--line);
+}
+
+#reading-room.agamas-reading-room .rr-sidebar-head {
+  background-color: var(--rail);
+  border-color: var(--line);
+}
+
+#reading-room.agamas-reading-room .rr-toolbar {
+  background-color: #fbf5ef;
+  border-color: var(--line);
+}
+
+#reading-room.agamas-reading-room .rr-serif {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+}
+
+#reading-room.agamas-reading-room .rr-sans {
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 400;
+}
+
+#reading-room.agamas-reading-room .rr-toc-item {
+  color: var(--burgundy);
+  border: 0;
+  border-radius: 12px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#reading-room.agamas-reading-room .rr-toc-item:not(.is-active):hover {
+  background-color: #f2d5dc;
+}
+
+#reading-room.agamas-reading-room .rr-toc-item.is-active {
+  background-color: var(--burgundy);
+  color: #ffffff;
+}
+
+#reading-room.agamas-reading-room .rr-toc-item.is-active .rr-toc-sub {
+  color: #ffdee5;
+}
+
+#reading-room.agamas-reading-room .rr-btn-primary {
+  background-color: var(--button-rose);
+  color: var(--button-burgundy);
+  border: 0;
+  border-radius: 999px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 400;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.15s ease, translate 0.15s ease;
+}
+
+#reading-room.agamas-reading-room .rr-btn-primary:hover:not(:disabled) {
+  background-color: var(--burgundy);
+  color: var(--button-cream);
+  translate: 0 -2px;
+}
+
+#reading-room.agamas-reading-room .rr-btn-secondary {
+  background-color: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  border-radius: 999px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 400;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#reading-room.agamas-reading-room .rr-btn-secondary:hover:not(:disabled) {
+  background-color: #f2d5dc;
+}

@@ -1,0 +1,256 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowRight, Menu, X } from "lucide-react";
+import logo from "../../assets/agamas-logo.webp";
+import { useAuth } from "../../context/AuthContext";
+import AuthModal from "../AuthModal";
+import { scrollToSectionById } from "../../utils/scrollToSection";
+import "./Navbar.css";
+
+const NAV_LINKS = [
+  { label: "Sutras", type: "hash", id: "library" },
+  { label: "Reading Room", type: "hash", id: "reading-room" },
+  { label: "Discourses", type: "hash", id: "talks" },
+  { label: "Teachers", type: "hash", id: "teachers" },
+  { label: "Features", type: "route", to: "/features" },
+  { label: "About", type: "hash", id: "mission" },
+  { label: "FAQ", type: "hash", id: "faq" },
+];
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [surface, setSurface] = useState("");
+  const headerRef = useRef(null);
+  const toggleRef = useRef(null);
+
+  const { currentUser } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const trackHeader = () => {
+      const header = headerRef.current;
+      if (!header) return;
+      const navH = header.offsetHeight + 1;
+      const isHome = location.pathname === "/";
+
+      if (!isHome) {
+        setSurface("over-about");
+        return;
+      }
+
+      const libraryEl = document.getElementById("library");
+      const talksEl = document.getElementById("talks");
+      const teachersEl = document.getElementById("teachers");
+      const missionEl = document.getElementById("mission");
+      const faqEl = document.getElementById("faq");
+      const contactEl = document.getElementById("contact");
+
+      const topOf = (el) => (el ? el.getBoundingClientRect().top : Infinity);
+      const bottomOf = (el) => (el ? el.getBoundingClientRect().bottom : -Infinity);
+      const isOver = (el) => el && topOf(el) <= navH && bottomOf(el) > navH;
+
+      if (isOver(missionEl) || isOver(teachersEl) || isOver(contactEl)) {
+        setSurface("dark-surface");
+      } else if (faqEl && topOf(faqEl) <= navH) {
+        setSurface("over-faq");
+      } else if (talksEl && topOf(talksEl) <= navH) {
+        setSurface("over-media");
+      } else if (libraryEl && topOf(libraryEl) <= navH) {
+        setSurface("over-library");
+      } else {
+        setSurface("");
+      }
+    };
+
+    trackHeader();
+    window.addEventListener("scroll", trackHeader, { passive: true });
+    window.addEventListener("resize", trackHeader, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", trackHeader);
+      window.removeEventListener("resize", trackHeader);
+    };
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", menuOpen);
+    return () => document.body.classList.remove("menu-open");
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const mq = window.matchMedia("(min-width: 1021px)");
+    const onMqChange = (e) => {
+      if (e.matches) setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    mq.addEventListener("change", onMqChange);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      mq.removeEventListener("change", onMqChange);
+    };
+  }, [menuOpen]);
+
+  const handleHashClick = (e, id) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    if (location.pathname !== "/") {
+      navigate({ pathname: "/", hash: `#${id}` });
+      return;
+    }
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "/");
+    } else if (id === "library") {
+      const event = new CustomEvent("agamas:go-library");
+      window.dispatchEvent(event);
+    } else {
+      scrollToSectionById(id);
+      window.history.replaceState(null, "", `/#${id}`);
+    }
+  };
+
+  const handleRouteClick = () => {
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const handleAuthClick = (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    if (currentUser) {
+      navigate("/profile");
+    } else {
+      setAuthModalOpen(true);
+    }
+  };
+
+  return (
+    <>
+      <header
+        ref={headerRef}
+        className={`ag-header${surface ? ` ${surface}` : ""}`}
+        id="header"
+      >
+        <nav className="ag-nav" aria-label="Main navigation">
+          <Link
+            className="ag-brand"
+            to="/"
+            onClick={(e) => handleHashClick(e, "top")}
+            aria-label="The Agamas home"
+          >
+            <img
+              className="ag-brand-logo"
+              src={logo}
+              alt="The Agamas Logo"
+              width="43"
+              height="43"
+            />
+            <span className="ag-brand-wordmark">
+              <span>The </span>
+              <span className="ag-brand-wordmark-name">Agamas</span>
+            </span>
+          </Link>
+
+          <div className="ag-navlinks">
+            {NAV_LINKS.map((item) =>
+              item.type === "route" ? (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  onClick={handleRouteClick}
+                  className={location.pathname === item.to ? "active" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={`/#${item.id}`}
+                  onClick={(e) => handleHashClick(e, item.id)}
+                >
+                  {item.label}
+                </a>
+              )
+            )}
+          </div>
+
+          <div className="ag-nav-actions">
+            <button
+              type="button"
+              className="ag-nav-sign-in"
+              onClick={handleAuthClick}
+            >
+              {currentUser ? "Profile" : "Sign In"}
+            </button>
+
+            <a
+              className="ag-btn-primary"
+              href="/#library"
+              onClick={(e) => handleHashClick(e, "library")}
+            >
+              <span>Start Reading</span>
+              <ArrowRight className="ag-action-arrow" aria-hidden="true" />
+            </a>
+
+            <button
+              ref={toggleRef}
+              type="button"
+              className="ag-menu-toggle"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <nav
+        className={`ag-mobile-nav${menuOpen ? " open" : ""}`}
+        id="mobile-menu"
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+      >
+        {NAV_LINKS.map((item) =>
+          item.type === "route" ? (
+            <Link key={item.label} to={item.to} onClick={handleRouteClick}>
+              {item.label}
+            </Link>
+          ) : (
+            <a
+              key={item.label}
+              href={`/#${item.id}`}
+              onClick={(e) => handleHashClick(e, item.id)}
+            >
+              {item.label}
+            </a>
+          )
+        )}
+
+        <a
+          href="/#library"
+          className="ag-btn-primary"
+          onClick={(e) => handleHashClick(e, "library")}
+        >
+          <span>Start Reading</span>
+          <ArrowRight className="ag-action-arrow" aria-hidden="true" />
+        </a>
+      </nav>
+
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+      />
+    </>
+  );
+}

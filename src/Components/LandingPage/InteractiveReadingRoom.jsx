@@ -9,6 +9,7 @@ import {
   Search,
   Share2,
 } from "lucide-react";
+import "./InteractiveReadingRoom.css";
 
 const FONT_SIZES = [16, 18, 20, 22];
 
@@ -176,26 +177,26 @@ const InteractiveReadingRoom = () => {
     <section
       id="reading-room"
       ref={sectionRef}
-      className="bg-cream py-16 sm:py-24 px-5 sm:px-8 scroll-mt-[var(--nav-height)]"
+      className="agamas-reading-room"
     >
-      <div className="w-full max-w-7xl mx-auto flex flex-col gap-8 sm:gap-10">
+      <div className="rr-container">
         {/* Section Header */}
         <div
-          className={`flex flex-col md:flex-row md:items-end justify-between gap-6 transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`flex flex-col md:flex-row md:items-end justify-between gap-5 transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-terracotta mb-2">
+            <p className="rr-kicker">
               Interactive Reading Room
             </p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-[-0.015em] text-ink leading-[1.08]">
+            <h2 className="rr-title">
               Read a chapter{" "}
-              <span className="italic text-terracotta">right now.</span>
+              <span>right now.</span>
             </h2>
           </div>
 
-          <p className="text-sm sm:text-[0.95rem] text-[#68645C] leading-relaxed max-w-[44ch] border-l-2 border-terracotta/40 pl-4">
+          <p className="rr-intro">
             Switch between English and parallel classical Chinese, adjust the
             text size, or read a plain-English note, all in a calm,
             distraction-free reader.
@@ -204,7 +205,7 @@ const InteractiveReadingRoom = () => {
 
         {/* Miniature Live Reading Room Card */}
         <div
-          className={`bg-white rounded-3xl border border-hairline overflow-hidden flex flex-col lg:h-[64svh] transition-[opacity,transform] duration-[600ms] delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`rr-shell transition-[opacity,transform] duration-[600ms] delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
@@ -212,26 +213,26 @@ const InteractiveReadingRoom = () => {
           <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12">
             {/* Left TOC Sidebar */}
             {sidebarOpen && (
-              <aside className="lg:col-span-4 xl:col-span-3 bg-alabaster/65 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col min-h-0">
+              <aside className="rr-sidebar lg:col-span-4 xl:col-span-3 border-b lg:border-b-0 lg:border-r flex flex-col min-h-0">
                 {/* TOC Header */}
-                <div className="px-4 py-3 border-b border-hairline flex items-center gap-2.5 shrink-0 bg-alabaster/80">
+                <div className="rr-sidebar-head px-4 py-3 border-b flex items-center gap-2.5 shrink-0">
                   <span
                     aria-hidden="true"
-                    className="p-1 -ml-1 rounded-md text-muted"
+                    className="p-1 -ml-1 rounded-md text-[#41494b]"
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </span>
-                  <span className="text-xs font-semibold text-ink pb-0.5 border-b-2 border-terracotta">
+                  <span className="rr-sans text-xs text-[#63001e] pb-0.5 border-b-2 border-[#63001e]">
                     Table of Contents
                   </span>
                 </div>
 
                 {/* Book / Series Row */}
-                <div className="px-4 py-2.5 border-b border-hairline/70 flex items-center justify-between text-[11px] text-muted shrink-0">
-                  <span className="font-medium truncate">
+                <div className="px-4 py-2.5 border-b border-[#e4d5ca] flex items-center justify-between text-[11px] text-[#705054] shrink-0">
+                  <span className="rr-sans truncate">
                     The Agamas · Core Chapters
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider text-terracotta font-semibold bg-blushClay/60 px-2 py-0.5 rounded-full">
+                  <span className="rr-sans text-[10px] uppercase tracking-wider text-[#63001e] bg-[#f7dee3] px-2.5 py-0.5 rounded-full">
                     5 Texts
                   </span>
                 </div>
@@ -257,28 +258,18 @@ const InteractiveReadingRoom = () => {
                           setShowNote(false);
                         }}
                         onKeyDown={(e) => handleTocKeyDown(e, idx)}
-                        className={`shrink-0 lg:shrink snap-start text-left px-3 py-2.5 rounded-xl transition-all duration-150 flex items-baseline gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
-                          isActive
-                            ? "bg-white border border-terracotta/25 shadow-sm"
-                            : "border border-transparent hover:bg-white/60"
+                        className={`rr-toc-item shrink-0 lg:shrink snap-start text-left px-3 py-2.5 flex items-baseline gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e] ${
+                          isActive ? "is-active" : ""
                         }`}
                       >
-                        <span
-                          className={`font-serif text-xs shrink-0 ${
-                            isActive ? "text-terracotta font-semibold" : "text-muted"
-                          }`}
-                        >
+                        <span className="rr-sans text-[13px] shrink-0">
                           {chap.num}.
                         </span>
                         <div className="min-w-0">
-                          <p
-                            className={`font-serif text-sm leading-snug truncate ${
-                              isActive ? "text-terracotta font-medium" : "text-ink"
-                            }`}
-                          >
+                          <p className="rr-serif text-[17px] leading-snug truncate">
                             {chap.title}
                           </p>
-                          <p className="text-[11px] text-muted truncate">
+                          <p className="rr-toc-sub rr-sans text-[12px] text-[#705054] truncate">
                             {chap.pali}
                           </p>
                         </div>
@@ -293,32 +284,32 @@ const InteractiveReadingRoom = () => {
             <div
               className={`${
                 sidebarOpen ? "lg:col-span-8 xl:col-span-9" : "lg:col-span-12"
-              } bg-gradient-to-b from-cream/40 to-white flex flex-col min-h-0`}
+              } bg-[#fffdf9] flex flex-col min-h-0`}
             >
               {/* Slim Top Toolbar (matches real Reading Room) */}
-              <div className="px-4 sm:px-6 py-2.5 border-b border-hairline bg-cream/60 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div className="rr-toolbar px-3 sm:px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-2 shrink-0">
                 {/* Left: Sidebar Toggle + Text Tabs */}
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setSidebarOpen((prev) => !prev)}
                     aria-label={sidebarOpen ? "Hide Table of Contents" : "Show Table of Contents"}
-                    className="hidden lg:inline-flex p-1.5 rounded-md text-muted hover:text-ink hover:bg-black/[0.04] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+                    className="hidden lg:inline-flex p-1.5 rounded-md text-[#63001e] hover:bg-[#f2d5dc] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e]"
                   >
                     <PanelLeft className="w-4 h-4" />
                   </button>
 
-                  <div className="hidden sm:flex items-center gap-4 text-xs border-l border-black/[0.08] pl-3">
-                    <span className="pb-0.5 text-muted select-none">
+                  <div className="flex items-center gap-1.5 sm:gap-4 text-xs sm:border-l sm:border-[#e4d5ca] sm:pl-3">
+                    <span className="hidden sm:inline rr-sans pb-0.5 text-[#705054] select-none">
                       Front
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveTab("language")}
-                      className={`pb-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded ${
+                      className={`rr-sans px-2 py-1 rounded-[9px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e] ${
                         activeTab === "language"
-                          ? "text-terracotta font-semibold border-b border-terracotta"
-                          : "text-muted hover:text-ink"
+                          ? "bg-[#f7dee3] text-[#63001e]"
+                          : "text-[#63001e] hover:bg-[#f2d5dc]"
                       }`}
                     >
                       Language
@@ -326,10 +317,10 @@ const InteractiveReadingRoom = () => {
                     <button
                       type="button"
                       onClick={() => setActiveTab("source")}
-                      className={`pb-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded ${
+                      className={`rr-sans px-2 py-1 rounded-[9px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e] ${
                         activeTab === "source"
-                          ? "text-terracotta font-semibold border-b border-terracotta"
-                          : "text-muted hover:text-ink"
+                          ? "bg-[#f7dee3] text-[#63001e]"
+                          : "text-[#63001e] hover:bg-[#f2d5dc]"
                       }`}
                     >
                       Source
@@ -338,22 +329,22 @@ const InteractiveReadingRoom = () => {
                 </div>
 
                 {/* Right: View Mode Toggle + Font Size + Utility Icons */}
-                <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+                <div className="flex items-center gap-1.5 sm:gap-3 ml-auto">
                   {/* View Mode Tablist */}
                   <div
                     role="tablist"
                     aria-label="Reading View Mode"
-                    className="inline-flex items-center rounded-full border border-black/[0.1] p-0.5 bg-white text-[11px] font-medium"
+                    className="inline-flex items-center rounded-full border border-[#d8c4bd] p-0.5 bg-[#fffdf9] text-[11px]"
                   >
                     <button
                       type="button"
                       role="tab"
                       aria-selected={viewMode === "english"}
                       onClick={() => setViewMode("english")}
-                      className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
+                      className={`hidden sm:inline-flex rr-sans px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e] ${
                         viewMode === "english"
-                          ? "bg-[#C95224]/[0.1] text-terracotta font-semibold"
-                          : "text-muted hover:text-ink"
+                          ? "bg-[#f7dee3] text-[#63001e]"
+                          : "text-[#63001e] hover:bg-[#f2d5dc]"
                       }`}
                     >
                       English
@@ -362,14 +353,16 @@ const InteractiveReadingRoom = () => {
                       type="button"
                       role="tab"
                       aria-selected={viewMode === "dual"}
-                      onClick={() => setViewMode("dual")}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
+                      onClick={() =>
+                        setViewMode((prev) => (prev === "dual" ? "english" : "dual"))
+                      }
+                      className={`rr-sans inline-flex items-center gap-1 px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e] ${
                         viewMode === "dual"
-                          ? "bg-[#C95224]/[0.1] text-terracotta font-semibold"
-                          : "text-muted hover:text-ink"
+                          ? "bg-[#f7dee3] text-[#63001e]"
+                          : "text-[#63001e] hover:bg-[#f2d5dc]"
                       }`}
                     >
-                      View: Dual
+                      {viewMode === "dual" ? "View: Dual" : "English"}
                       <ChevronDown className="w-3 h-3 opacity-70" />
                     </button>
                   </div>
@@ -380,7 +373,7 @@ const InteractiveReadingRoom = () => {
                       aria-label="Reading font size"
                       value={fontSizePx}
                       onChange={(e) => setFontSizePx(Number(e.target.value))}
-                      className="appearance-none bg-white border border-black/[0.1] hover:border-black/[0.2] rounded-full pl-3 pr-7 py-1 text-[11px] font-medium text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors"
+                      className="rr-sans appearance-none bg-[#fffdf9] border border-[#d8c4bd] hover:border-[#63001e]/50 rounded-full pl-3 pr-7 py-1 text-[11px] text-[#2a0d10] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e] transition-colors"
                     >
                       {FONT_SIZES.map((size) => (
                         <option key={size} value={size}>
@@ -388,13 +381,13 @@ const InteractiveReadingRoom = () => {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="w-3 h-3 text-muted pointer-events-none absolute right-2.5" />
+                    <ChevronDown className="w-3 h-3 text-[#705054] pointer-events-none absolute right-2.5" />
                   </div>
 
                   {/* Utility Icons (visual preview only) */}
                   <div
                     aria-hidden="true"
-                    className="hidden sm:flex items-center gap-1 border-l border-black/[0.08] pl-2.5 text-muted"
+                    className="hidden sm:flex items-center gap-1 border-l border-[#e4d5ca] pl-2.5 text-[#63001e]"
                   >
                     <span className="p-1.5 rounded-md">
                       <Search className="w-3.5 h-3.5" />
@@ -412,7 +405,7 @@ const InteractiveReadingRoom = () => {
               {/* Scrollable Reading Area */}
               <div
                 aria-live="polite"
-                className="relative flex-1 min-h-0 overflow-y-auto px-5 sm:px-10 py-6 sm:py-8"
+                className="relative flex-1 min-h-0 overflow-y-auto px-5 sm:px-8 py-4 sm:py-5"
               >
                 <div
                   key={activeChapter.num}
@@ -420,25 +413,25 @@ const InteractiveReadingRoom = () => {
                   style={{ animationDuration: "350ms" }}
                 >
                   {/* Chapter Label & Centered Serif Title */}
-                  <div className="text-center mb-6 sm:mb-7">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta mb-2">
+                  <div className="text-center mb-4 sm:mb-5">
+                    <p className="rr-kicker mb-1.5">
                       {activeChapter.label}
                     </p>
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal text-ink">
+                    <h3 className="rr-serif text-xl sm:text-[26px] text-[#63001e]">
                       {activeChapter.fullTitle}
                     </h3>
                   </div>
 
                   {/* Dual Mode Language Selector Pills */}
                   {activeTab === "language" && viewMode === "dual" && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 pb-2.5 border-b border-black/[0.06]">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 pb-2.5 border-b border-[#ded6cf]/70">
                       <div className="flex items-center">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-black/[0.1] text-[11px] font-medium text-muted">
+                        <span className="rr-sans inline-flex items-center px-2.5 py-0.5 rounded-full border border-[#ded6cf] text-[11px] text-[#41494b]">
                           Language 1: English
                         </span>
                       </div>
                       <div className="hidden md:flex items-center">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-black/[0.1] text-[11px] font-medium text-muted">
+                        <span className="rr-sans inline-flex items-center px-2.5 py-0.5 rounded-full border border-[#ded6cf] text-[11px] text-[#41494b]">
                           Language 2: Chinese
                         </span>
                       </div>
@@ -451,15 +444,15 @@ const InteractiveReadingRoom = () => {
                       className="max-w-[62ch] mx-auto space-y-4 transition-[font-size] duration-200"
                       style={{ fontSize: `${fontSizePx}px` }}
                     >
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-black/[0.1] text-[11px] font-medium text-muted mb-1">
+                      <span className="rr-sans inline-flex items-center px-2.5 py-0.5 rounded-full border border-[#ded6cf] text-[11px] text-[#41494b] mb-1">
                         Source: Chinese
                       </span>
                       {activeChapter.verses.map((v) => (
                         <p
                           key={v.num}
-                          className="font-zh text-ink/90 leading-[1.85]"
+                          className="font-zh text-[#142b36]/90 leading-[1.85]"
                         >
-                          <span className="font-sans text-xs font-semibold text-terracotta mr-2 align-baseline">
+                          <span className="rr-sans text-xs text-[#934025] mr-2 align-baseline">
                             {v.num}
                           </span>
                           {v.zh}
@@ -470,7 +463,7 @@ const InteractiveReadingRoom = () => {
                     <div
                       className={`transition-[font-size] duration-200 ${
                         viewMode === "dual"
-                          ? "grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:divide-x md:divide-black/[0.08]"
+                          ? "grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:divide-x md:divide-[#ded6cf]/80"
                           : "max-w-[62ch] mx-auto"
                       }`}
                       style={{ fontSize: `${fontSizePx}px` }}
@@ -480,9 +473,9 @@ const InteractiveReadingRoom = () => {
                         {activeChapter.verses.map((v) => (
                           <p
                             key={v.num}
-                            className="font-serif text-ink leading-[1.8]"
+                            className="rr-serif text-[#142b36] leading-[1.8]"
                           >
-                            <span className="font-sans text-xs font-semibold text-terracotta mr-2 align-baseline">
+                            <span className="rr-sans text-xs text-[#934025] mr-2 align-baseline">
                               {v.num}
                             </span>
                             {v.en}
@@ -492,16 +485,16 @@ const InteractiveReadingRoom = () => {
 
                       {/* Chinese Column (Dual Mode) */}
                       {viewMode === "dual" && (
-                        <div className="space-y-4 md:pl-8 pt-4 md:pt-0 border-t md:border-t-0 border-black/[0.08]">
-                          <span className="md:hidden inline-flex items-center px-2.5 py-0.5 rounded-full border border-black/[0.1] text-[11px] font-medium text-muted mb-1">
+                        <div className="space-y-4 md:pl-8 pt-4 md:pt-0 border-t md:border-t-0 border-[#ded6cf]/80">
+                          <span className="rr-sans md:hidden inline-flex items-center px-2.5 py-0.5 rounded-full border border-[#ded6cf] text-[11px] text-[#41494b] mb-1">
                             Language 2: Chinese
                           </span>
                           {activeChapter.verses.map((v) => (
                             <p
                               key={v.num}
-                              className="font-zh text-ink/90 leading-[1.85]"
+                              className="font-zh text-[#142b36]/90 leading-[1.85]"
                             >
-                              <span className="font-sans text-xs font-semibold text-terracotta mr-2 align-baseline">
+                              <span className="rr-sans text-xs text-[#934025] mr-2 align-baseline">
                                 {v.num}
                               </span>
                               {v.zh}
@@ -522,7 +515,7 @@ const InteractiveReadingRoom = () => {
               </div>
 
               {/* Reader Footer */}
-              <div className="px-4 sm:px-6 py-3 border-t border-black/[0.08] bg-white flex items-center justify-between gap-3 shrink-0">
+              <div className="px-4 sm:px-6 py-3 border-t border-[#e4d5ca] bg-[#fffdf9] flex items-center justify-between gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -530,13 +523,13 @@ const InteractiveReadingRoom = () => {
                     setShowNote(false);
                   }}
                   disabled={activeIdx === 0}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/[0.12] text-xs font-medium text-ink hover:border-terracotta hover:-translate-y-px transition-all disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+                  className="rr-btn-secondary inline-flex items-center gap-1.5 px-4 py-1.5 text-xs disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e]"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   Previous
                 </button>
 
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                <span className="rr-sans text-[11px] uppercase tracking-[0.14em] text-[#705054]">
                   Chapter {activeIdx + 1} of {CHAPTERS.length}
                 </span>
 
@@ -547,9 +540,16 @@ const InteractiveReadingRoom = () => {
                     setShowNote(false);
                   }}
                   disabled={!nextChapter}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-terracotta text-white hover:bg-terracottaDark hover:-translate-y-px transition-all text-xs font-semibold disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
+                  className="rr-btn-primary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 text-xs disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e] focus-visible:ring-offset-2"
                 >
-                  {nextChapter ? `Next: ${nextChapter.title}` : "End of Preview"}
+                  {nextChapter ? (
+                    <>
+                      <span>Next</span>
+                      <span className="hidden sm:inline">: {nextChapter.title}</span>
+                    </>
+                  ) : (
+                    "End of Preview"
+                  )}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

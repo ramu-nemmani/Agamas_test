@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Outlet, Route, Routes } from "react-router-dom";
 import Categories from "./Categories";
 
-import Footer from "./Footer";
-import LandingPage from "./LandingPage";
-import Navbar from "./Navbar";
+import Footer from "./Layout/Footer";
+import LandingPage from "./LandingPage/LandingPage";
+import Navbar from "./Layout/Navbar";
 import VideoListPage from "./VideosList";
 import ContactPage from "./ContactPage";
 import AboutUsPage from "./AboutUsPage";
