@@ -5,10 +5,10 @@ import { useAuth } from "../context/AuthContext";
 import { db } from "../firebase";
 import { collection, query, where, getDocs } from "firebase/firestore";
 
-export default function AuthModal({ isOpen, onClose, onSuccess }) {
+export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "login" }) {
   const { loginWithEmail, signUpWithEmail, loginWithGoogle, resetPassword, resendVerificationEmail } = useAuth();
 
-  const [isLogin, setIsLogin] = useState(true); // true = Login, false = Sign Up
+  const [isLogin, setIsLogin] = useState(initialMode !== "signup"); // true = Login, false = Sign Up
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
@@ -28,6 +28,12 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
   const [showPassword, setShowPassword] = useState(false);
 
   const [isVerificationMode, setIsVerificationMode] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setIsLogin(initialMode !== "signup");
+    }
+  }, [isOpen, initialMode]);
 
   const startResendCountdown = (seconds = 60) => {
     setResendTimer(seconds);

@@ -2,35 +2,31 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const WhatsAppButton = () => {
-  const [showBubble, setShowBubble] = useState(false);
   const [wobble, setWobble] = useState(false);
   const location = useLocation();
-  const isChapterView = location.pathname.includes('/chapter-view');
+  const isChapterView = location.pathname.includes("/chapter-view");
 
   useEffect(() => {
-    // Show speech bubble after 2.5 seconds
-    const timer = setTimeout(() => {
-      setShowBubble(true);
-    }, 2500);
-
+    let resetTimer = null;
     // Trigger wobble animation every 6 seconds
     const interval = setInterval(() => {
       setWobble(true);
-      setTimeout(() => {
+      resetTimer = setTimeout(() => {
         setWobble(false);
       }, 1500);
     }, 6000);
 
     return () => {
-      clearTimeout(timer);
       clearInterval(interval);
+      if (resetTimer) clearTimeout(resetTimer);
     };
   }, []);
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-[9999] flex-col items-end ${isChapterView ? 'hidden sm:flex' : 'flex'}`}
-      onMouseLeave={() => setShowBubble(false)}
+      className={`fixed bottom-6 right-6 z-[9999] flex-col items-end ${
+        isChapterView ? "hidden sm:flex" : "flex"
+      }`}
     >
       {/* Embedded CSS Animations */}
       <style>{`
@@ -45,11 +41,6 @@ const WhatsAppButton = () => {
         }
         .wa-wobble {
           animation: wa-wobble 1.2s ease-in-out;
-        }
-        .wa-wave-hand {
-          animation: wa-wave 2s ease-in-out infinite;
-          transform-origin: 70% 70%;
-          display: inline-block;
         }
         @keyframes wa-pulse {
           0% {
@@ -77,68 +68,12 @@ const WhatsAppButton = () => {
           60% { transform: rotate(6deg) scale(1.08); }
           75% { transform: rotate(-3deg) scale(1.08); }
         }
-        @keyframes wa-wave {
-          0%, 100% { transform: rotate(0deg); }
-          20%, 60% { transform: rotate(-12deg); }
-          40%, 80% { transform: rotate(14deg); }
-        }
       `}</style>
-
-      {/* Dismissible Preview Chat Card */}
-      {showBubble && (
-        <div className="mb-4 w-64 bg-white rounded-2xl shadow-2xl border border-[#e8e0d8] p-5 transition-all duration-300 relative select-none flex flex-col items-center text-center">
-          {/* Close button */}
-          <button
-            onClick={() => setShowBubble(false)}
-            className="absolute top-3.5 right-3.5 text-[#a0a0a0] hover:text-[#cd5c3d] text-xs font-semibold p-1 transition-colors"
-            aria-label="Close"
-          >
-            ✕
-          </button>
-
-          {/* Waving Hand Emoji */}
-          <div className="mb-3 text-5xl">
-            <span className="wa-wave-hand">👋</span>
-          </div>
-
-          {/* Heading */}
-          <h4 className="text-sm font-bold text-[#1e1e1e] font-sans mb-1.5">
-            What are you looking for?
-          </h4>
-
-          {/* Description */}
-          <p className="mb-4 text-[13px] text-[#666] leading-relaxed px-1">
-            Feel free to ask your questions here. We are always ready to assist
-            you all the time whenever you need.
-          </p>
-
-          {/* Button inside card */}
-          <a
-            href="https://wa.me/919030258383"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full bg-[#f4f7fa] hover:bg-[#eef2f6] text-[#0066cc] font-medium py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 border border-[#e0e8f0] transition-colors text-xs font-sans"
-          >
-            {/* Blue speech icon */}
-            <svg
-              className="w-3.5 h-3.5 text-[#0066cc]"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z" />
-            </svg>
-            Ask your question
-          </a>
-        </div>
-      )}
 
       {/* Action Buttons Row */}
       <div className="flex items-center justify-end">
         {/* Pulsing Glowing Button Container */}
-        <div
-          className="relative wa-float"
-          onMouseEnter={() => setShowBubble(true)}
-        >
+        <div className="relative wa-float">
           {/* Pulsing Halos */}
           <div className="absolute inset-0 rounded-full bg-[#25D366] wa-pulse-1 pointer-events-none" />
           <div className="absolute inset-0 rounded-full bg-[#25D366] wa-pulse-2 pointer-events-none" />

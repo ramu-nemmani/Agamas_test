@@ -100,33 +100,49 @@ export default function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Explore">
-          <h2>Explore</h2>
+        <nav aria-label="Quick Links">
+          <h2>Quick Links</h2>
           <a href="/#top" onClick={(e) => handleHashLinkClick(e, "top")}>
-            Start Here
+            Home
           </a>
-          <a href="/#library" onClick={(e) => handleHashLinkClick(e, "library")}>
-            Reading Room
-          </a>
-          <a href="/#talks" onClick={(e) => handleHashLinkClick(e, "talks")}>
-            Talks &amp; Videos
+          <a href="/#mission" onClick={(e) => handleHashLinkClick(e, "mission")}>
+            Vision &amp; Mission
           </a>
           <a href="/#teachers" onClick={(e) => handleHashLinkClick(e, "teachers")}>
-            Our Teachers
+            Leadership
           </a>
+          <a href="/#readers" onClick={(e) => handleHashLinkClick(e, "readers")}>
+            Testimonials
+          </a>
+        </nav>
+
+        <nav aria-label="Explore">
+          <h2>Explore</h2>
+          <a href="/#library" onClick={(e) => handleHashLinkClick(e, "library")}>
+            Sutras
+          </a>
+          <a href="/#reading-room" onClick={(e) => handleHashLinkClick(e, "reading-room")}>
+            Reading Room
+          </a>
+          <Link to="/video" onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}>
+            Videos
+          </Link>
           <Link to="/features" onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}>
             Features
+          </Link>
+          <Link to="/about-us" onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}>
+            About Us
           </Link>
         </nav>
 
         <nav aria-label="Foundation">
           <h2>Foundation</h2>
-          <a href="/#mission" onClick={(e) => handleHashLinkClick(e, "mission")}>
-            Vision &amp; Mission
-          </a>
           <a href="/#faq" onClick={(e) => handleHashLinkClick(e, "faq")}>
-            Frequently Asked Questions
+            FAQ
           </a>
+          <Link to="/tutorials" onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}>
+            Help
+          </Link>
           <Link to="/contact" onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}>
             Contact Us
           </Link>

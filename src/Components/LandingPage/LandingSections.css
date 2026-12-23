@@ -185,8 +185,8 @@
 .agamas-study #talks .session .poster {
   display: block;
   width: 100%;
-  aspect-ratio: 20 / 11;
-  border-radius: 5% / 9.09%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
   background-color: #142239;
   overflow: hidden;
   align-self: start;
@@ -196,12 +196,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  transform: scale(1.045);
   display: block;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .agamas-study #talks .session:hover .poster img {
-  transform: scale(1.03);
+  transform: scale(1.075);
 }
 
 .agamas-study #talks .session .text {
@@ -1639,10 +1641,11 @@
   --apricot: var(--cream);
 }
 
-/* Vision & Mission (#mission) — Dark Burgundy Surface & Larger Transparent Icons */
+/* Vision & Mission (#mission) â€” Dark Burgundy Surface & Larger Transparent Icons */
 .agamas-study #mission {
   background: var(--burgundy);
   color: #ffffff;
+  padding-block: clamp(64px, 7vw, 110px);
 }
 
 .agamas-study #mission .purpose-label,
@@ -1718,7 +1721,7 @@
   }
 }
 
-/* Talks & Videos (#talks) — Light Cream Surface */
+/* Talks & Videos (#talks) â€” Light Cream Surface */
 .agamas-study #talks {
   background: var(--cream);
   color: var(--ink);
@@ -1753,7 +1756,7 @@
   scrollbar-color: var(--burgundy) var(--cream);
 }
 
-/* Teachers (#teachers) — Dark Burgundy Surface + #ecddd4 Cards */
+/* Teachers (#teachers) â€” Dark Burgundy Surface + #ecddd4 Cards */
 .agamas-study #teachers {
   background: var(--burgundy);
   color: #ffffff;
@@ -1790,7 +1793,7 @@
   color: var(--body-color);
 }
 
-/* Testimonials (#readers) — Light Cream Surface + #ecddd4 Cards */
+/* Testimonials (#readers) â€” Light Cream Surface + #ecddd4 Cards */
 .agamas-study #readers {
   background: var(--cream);
   color: var(--ink);
@@ -1829,7 +1832,7 @@
   color: #ffffff;
 }
 
-/* FAQ (#faq) — Light Cream Surface */
+/* FAQ (#faq) â€” Light Cream Surface */
 .agamas-study #faq {
   background: var(--cream);
   color: var(--ink);
@@ -1861,7 +1864,7 @@
   color: var(--body-color);
 }
 
-/* CTA (#contact) — Dark Burgundy Surface */
+/* CTA (#contact) â€” Dark Burgundy Surface */
 .agamas-study #contact {
   background: var(--burgundy);
   color: #ffffff;
@@ -1986,10 +1989,11 @@
   --apricot: var(--cream);
 }
 
-/* Vision & Mission (#mission) — Dark Burgundy Surface & Larger Transparent Icons */
+/* Vision & Mission (#mission) â€” Dark Burgundy Surface & Larger Transparent Icons */
 .agamas-study #mission {
   background: var(--burgundy);
   color: #ffffff;
+  padding-block: clamp(64px, 7vw, 110px);
 }
 
 .agamas-study #mission .purpose-label,
@@ -2065,7 +2069,7 @@
   }
 }
 
-/* Talks & Videos (#talks) — Light Cream Surface */
+/* Talks & Videos (#talks) â€” Light Cream Surface */
 .agamas-study #talks {
   background: var(--cream);
   color: var(--ink);
@@ -2100,7 +2104,7 @@
   scrollbar-color: var(--burgundy) var(--cream);
 }
 
-/* Teachers (#teachers) — Dark Burgundy Surface + #ecddd4 Cards */
+/* Teachers (#teachers) â€” Dark Burgundy Surface + #ecddd4 Cards */
 .agamas-study #teachers {
   background: var(--burgundy);
   color: #ffffff;
@@ -2137,7 +2141,7 @@
   color: var(--body-color);
 }
 
-/* Testimonials (#readers) — Light Cream Surface + #ecddd4 Cards */
+/* Testimonials (#readers) â€” Light Cream Surface + #ecddd4 Cards */
 .agamas-study #readers {
   background: var(--cream);
   color: var(--ink);
@@ -2176,7 +2180,7 @@
   color: #ffffff;
 }
 
-/* FAQ (#faq) — Light Cream Surface */
+/* FAQ (#faq) â€” Light Cream Surface */
 .agamas-study #faq {
   background: var(--cream);
   color: var(--ink);
@@ -2208,7 +2212,7 @@
   color: var(--body-color);
 }
 
-/* CTA (#contact) — Dark Burgundy Surface */
+/* CTA (#contact) â€” Dark Burgundy Surface */
 .agamas-study #contact {
   background: var(--burgundy);
   color: #ffffff;
@@ -2308,17 +2312,1014 @@
 }
 
 /* =========================================================
-   RESPONSIVE GUARDRAILS (320px - 1920px)
+   FAQ SECTION (#agamas-faq-layout from agamas-reader-clean.html)
    ========================================================= */
-.agamas-study :is(#talks, #mission, #teachers, #readers, #faq, #contact) {
-  max-width: 100%;
-  overflow-x: clip;
+.agamas-study #faq {
+  background: var(--cream, #f6efe6);
+  color: var(--ink, #2a0d10);
+  padding: clamp(56px, 7vw, 110px) var(--edge);
 }
 
-@media (max-width: 380px) {
-  .agamas-study #contact .connect-panel .connect-actions a {
-    font-size: clamp(12px, 3.6vw, 14px);
-    padding: 8px 6px;
+.agamas-study #faq .faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3.2fr);
+  column-gap: clamp(40px, 6vw, 108px);
+  row-gap: 32px;
+  align-items: start;
+}
+
+.agamas-study #faq .faq-heading-block {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.agamas-study #faq .faq-label {
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--eyebrow-color, rgba(99, 0, 30, 0.7));
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.agamas-study #faq .faq-label::before,
+.agamas-study #faq .faq-label::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--divider-color, rgba(99, 0, 30, 0.35));
+}
+
+.agamas-study #faq #faq-heading {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--section-title-size, 46.0484px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: left;
+  color: var(--burgundy, #63001e);
+  margin: 0;
+}
+
+.agamas-study #faq #faq-heading span {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq .faq-help {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  max-width: 30ch;
+}
+
+.agamas-study #faq .faq-help h3 {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.2;
+  color: var(--burgundy, #63001e);
+  margin: 0 0 8px;
+}
+
+.agamas-study #faq .faq-help p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--body-color, rgba(42, 13, 16, 0.75));
+  margin: 0 0 22px;
+}
+
+.agamas-study #faq .faq-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 400;
+  font-size: var(--button-size, 15px);
+  line-height: 1.25;
+  text-decoration: none;
+  background: #ff99d3;
+  color: #3d0012;
+  border: 0;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.15s ease,
+    translate 0.15s ease;
+}
+
+.agamas-study #faq .faq-contact svg.action-arrow {
+  width: 1.15em;
+  height: 1.15em;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+  transition: translate 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.agamas-study #faq .faq-contact:is(:focus-visible, :active) {
+  background: #63001e;
+  color: #f6efe6;
+}
+
+.agamas-study #faq .faq-contact:focus-visible {
+  outline: 2px solid #63001e;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .agamas-study #faq .faq-contact:hover {
+    background: #63001e;
+    color: #f6efe6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .agamas-study #faq .faq-contact:hover {
+      translate: 0 -2px;
+    }
+
+    .agamas-study #faq .faq-contact:hover svg.action-arrow {
+      translate: 6px 0;
+    }
+  }
+}
+
+.agamas-study #faq .faq-list {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.agamas-study #faq details {
+  background: #efe5da;
+  border-radius: 16px;
+  padding: 0 22px;
+  border: 0;
+  color: var(--ink, #2a0d10);
+  transition: background-color 0.2s;
+}
+
+.agamas-study #faq details[open] {
+  background: #ebded3;
+}
+
+.agamas-study #faq summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink, #2a0d10);
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.agamas-study #faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.agamas-study #faq summary:hover,
+.agamas-study #faq details[open] summary {
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq summary span:nth-child(2) {
+  flex: 1;
+}
+
+.agamas-study #faq .faq-num {
+  flex: none;
+  font-family: Questrial, Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--eyebrow-color, rgba(99, 0, 30, 0.7));
+  padding-top: 2px;
+}
+
+.agamas-study #faq summary i {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq summary i::before,
+.agamas-study #faq summary i::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: currentColor;
+  height: 1.5px;
+  width: 14px;
+}
+
+.agamas-study #faq summary i::after {
+  transform: rotate(90deg);
+  transition: transform 0.25s;
+}
+
+.agamas-study #faq details[open] i::after {
+  transform: rotate(0);
+}
+
+.agamas-study #faq details p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--body-color, rgba(42, 13, 16, 0.75));
+  padding: 0 36px 20px 34px;
+  margin: 0;
+  max-width: none;
+}
+
+@media (max-width: 850px) {
+  .agamas-study #faq .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .agamas-study #faq .faq-heading-block,
+  .agamas-study #faq .faq-list,
+  .agamas-study #faq .faq-help {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .agamas-study #faq .faq-help {
+    order: 2;
+    max-width: none;
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .agamas-study #faq details {
+    padding: 0 16px;
+  }
+
+  .agamas-study #faq summary {
+    font-size: 18px;
+    padding: 15px 0;
+    gap: 12px;
+  }
+
+  .agamas-study #faq details p {
+    padding: 0 0 18px 26px;
+  }
+}
+
+/* =========================================================
+   CTA SECTION (#contact / .signup-panel from agamas-reader-clean.html)
+   ========================================================= */
+.agamas-study #contact {
+  --cta-nav: var(--nav-height, var(--header-height, 72px));
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--edge);
+  background: var(--burgundy, #63001e);
+  color: #ffffff;
+  scroll-margin-top: var(--cta-nav);
+}
+
+.agamas-study #contact .signup-panel {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(18px, 2.5vh, 28px);
+  padding: clamp(72px, 8vh, 108px) 0 clamp(48px, 6vh, 80px);
+  max-width: 720px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.agamas-study #contact .signup-heading {
+  min-width: 0;
+  width: 100%;
+}
+
+.agamas-study #contact .signup-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 16px;
+}
+
+.agamas-study #contact .signup-eyebrow::before,
+.agamas-study #contact .signup-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  flex: none;
+}
+
+.agamas-study #contact .signup-panel #contact-title {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(36px, calc(24px + 2.5vw), 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.agamas-study #contact .signup-panel p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 54ch;
+  margin: 0;
+}
+
+.agamas-study #contact .signup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.agamas-study #contact .signup-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: Questrial, Arial, sans-serif;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, translate 0.15s,
+    border-color 0.15s;
+}
+
+.agamas-study #contact .signup-links a:first-child {
+  background: #ff99d3;
+  color: #3d0012;
+  border: 1.5px solid transparent;
+}
+
+.agamas-study #contact .signup-links a:first-child:hover {
+  background: #f6efe6;
+  color: #3d0012;
+  translate: 0 -2px;
+}
+
+.agamas-study #contact .signup-links a:first-child svg.action-arrow {
+  transition: translate 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.agamas-study #contact .signup-links a:first-child:hover svg.action-arrow {
+  translate: 6px 0;
+}
+
+.agamas-study #contact .signup-links a:last-child {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+.agamas-study #contact .signup-links a:last-child:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  translate: 0 -2px;
+}
+
+@media (max-width: 520px) {
+  .agamas-study #contact .signup-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .agamas-study #contact .signup-eyebrow::before,
+  .agamas-study #contact .signup-eyebrow::after {
+    width: 18px;
+  }
+
+  .agamas-study #contact .signup-links {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .agamas-study #contact .signup-links a {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   UNIFORM RESPONSIVE SECTION SPACING (Equal Top & Bottom)
+   ========================================================= */
+.agamas-study {
+  --uniform-section-space: clamp(56px, 6vw, 96px);
+}
+
+.agamas-study :is(#mission, #talks, #teachers, #faq, #contact) {
+  margin: 0;
+  padding: var(--uniform-section-space) var(--edge);
+}
+
+.agamas-study #readers {
+  margin: 0;
+  padding: var(--uniform-section-space) 0;
+}
+
+.agamas-study #contact {
+  margin: 0;
+  padding: var(--uniform-section-space) var(--edge);
+  min-height: calc(100vh - var(--nav-height, 84px));
+  min-height: calc(100svh - var(--nav-height, 84px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agamas-study #contact .signup-panel {
+  min-height: 0;
+  max-width: 820px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+.agamas-study #contact .signup-eyebrow {
+  font-size: clamp(11px, 0.85vw, 14px);
+  letter-spacing: 0.14em;
+}
+
+.agamas-study #contact .signup-panel #contact-title {
+  font-size: clamp(34px, 4.55vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.agamas-study #contact .signup-panel p {
+  font-size: clamp(16px, 1.25vw, 21px);
+  line-height: 1.48;
+  max-width: 56ch;
+}
+
+.agamas-study #contact .signup-links a {
+  font-size: clamp(15px, 1.05vw, 18px);
+}
+
+@media (max-width: 1020px) {
+  .agamas-study {
+    --uniform-section-space: clamp(44px, 6vw, 72px);
+  }
+}
+
+@media (max-width: 600px) {
+  .agamas-study {
+    --uniform-section-space: clamp(36px, 8vw, 52px);
+  }
+
+  .agamas-study #contact .signup-panel #contact-title {
+    font-size: clamp(32px, 8.2vw, 44px);
+  }
+
+  .agamas-study #contact .signup-panel p {
+    font-size: clamp(15px, 4vw, 18px);
+  }
+}
+
+/* =========================================================
+   FAQ SECTION (#agamas-faq-layout from agamas-reader-clean.html)
+   ========================================================= */
+.agamas-study #faq {
+  background: var(--cream, #f6efe6);
+  color: var(--ink, #2a0d10);
+  padding: clamp(56px, 7vw, 110px) var(--edge);
+}
+
+.agamas-study #faq .faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3.2fr);
+  column-gap: clamp(40px, 6vw, 108px);
+  row-gap: 32px;
+  align-items: start;
+}
+
+.agamas-study #faq .faq-heading-block {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.agamas-study #faq .faq-label {
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--eyebrow-color, rgba(99, 0, 30, 0.7));
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.agamas-study #faq .faq-label::before,
+.agamas-study #faq .faq-label::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--divider-color, rgba(99, 0, 30, 0.35));
+}
+
+.agamas-study #faq #faq-heading {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--section-title-size, 46.0484px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: left;
+  color: var(--burgundy, #63001e);
+  margin: 0;
+}
+
+.agamas-study #faq #faq-heading span {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq .faq-help {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  max-width: 30ch;
+}
+
+.agamas-study #faq .faq-help h3 {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.2;
+  color: var(--burgundy, #63001e);
+  margin: 0 0 8px;
+}
+
+.agamas-study #faq .faq-help p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--body-color, rgba(42, 13, 16, 0.75));
+  margin: 0 0 22px;
+}
+
+.agamas-study #faq .faq-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 400;
+  font-size: var(--button-size, 15px);
+  line-height: 1.25;
+  text-decoration: none;
+  background: #ff99d3;
+  color: #3d0012;
+  border: 0;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.15s ease,
+    translate 0.15s ease;
+}
+
+.agamas-study #faq .faq-contact svg.action-arrow {
+  width: 1.15em;
+  height: 1.15em;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+  transition: translate 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.agamas-study #faq .faq-contact:is(:focus-visible, :active) {
+  background: #63001e;
+  color: #f6efe6;
+}
+
+.agamas-study #faq .faq-contact:focus-visible {
+  outline: 2px solid #63001e;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .agamas-study #faq .faq-contact:hover {
+    background: #63001e;
+    color: #f6efe6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .agamas-study #faq .faq-contact:hover {
+      translate: 0 -2px;
+    }
+
+    .agamas-study #faq .faq-contact:hover svg.action-arrow {
+      translate: 6px 0;
+    }
+  }
+}
+
+.agamas-study #faq .faq-list {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.agamas-study #faq details {
+  background: #efe5da;
+  border-radius: 16px;
+  padding: 0 22px;
+  border: 0;
+  color: var(--ink, #2a0d10);
+  transition: background-color 0.2s;
+}
+
+.agamas-study #faq details[open] {
+  background: #ebded3;
+}
+
+.agamas-study #faq summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink, #2a0d10);
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.agamas-study #faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.agamas-study #faq summary:hover,
+.agamas-study #faq details[open] summary {
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq summary span:nth-child(2) {
+  flex: 1;
+}
+
+.agamas-study #faq .faq-num {
+  flex: none;
+  font-family: Questrial, Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--eyebrow-color, rgba(99, 0, 30, 0.7));
+  padding-top: 2px;
+}
+
+.agamas-study #faq summary i {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq summary i::before,
+.agamas-study #faq summary i::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: currentColor;
+  height: 1.5px;
+  width: 14px;
+}
+
+.agamas-study #faq summary i::after {
+  transform: rotate(90deg);
+  transition: transform 0.25s;
+}
+
+.agamas-study #faq details[open] i::after {
+  transform: rotate(0);
+}
+
+.agamas-study #faq details p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--body-color, rgba(42, 13, 16, 0.75));
+  padding: 0 36px 20px 34px;
+  margin: 0;
+  max-width: none;
+}
+
+@media (max-width: 850px) {
+  .agamas-study #faq .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .agamas-study #faq .faq-heading-block,
+  .agamas-study #faq .faq-list,
+  .agamas-study #faq .faq-help {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .agamas-study #faq .faq-help {
+    order: 2;
+    max-width: none;
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .agamas-study #faq details {
+    padding: 0 16px;
+  }
+
+  .agamas-study #faq summary {
+    font-size: 18px;
+    padding: 15px 0;
+    gap: 12px;
+  }
+
+  .agamas-study #faq details p {
+    padding: 0 0 18px 26px;
+  }
+}
+
+/* =========================================================
+   CTA SECTION (#contact / .signup-panel from agamas-reader-clean.html)
+   ========================================================= */
+.agamas-study #contact {
+  --cta-nav: var(--nav-height, var(--header-height, 72px));
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--edge);
+  background: var(--burgundy, #63001e);
+  color: #ffffff;
+  scroll-margin-top: var(--cta-nav);
+}
+
+.agamas-study #contact .signup-panel {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(18px, 2.5vh, 28px);
+  padding: clamp(72px, 8vh, 108px) 0 clamp(48px, 6vh, 80px);
+  max-width: 720px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.agamas-study #contact .signup-heading {
+  min-width: 0;
+  width: 100%;
+}
+
+.agamas-study #contact .signup-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 16px;
+}
+
+.agamas-study #contact .signup-eyebrow::before,
+.agamas-study #contact .signup-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  flex: none;
+}
+
+.agamas-study #contact .signup-panel #contact-title {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(36px, calc(24px + 2.5vw), 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.agamas-study #contact .signup-panel p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 54ch;
+  margin: 0;
+}
+
+.agamas-study #contact .signup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.agamas-study #contact .signup-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: Questrial, Arial, sans-serif;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, translate 0.15s,
+    border-color 0.15s;
+}
+
+.agamas-study #contact .signup-links a:first-child {
+  background: #ff99d3;
+  color: #3d0012;
+  border: 1.5px solid transparent;
+}
+
+.agamas-study #contact .signup-links a:first-child:hover {
+  background: #f6efe6;
+  color: #3d0012;
+  translate: 0 -2px;
+}
+
+.agamas-study #contact .signup-links a:first-child svg.action-arrow {
+  transition: translate 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.agamas-study #contact .signup-links a:first-child:hover svg.action-arrow {
+  translate: 6px 0;
+}
+
+.agamas-study #contact .signup-links a:last-child {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+.agamas-study #contact .signup-links a:last-child:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  translate: 0 -2px;
+}
+
+@media (max-width: 520px) {
+  .agamas-study #contact .signup-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .agamas-study #contact .signup-eyebrow::before,
+  .agamas-study #contact .signup-eyebrow::after {
+    width: 18px;
+  }
+
+  .agamas-study #contact .signup-links {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .agamas-study #contact .signup-links a {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   UNIFORM RESPONSIVE SECTION SPACING (Equal Top & Bottom)
+   ========================================================= */
+.agamas-study {
+  --uniform-section-space: clamp(56px, 6vw, 96px);
+}
+
+.agamas-study :is(#mission, #talks, #teachers, #faq, #contact) {
+  margin: 0;
+  padding: var(--uniform-section-space) var(--edge);
+}
+
+.agamas-study #readers {
+  margin: 0;
+  padding: var(--uniform-section-space) 0;
+}
+
+.agamas-study #contact {
+  margin: 0;
+  padding: var(--uniform-section-space) var(--edge);
+  min-height: calc(100vh - var(--nav-height, 84px));
+  min-height: calc(100svh - var(--nav-height, 84px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agamas-study #contact .signup-panel {
+  min-height: 0;
+  max-width: 820px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+.agamas-study #contact .signup-eyebrow {
+  font-size: clamp(11px, 0.85vw, 14px);
+  letter-spacing: 0.14em;
+}
+
+.agamas-study #contact .signup-panel #contact-title {
+  font-size: clamp(34px, 4.55vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.agamas-study #contact .signup-panel p {
+  font-size: clamp(16px, 1.25vw, 21px);
+  line-height: 1.48;
+  max-width: 56ch;
+}
+
+.agamas-study #contact .signup-links a {
+  font-size: clamp(15px, 1.05vw, 18px);
+}
+
+@media (max-width: 1020px) {
+  .agamas-study {
+    --uniform-section-space: clamp(44px, 6vw, 72px);
+  }
+}
+
+@media (max-width: 600px) {
+  .agamas-study {
+    --uniform-section-space: clamp(36px, 8vw, 52px);
+  }
+
+  .agamas-study #contact .signup-panel #contact-title {
+    font-size: clamp(32px, 8.2vw, 44px);
+  }
+
+  .agamas-study #contact .signup-panel p {
+    font-size: clamp(15px, 4vw, 18px);
   }
 }
 
@@ -2334,5 +3335,511 @@
   .agamas-study #contact .connect-panel .connect-actions a {
     font-size: clamp(12px, 3.6vw, 14px);
     padding: 8px 6px;
+  }
+}
+
+/* =========================================================
+   FAQ SECTION (#agamas-faq-layout from agamas-reader-clean.html)
+   ========================================================= */
+.agamas-study #faq {
+  background: var(--cream, #f6efe6);
+  color: var(--ink, #2a0d10);
+  padding: clamp(56px, 7vw, 110px) var(--edge);
+}
+
+.agamas-study #faq .faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3.2fr);
+  column-gap: clamp(40px, 6vw, 108px);
+  row-gap: 32px;
+  align-items: start;
+}
+
+.agamas-study #faq .faq-heading-block {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.agamas-study #faq .faq-label {
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--eyebrow-color, rgba(99, 0, 30, 0.7));
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.agamas-study #faq .faq-label::before,
+.agamas-study #faq .faq-label::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--divider-color, rgba(99, 0, 30, 0.35));
+}
+
+.agamas-study #faq #faq-heading {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--section-title-size, 46.0484px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: left;
+  color: var(--burgundy, #63001e);
+  margin: 0;
+}
+
+.agamas-study #faq #faq-heading span {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq .faq-help {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  max-width: 30ch;
+}
+
+.agamas-study #faq .faq-help h3 {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.2;
+  color: var(--burgundy, #63001e);
+  margin: 0 0 8px;
+}
+
+.agamas-study #faq .faq-help p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--body-color, rgba(42, 13, 16, 0.75));
+  margin: 0 0 22px;
+}
+
+.agamas-study #faq .faq-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 400;
+  font-size: var(--button-size, 15px);
+  line-height: 1.25;
+  text-decoration: none;
+  background: #ff99d3;
+  color: #3d0012;
+  border: 0;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.15s ease,
+    translate 0.15s ease;
+}
+
+.agamas-study #faq .faq-contact svg.action-arrow {
+  width: 1.15em;
+  height: 1.15em;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+  transition: translate 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.agamas-study #faq .faq-contact:is(:focus-visible, :active) {
+  background: #63001e;
+  color: #f6efe6;
+}
+
+.agamas-study #faq .faq-contact:focus-visible {
+  outline: 2px solid #63001e;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .agamas-study #faq .faq-contact:hover {
+    background: #63001e;
+    color: #f6efe6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .agamas-study #faq .faq-contact:hover {
+      translate: 0 -2px;
+    }
+
+    .agamas-study #faq .faq-contact:hover svg.action-arrow {
+      translate: 6px 0;
+    }
+  }
+}
+
+.agamas-study #faq .faq-list {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.agamas-study #faq details {
+  background: #efe5da;
+  border-radius: 16px;
+  padding: 0 22px;
+  border: 0;
+  color: var(--ink, #2a0d10);
+  transition: background-color 0.2s;
+}
+
+.agamas-study #faq details[open] {
+  background: #ebded3;
+}
+
+.agamas-study #faq summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink, #2a0d10);
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.agamas-study #faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.agamas-study #faq summary:hover,
+.agamas-study #faq details[open] summary {
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq summary span:nth-child(2) {
+  flex: 1;
+}
+
+.agamas-study #faq .faq-num {
+  flex: none;
+  font-family: Questrial, Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--eyebrow-color, rgba(99, 0, 30, 0.7));
+  padding-top: 2px;
+}
+
+.agamas-study #faq summary i {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--burgundy, #63001e);
+}
+
+.agamas-study #faq summary i::before,
+.agamas-study #faq summary i::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: currentColor;
+  height: 1.5px;
+  width: 14px;
+}
+
+.agamas-study #faq summary i::after {
+  transform: rotate(90deg);
+  transition: transform 0.25s;
+}
+
+.agamas-study #faq details[open] i::after {
+  transform: rotate(0);
+}
+
+.agamas-study #faq details p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--body-color, rgba(42, 13, 16, 0.75));
+  padding: 0 36px 20px 34px;
+  margin: 0;
+  max-width: none;
+}
+
+@media (max-width: 850px) {
+  .agamas-study #faq .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .agamas-study #faq .faq-heading-block,
+  .agamas-study #faq .faq-list,
+  .agamas-study #faq .faq-help {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .agamas-study #faq .faq-help {
+    order: 2;
+    max-width: none;
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .agamas-study #faq details {
+    padding: 0 16px;
+  }
+
+  .agamas-study #faq summary {
+    font-size: 18px;
+    padding: 15px 0;
+    gap: 12px;
+  }
+
+  .agamas-study #faq details p {
+    padding: 0 0 18px 26px;
+  }
+}
+
+/* =========================================================
+   CTA SECTION (#contact / .signup-panel from agamas-reader-clean.html)
+   ========================================================= */
+.agamas-study #contact {
+  --cta-nav: var(--nav-height, var(--header-height, 72px));
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--edge);
+  background: var(--burgundy, #63001e);
+  color: #ffffff;
+  scroll-margin-top: var(--cta-nav);
+}
+
+.agamas-study #contact .signup-panel {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(18px, 2.5vh, 28px);
+  padding: clamp(72px, 8vh, 108px) 0 clamp(48px, 6vh, 80px);
+  max-width: 720px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.agamas-study #contact .signup-heading {
+  min-width: 0;
+  width: 100%;
+}
+
+.agamas-study #contact .signup-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: Questrial, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 16px;
+}
+
+.agamas-study #contact .signup-eyebrow::before,
+.agamas-study #contact .signup-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  flex: none;
+}
+
+.agamas-study #contact .signup-panel #contact-title {
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(36px, calc(24px + 2.5vw), 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.agamas-study #contact .signup-panel p {
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 54ch;
+  margin: 0;
+}
+
+.agamas-study #contact .signup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.agamas-study #contact .signup-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: Questrial, Arial, sans-serif;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, translate 0.15s,
+    border-color 0.15s;
+}
+
+.agamas-study #contact .signup-links a:first-child {
+  background: #ff99d3;
+  color: #3d0012;
+  border: 1.5px solid transparent;
+}
+
+.agamas-study #contact .signup-links a:first-child:hover {
+  background: #f6efe6;
+  color: #3d0012;
+  translate: 0 -2px;
+}
+
+.agamas-study #contact .signup-links a:first-child svg.action-arrow {
+  transition: translate 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.agamas-study #contact .signup-links a:first-child:hover svg.action-arrow {
+  translate: 6px 0;
+}
+
+.agamas-study #contact .signup-links a:last-child {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+.agamas-study #contact .signup-links a:last-child:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  translate: 0 -2px;
+}
+
+@media (max-width: 520px) {
+  .agamas-study #contact .signup-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .agamas-study #contact .signup-eyebrow::before,
+  .agamas-study #contact .signup-eyebrow::after {
+    width: 18px;
+  }
+
+  .agamas-study #contact .signup-links {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .agamas-study #contact .signup-links a {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   UNIFORM RESPONSIVE SECTION SPACING (Equal Top & Bottom)
+   ========================================================= */
+.agamas-study {
+  --uniform-section-space: clamp(56px, 6vw, 96px);
+}
+
+.agamas-study :is(#mission, #talks, #teachers, #faq, #contact) {
+  margin: 0;
+  padding: var(--uniform-section-space) var(--edge);
+}
+
+.agamas-study #readers {
+  margin: 0;
+  padding: var(--uniform-section-space) 0;
+}
+
+.agamas-study #contact {
+  margin: 0;
+  padding: var(--uniform-section-space) var(--edge);
+  min-height: calc(100vh - var(--nav-height, 84px));
+  min-height: calc(100svh - var(--nav-height, 84px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agamas-study #contact .signup-panel {
+  min-height: 0;
+  max-width: 820px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+.agamas-study #contact .signup-eyebrow {
+  font-size: clamp(11px, 0.85vw, 14px);
+  letter-spacing: 0.14em;
+}
+
+.agamas-study #contact .signup-panel #contact-title {
+  font-size: clamp(34px, 4.55vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.agamas-study #contact .signup-panel p {
+  font-size: clamp(16px, 1.25vw, 21px);
+  line-height: 1.48;
+  max-width: 56ch;
+}
+
+.agamas-study #contact .signup-links a {
+  font-size: clamp(15px, 1.05vw, 18px);
+}
+
+@media (max-width: 1020px) {
+  .agamas-study {
+    --uniform-section-space: clamp(44px, 6vw, 72px);
+  }
+}
+
+@media (max-width: 600px) {
+  .agamas-study {
+    --uniform-section-space: clamp(36px, 8vw, 52px);
+  }
+
+  .agamas-study #contact .signup-panel #contact-title {
+    font-size: clamp(32px, 8.2vw, 44px);
+  }
+
+  .agamas-study #contact .signup-panel p {
+    font-size: clamp(15px, 4vw, 18px);
   }
 }

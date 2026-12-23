@@ -1,6 +1,7 @@
-/* Scoped design tokens & typography for Interactive Reading Room
-   Matching #reading-room-theme in agamas-larger-vision-icons.html */
-#reading-room.agamas-reading-room {
+/* Scoped styles for Interactive Reading Room (#reading-room)
+   Matching agamas-reader-clean.html */
+
+#reading-room {
   --cream: #f6efe6;
   --burgundy: #63001e;
   --ink: #2a0d10;
@@ -15,67 +16,70 @@
   --button-rose: #ff99d3;
   --button-burgundy: #3d0012;
   --button-cream: #f6efe6;
-
   --edge: clamp(4%, calc(15% - 112px), 7%);
-  --nav-height: 84px;
-  --section-title-size: clamp(32px, 3.4vw, 46.0484px);
-  --section-leading: 1.06;
+  --section-space: clamp(44px, 5.25vw, 96px);
+  --section-title-size: clamp(32px, 5vw, 46.0484px);
+  --section-leading: 1.05;
+  --reader-nav: var(--nav-height, var(--header-height, 72px));
+  --size: 18px;
+  --wine: var(--burgundy);
+  --hair: var(--line);
+  --night: var(--burgundy);
+  --accent: var(--burgundy);
 
+  position: relative;
+  z-index: 9;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--reader-nav));
+  min-height: calc(100dvh - var(--reader-nav));
+  margin: 0;
+  padding-block: clamp(56px, 6vw, 96px);
+  padding-inline: var(--edge);
+  gap: clamp(10px, 2dvh, 24px);
+  scroll-margin-top: var(--reader-nav);
   background-color: var(--cream);
   color: var(--ink);
-  font-family: Questrial, Arial, sans-serif;
-  font-weight: 400;
-  padding-block: clamp(28px, 3.2vh, 52px);
-  padding-inline: var(--edge);
-  scroll-margin-top: var(--nav-height);
+  font: 400 16px/1.5 Questrial, Arial, sans-serif;
   overflow-x: clip;
 }
 
-@media (min-width: 1024px) {
-  #reading-room.agamas-reading-room {
-    min-height: calc(100svh - var(--nav-height));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+#reading-room * {
+  box-sizing: border-box;
 }
 
-@media (max-width: 1020px) {
-  #reading-room.agamas-reading-room {
-    --nav-height: 74px;
-    --section-title-size: clamp(30px, 4.5vw, 42px);
-    --section-leading: 1.1;
-    padding-block: clamp(36px, 5vw, 64px);
-  }
+#reading-room [hidden] {
+  display: none !important;
 }
 
-@media (max-width: 600px) {
-  #reading-room.agamas-reading-room {
-    --edge: max(14px, 4%);
-    --section-title-size: clamp(26px, 7.9vw, 34px);
-    padding-block: 36px;
-  }
+#reading-room :is(p, h2, h3) {
+  margin: 0;
 }
 
-#reading-room.agamas-reading-room .rr-container {
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 2.4vh, 30px);
-}
-
-#reading-room.agamas-reading-room .rr-kicker {
-  font-family: Questrial, Arial, sans-serif;
-  font-weight: 600;
-  font-size: 11px;
+#reading-room small,
+#reading-room .rrfoot span {
+  font: 600 11px/1.5 Questrial, Arial, sans-serif;
+  color: var(--eyebrow-color);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--eyebrow-color);
-  margin: 0 0 8px;
 }
 
-#reading-room.agamas-reading-room .rr-title {
+#reading-room .rrhead,
+#reading-room .rrtools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+#reading-room .rrhead {
+  margin: 0;
+  flex: none;
+  gap: 24px;
+}
+
+#reading-room #rrtitle {
   font-family: "Crimson Text", Georgia, serif;
   font-weight: 400;
   font-style: normal;
@@ -84,117 +88,822 @@
   line-height: var(--section-leading);
   letter-spacing: -0.03em;
   color: var(--burgundy);
-  margin: 0;
+  margin-top: 9px;
 }
 
-#reading-room.agamas-reading-room .rr-title span {
+#reading-room #rrtitle span {
   font: inherit;
-  font-style: normal;
   letter-spacing: inherit;
   color: var(--burgundy);
 }
 
-#reading-room.agamas-reading-room .rr-intro {
-  font-family: Questrial, Arial, sans-serif;
-  font-weight: 400;
-  font-size: clamp(15px, 1.1vw, 18px);
-  line-height: 1.5;
-  color: var(--body-color);
+#reading-room .rrhead p {
+  max-width: min(48ch, 43%);
   border-left: 2px solid var(--divider-color);
   padding-left: 18px;
-  margin: 0;
-  max-width: 46ch;
+  font-family: Questrial, Arial, sans-serif;
+  font-size: clamp(15px, 1.12vw, 18px);
+  line-height: 1.4;
+  color: var(--body-color);
 }
 
-#reading-room.agamas-reading-room .rr-shell {
-  background-color: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 24px;
+#reading-room.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  overflow: auto;
+}
+
+#reading-room.expanded .rrhead {
+  display: none;
+}
+
+#reading-room.expanded .folioReader {
+  min-height: 100dvh;
+  border-radius: 0;
+}
+
+#reading-room .folioReader {
+  flex: 1 1 0%;
+  height: clamp(500px, 66dvh, 700px);
+  min-height: 0;
+  position: relative;
+  display: flex;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
   overflow: hidden;
+  font: 400 19px/1.35 "Crimson Text", Georgia, serif;
+  text-align: left;
+  box-shadow: none;
+}
+
+#reading-room .folioReader aside {
+  width: 26%;
+  min-width: 254px;
+  min-height: 0;
+  overflow: auto;
   display: flex;
   flex-direction: column;
-  width: 100%;
-  min-width: 0;
+  background: var(--rail);
+  padding: clamp(8px, 2dvh, 24px) 0;
 }
 
-@media (min-width: 1024px) {
-  #reading-room.agamas-reading-room .rr-shell {
-    height: clamp(430px, 60svh, 590px);
+#reading-room .folioReader .chapterTag {
+  font: 500 11px/1.45 Questrial, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--eyebrow-color);
+}
+
+#reading-room .folioReader aside .chapterTag {
+  margin: clamp(6px, 1.6dvh, 20px) 8% 14px;
+}
+
+#reading-room .folioReader button,
+#reading-room .folioReader select {
+  font: inherit;
+  color: inherit;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 42px;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+
+#reading-room .folioReader :is(aside, .controls) button,
+#reading-room .folioReader .controls :is(.sizePick, #rrlang) {
+  background: transparent;
+  color: var(--burgundy);
+  box-shadow: none;
+  border: 0;
+  outline-offset: -3px;
+  text-decoration: none;
+  transition: none;
+  translate: none;
+}
+
+#reading-room .folioReader aside > button {
+  font-size: 28px;
+  padding: 6px 8%;
+  background: transparent;
+}
+
+#reading-room .folioReader svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+#reading-room .folioReader aside nav {
+  display: block;
+}
+
+#reading-room .folioReader aside nav button {
+  width: 100%;
+  padding: clamp(7px, 1.45dvh, 16px) 6%;
+  border-left: 5px solid transparent;
+  border-radius: 0;
+  margin: 4px 0;
+  box-shadow: none;
+  align-items: baseline;
+  justify-content: flex-start;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  font: 400 16px/1.45 Questrial, Arial, sans-serif;
+  cursor: pointer;
+}
+
+#reading-room .folioReader aside nav button span {
+  font: inherit;
+  color: inherit;
+  font-size: clamp(17px, 1.34vw, 22px);
+}
+
+#reading-room .folioReader aside nav button span:first-child {
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #reading-room .folioReader aside nav button:not([aria-current="true"]):hover {
+    background: var(--blush);
+    color: var(--burgundy);
   }
 }
 
-#reading-room.agamas-reading-room .rr-sidebar {
-  background-color: var(--rail);
-  border-color: var(--line);
-}
-
-#reading-room.agamas-reading-room .rr-sidebar-head {
-  background-color: var(--rail);
-  border-color: var(--line);
-}
-
-#reading-room.agamas-reading-room .rr-toolbar {
-  background-color: #fbf5ef;
-  border-color: var(--line);
-}
-
-#reading-room.agamas-reading-room .rr-serif {
-  font-family: "Crimson Text", Georgia, serif;
-  font-weight: 400;
-}
-
-#reading-room.agamas-reading-room .rr-sans {
-  font-family: Questrial, Arial, sans-serif;
-  font-weight: 400;
-}
-
-#reading-room.agamas-reading-room .rr-toc-item {
+#reading-room .folioReader aside nav button:not([aria-current="true"]):focus-visible {
+  background: var(--blush);
   color: var(--burgundy);
-  border: 0;
-  border-radius: 12px;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-#reading-room.agamas-reading-room .rr-toc-item:not(.is-active):hover {
-  background-color: #f2d5dc;
+@media (prefers-reduced-motion: no-preference) {
+  #reading-room .folioReader aside nav button {
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
 }
 
-#reading-room.agamas-reading-room .rr-toc-item.is-active {
-  background-color: var(--burgundy);
+#reading-room .folioReader aside nav button[aria-current="true"] {
+  background: var(--burgundy);
   color: #ffffff;
+  border-left-color: currentColor;
 }
 
-#reading-room.agamas-reading-room .rr-toc-item.is-active .rr-toc-sub {
-  color: #ffdee5;
+#reading-room .folioReader aside nav button[aria-current="true"] span {
+  font-weight: 600;
 }
 
-#reading-room.agamas-reading-room .rr-btn-primary {
-  background-color: var(--button-rose);
+#reading-room .folioReader .meter {
+  margin: auto 8% 0;
+  padding-top: 12px;
+  font: 400 14px/1.5 Questrial, Arial, sans-serif;
+  color: var(--ink);
+}
+
+#reading-room .folioReader .meter progress {
+  width: 100%;
+  height: 6px;
+  display: block;
+  accent-color: var(--wine);
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  appearance: none;
+}
+
+#reading-room .folioReader .meter progress::-webkit-progress-bar {
+  background: #e6d9d3;
+}
+
+#reading-room .folioReader .meter progress::-webkit-progress-value {
+  background: var(--wine);
+}
+
+#reading-room .folioReader .meter progress::-moz-progress-bar {
+  background: var(--wine);
+}
+
+#reading-room .folioReader .pagePane {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 3% clamp(8px, 1.8dvh, 22px);
+  overflow: auto;
+}
+
+#reading-room .folioReader .pagePane > * {
+  flex: none;
+}
+
+#reading-room .folioReader .landscape {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(12px, 2.3dvh, 32px);
+}
+
+#reading-room .folioReader .landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4% 0 auto;
+  width: 62%;
+  background: url("data:image/webp;base64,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") right 24% / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, #000 35%),
+    linear-gradient(to bottom, #000 84%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%),
+    linear-gradient(to bottom, #000 84%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+  z-index: -1;
+}
+
+#reading-room .folioReader .landscape h3 {
+  font: 400 clamp(28px, min(4vw, 6dvh), 60px) / 1.04 "Crimson Text", Georgia, serif;
+  margin: 4px 0 0;
+  color: var(--burgundy);
+  letter-spacing: -0.025em;
+  max-width: 69%;
+  text-wrap: balance;
+}
+
+#reading-room .folioReader .landscape em {
+  display: inline-block;
+  font-style: italic;
+  font-size: clamp(20px, 3.6dvh, 34px);
+  color: var(--muted);
+}
+
+#reading-room .folioReader .controls,
+#reading-room .folioReader .pageNav,
+#reading-room .folioReader .moreTools {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--hair);
+  gap: 4px;
+  font-size: 18px;
+}
+
+#reading-room .folioReader .controls {
+  border-bottom: 1px solid var(--hair);
+  padding: 4px 0;
+}
+
+#reading-room .folioReader :is(.controls, .moreTools, .pageNav, .rrtools) :is(button, select, input),
+#reading-room .sizePick {
+  font: 400 16px/1.3 Questrial, Arial, sans-serif;
+}
+
+#reading-room .folioReader :is(.controls, .moreTools) button,
+#reading-room .sizePick {
+  border-radius: 50px;
+  min-width: 40px;
+  justify-content: center;
+  text-align: center;
+}
+
+#reading-room .folioReader .controls button {
+  width: 42px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+#reading-room .folioReader .controls button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+#reading-room .folioReader .controls button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#reading-room .folioReader .controls #rrlang {
+  background: transparent;
+  margin-left: 0;
+  border-radius: 24px;
+  cursor: pointer;
+  max-width: none;
+  width: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 8px 38px 8px 14px;
+  min-height: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2363001e' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 15px 15px;
+}
+
+#reading-room #rrlang option[hidden] {
+  display: none;
+}
+
+#reading-room .sizePick {
+  position: relative;
+  margin-left: auto;
+  padding: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#reading-room .sizePick select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+#reading-room .folioReader .controls button[aria-pressed="true"],
+#reading-room .sizePick:hover,
+#reading-room .folioReader #rrlang:hover {
+  background: var(--blush);
+  color: var(--burgundy);
+}
+
+#reading-room .folioReader .controls button[aria-pressed="true"] svg {
+  fill: var(--wine);
+}
+
+#reading-room .sizePick:focus-within,
+#reading-room .folioReader :focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: -3px;
+}
+
+#reading-room .folioReader .rrtools {
+  min-height: 52px;
+  width: 100%;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+#reading-room .folioReader .rrtools input {
+  flex: 1;
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  padding: 8px 14px;
+  color: var(--ink);
+}
+
+#reading-room .folioReader .rrtools output {
+  font: 400 14px/1.3 Questrial, Arial, sans-serif;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+#reading-room .folioReader .pagePane .passages {
+  flex: 1 1 0%;
+  min-height: 72px;
+  overflow-y: auto;
+  padding: clamp(10px, 2dvh, 22px) 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--divider-color) transparent;
+}
+
+#reading-room .folioReader .parallel {
+  font: 400 var(--size) / 1.65 Questrial, "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+#reading-room .folioReader .dual .verse {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+#reading-room .folioReader .verse label {
+  font-family: Questrial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: var(--burgundy);
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+#reading-room .folioReader .verse > * {
+  display: block;
+}
+
+#reading-room .folioReader .verse > * + * {
+  padding-left: 8%;
+  border-left: 1px solid var(--hair);
+}
+
+#reading-room .folioReader .dual .verse > *:first-child {
+  padding-right: 7%;
+}
+
+#reading-room .folioReader .parallel .verse p {
+  display: block;
+  padding-top: clamp(10px, 1.8dvh, 20px);
+  font: 400 var(--size) / 1.65 Questrial, "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+  color: var(--ink);
+}
+
+#reading-room .folioReader .parallel [lang="zh-Hant"] {
+  font-family: "Songti TC", "Noto Serif CJK TC", serif;
+}
+
+#reading-room .folioReader .parallel .verse b {
+  font-family: Questrial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--burgundy);
+  margin-right: 12px;
+}
+
+#reading-room .folioReader mark {
+  background: var(--button-rose);
+  color: var(--button-burgundy);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+#reading-room .folioReader .pageNav {
+  justify-content: space-between;
+  padding-top: clamp(7px, 1.4dvh, 16px);
+  color: var(--wine);
+}
+
+#reading-room .folioReader .pageNav span {
+  display: none;
+  font: 600 11px/1.5 Questrial, Arial, sans-serif;
+  color: var(--eyebrow-color);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+#reading-room .folioReader .pageNav button {
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 22px;
+  min-height: 46px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+#reading-room .folioReader .pageNav button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+#reading-room .folioReader .pageNav button:first-child {
+  color: var(--burgundy);
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+#reading-room .folioReader .pageNav button:first-child:is(:hover, :focus-visible):enabled {
+  background: var(--burgundy);
+  color: var(--cream);
+  border-color: var(--burgundy);
+}
+
+#reading-room .folioReader .pageNav button[data-do="next"] {
+  background: var(--button-rose);
   color: var(--button-burgundy);
   border: 0;
   border-radius: 999px;
-  font-family: Questrial, Arial, sans-serif;
-  font-weight: 400;
-  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.15s ease, translate 0.15s ease;
 }
 
-#reading-room.agamas-reading-room .rr-btn-primary:hover:not(:disabled) {
-  background-color: var(--burgundy);
-  color: var(--button-cream);
-  translate: 0 -2px;
+#reading-room .folioReader .pageNav button[data-do="next"]:is(:focus-visible, :active):not(:disabled) {
+  background: var(--burgundy);
+  color: var(--cream);
 }
 
-#reading-room.agamas-reading-room .rr-btn-secondary {
-  background-color: transparent;
-  color: var(--burgundy);
-  border: 1px solid var(--burgundy);
-  border-radius: 999px;
-  font-family: Questrial, Arial, sans-serif;
-  font-weight: 400;
-  transition: background-color 0.15s ease, color 0.15s ease;
+@media (hover: hover) {
+  #reading-room .folioReader .pageNav button[data-do="next"]:hover:not(:disabled) {
+    background: var(--burgundy);
+    color: var(--cream);
+  }
 }
 
-#reading-room.agamas-reading-room .rr-btn-secondary:hover:not(:disabled) {
-  background-color: #f2d5dc;
+#reading-room .folioReader .pageNav svg.action-arrow {
+  width: 1.15em;
+  height: 1.15em;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #reading-room .folioReader button:not([data-do="next"]),
+  #reading-room .sizePick {
+    transition: background-color 0.15s, color 0.15s, translate 0.15s;
+  }
+
+  #reading-room .pageNav button:first-child:hover:enabled {
+    translate: 0 -2px;
+  }
+
+  #reading-room .folioReader .pageNav button[data-do="next"] {
+    transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.15s ease,
+      translate 0.15s ease;
+  }
+
+  #reading-room .folioReader .pageNav button[data-do="next"] svg.action-arrow {
+    transition: translate 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (hover: hover) {
+    #reading-room .folioReader .pageNav button[data-do="next"]:hover:not(:disabled) {
+      translate: 0 -2px;
+    }
+
+    #reading-room .folioReader .pageNav button[data-do="next"]:hover:not(:disabled) svg.action-arrow {
+      translate: 6px 0;
+    }
+  }
+}
+
+@media (max-width: 1020px) {
+  #reading-room {
+    --reader-nav: var(--nav-height, var(--header-height, 74px));
+    --section-title-size: clamp(34px, 4.5vw, 46.0484px);
+    --section-leading: 1.1;
+    padding-block: clamp(44px, 6vw, 72px);
+  }
+}
+
+@media (max-width: 1000px) {
+  #reading-room {
+    height: auto;
+    min-height: calc(100svh - var(--reader-nav));
+    padding-block: clamp(44px, 6vw, 72px);
+  }
+
+  #reading-room .folioReader {
+    min-height: clamp(460px, 68svh, 640px);
+  }
+
+  #reading-room .rrhead {
+    display: block;
+    text-align: center;
+  }
+
+  #reading-room .rrhead p {
+    display: none;
+  }
+
+  #reading-room #rrtitle {
+    font-size: clamp(24px, 6vw, 36px);
+    margin-top: 3px;
+  }
+
+  #reading-room .folioReader {
+    flex-direction: column;
+  }
+
+  #reading-room .folioReader aside {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    padding: 10px 0;
+  }
+
+  #reading-room .folioReader aside:not([hidden]) + .pagePane {
+    display: none;
+  }
+
+  #reading-room .folioReader aside .chapterTag {
+    margin-top: 8px;
+  }
+
+  #reading-room .folioReader .meter {
+    padding-top: 10px;
+  }
+
+  #reading-room .folioReader .pagePane {
+    padding: 0 5% 18px;
+  }
+
+  #reading-room .folioReader .landscape {
+    padding-block: 12px;
+  }
+
+  #reading-room .folioReader .landscape h3 {
+    font-size: clamp(25px, 6.8vw, 36px);
+    max-width: 85%;
+  }
+}
+
+@media (max-width: 640px) {
+  #reading-room .folioReader .pagePane {
+    padding: 0 14px 14px;
+  }
+
+  #reading-room .folioReader .landscape {
+    padding: 22px 0 16px;
+  }
+
+  #reading-room .folioReader .landscape::before {
+    opacity: 0.52;
+    width: 58%;
+    background-position: 78% center;
+  }
+
+  #reading-room .folioReader .landscape h3 {
+    font-size: 30px;
+    max-width: 88%;
+  }
+
+  #reading-room .folioReader .controls,
+  #reading-room .folioReader .pageNav {
+    font-size: 16px;
+    gap: 0;
+  }
+
+  #reading-room .folioReader .controls {
+    flex-wrap: wrap;
+  }
+
+  #reading-room .folioReader .controls :is(button, select),
+  #reading-room .sizePick {
+    padding: 5px;
+  }
+
+  #reading-room .folioReader .controls select {
+    max-width: 32vw;
+    min-width: 0;
+  }
+
+  #reading-room .folioReader .controls svg {
+    width: 17px;
+  }
+
+  #reading-room .folioReader .dual .verse {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  #reading-room .folioReader .dual .verse:first-child {
+    display: none;
+  }
+
+  #reading-room .folioReader .dual .verse > * + * {
+    border: 0;
+    padding-left: 0;
+  }
+
+  #reading-room .folioReader .dual .verse > *:first-child {
+    padding-right: 0;
+  }
+
+  #reading-room .folioReader .dual .verse p {
+    display: block;
+    padding-top: 10px;
+  }
+
+  #reading-room .folioReader .dual .verse p::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 16px;
+    color: var(--wine);
+    font-weight: bold;
+  }
+
+  #reading-room .folioReader .verse b {
+    margin-right: 8px;
+  }
+
+  #reading-room .folioReader .pageNav button {
+    padding: 8px 6px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  #reading-room {
+    --edge: max(14px, 4%);
+    --section-title-size: clamp(26px, 7.9vw, 34px);
+    padding-block: clamp(36px, 8vw, 52px);
+  }
+
+  #reading-room .folioReader .pageNav button {
+    padding: 9px 11px;
+    gap: 4px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+
+  #reading-room .folioReader .pageNav svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  #reading-room .folioReader .controls button,
+  #reading-room .sizePick {
+    min-width: 32px;
+  }
+
+  #reading-room .folioReader .controls select {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  #reading-room .folioReader .controls {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    justify-items: center;
+    gap: 2px;
+  }
+
+  #reading-room .folioReader .controls #rrlang {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+
+  #reading-room .folioReader .controls .sizePick {
+    margin: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  #reading-room .folioReader .pageNav button {
+    padding: 8px;
+    flex: 1;
+  }
+
+  #reading-room .folioReader .pageNav svg {
+    display: none;
+  }
+}
+
+@media (max-height: 670px) {
+  #reading-room:not(.expanded) {
+    padding-block: 8px;
+    gap: 8px;
+  }
+
+  #reading-room .rrhead p,
+  #reading-room .rrhead small {
+    display: none;
+  }
+
+  #reading-room #rrtitle {
+    font-size: 26px;
+    margin: 0;
+  }
+
+  #reading-room .folioReader .landscape {
+    padding-block: 7px;
+  }
+
+  #reading-room .folioReader .landscape em {
+    font-size: 17px;
+  }
+
+  #reading-room .folioReader .controls {
+    padding: 0;
+  }
+}
+
+@media (max-height: 500px) {
+  #reading-room .rrhead {
+    display: none;
+  }
+
+  #reading-room .folioReader .pagePane {
+    padding-bottom: 0;
+  }
+
+  #reading-room .folioReader .landscape :is(.chapterTag, em) {
+    display: none;
+  }
+
+  #reading-room .folioReader .landscape h3 {
+    font-size: 22px;
+    margin: 0;
+    max-width: 100%;
+  }
+
+  #reading-room .folioReader .pageNav {
+    padding-top: 0;
+  }
+
+  #reading-room .folioReader .pagePane:has(.rrtools:not([hidden])) .landscape {
+    display: none;
+  }
 }

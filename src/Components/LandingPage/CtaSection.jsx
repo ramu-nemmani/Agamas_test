@@ -1,48 +1,70 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import AuthModal from "../AuthModal";
 import { scrollToSectionById } from "../../utils/scrollToSection";
 import "./LandingSections.css";
 
 const CtaSection = () => {
-  const handleReturnToLibrary = (e) => {
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+
+  const handleSeeHowItWorks = (e) => {
     e.preventDefault();
-    scrollToSectionById("library");
+    scrollToSectionById("reading-room", "smooth");
+  };
+
+  const handleSignUpClick = (e) => {
+    e.preventDefault();
+    setAuthModalOpen(true);
   };
 
   return (
     <div className="agamas-study">
       <section id="contact" aria-labelledby="contact-title">
-        <div className="connect-panel">
-          <div>
-            <small>Sunyatee International Foundation</small>
+        <div className="signup-panel">
+          <div className="signup-heading">
+            <div className="signup-eyebrow">
+              Sunyatee International Foundation
+            </div>
             <h2 id="contact-title">
-              Have Questions? <span>Connect With Us.</span>
+              Make the Agamas part
+              <br />
+              of your day.
             </h2>
-            <p>
-              Whether you have a question about a translation, want to suggest a
-              study topic, or simply wish to connect with our editorial team,
-              we’re here to help.
-            </p>
           </div>
 
-          <div className="connect-actions">
-            <Link to="/contact">
-              <span className="full-label">Contact the Foundation</span>
-              <span className="short-label">Contact Us</span>{" "}
+          <p>
+            Create a free account to read the Agamas at your own pace. Start
+            with a short discourse or follow a guided reading.
+          </p>
+
+          <div className="signup-links">
+            <a href="#signup" onClick={handleSignUpClick}>
+              Sign up for free{" "}
               <svg
                 className="action-arrow"
                 aria-hidden="true"
                 viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
               >
-                <path d="M4.5 12h14.75m-6-6 6 6-6 6" />
+                <path d="M4 12h16m-7-7 7 7-7 7" />
               </svg>
-            </Link>
-            <a href="#library" onClick={handleReturnToLibrary}>
-              <span className="full-label">Return to Reading Room</span>
-              <span className="short-label">Reading Room</span>
+            </a>
+            <a href="#reading-room" onClick={handleSeeHowItWorks}>
+              See how it works
             </a>
           </div>
         </div>
       </section>
+
+      <AuthModal
+        isOpen={authModalOpen}
+        initialMode="signup"
+        onClose={() => setAuthModalOpen(false)}
+        onSuccess={() => setAuthModalOpen(false)}
+      />
     </div>
   );
 };

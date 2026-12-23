@@ -44,7 +44,6 @@ function VolumeBookSheets({ volumeKey, chapterCount }) {
           <div className="leaf-face leaf-front toc-paper">
             <div className="volume-title">
               <span>THE AGAMAS</span>
-              <i>✧</i>
               <strong>
                 Ekotara
                 <br />
@@ -99,7 +98,6 @@ function VolumeBookSheets({ volumeKey, chapterCount }) {
         <div className="leaf-face leaf-front toc-paper">
           <div className="volume-title">
             <span>THE AGAMAS</span>
-            <i>✧</i>
             <strong>
               Samyukta
               <br />
@@ -551,8 +549,11 @@ export default function HeroSection({ lessons = [] }) {
       const nav = getNavHeight();
       if (!w || !h) return;
 
-      const rows = copyEls.map((c) => Math.max(c.offsetHeight + 46, (h - nav) / 2));
-      const extra = rows[0] + rows[1] + nav - h;
+      const topPad = Math.round(Math.max(32, Math.min(56, (h - nav) * 0.065)));
+      const bottomPad = topPad;
+      const avail = Math.max(200, h - nav - topPad - bottomPad);
+      const rows = copyEls.map((c) => Math.max(c.offsetHeight + 64, avail / 2));
+      const extra = Math.max(0, rows[0] + rows[1] + topPad + bottomPad + nav - h);
       if (main.style.getPropertyValue("--extra") !== `${extra}px`) {
         main.style.setProperty("--extra", `${extra}px`);
       }
@@ -648,7 +649,7 @@ export default function HeroSection({ lessons = [] }) {
         hero.style.setProperty("--bar", `${nav}px`);
       }
 
-      const bookWidth = Math.min(0.5 * Math.min(...rows), w * 0.19, 435);
+      const bookWidth = Math.min(0.62 * Math.min(...rows), w * 0.24, 460);
       const size = bookWidth / bw;
       const center = nav / 2;
       const compactWide = landscape && w <= 1020;
@@ -686,7 +687,7 @@ export default function HeroSection({ lessons = [] }) {
 
       volumeData.forEach(({ root, copy }, k) => {
         const sign = k ? 1 : -1;
-        const mid = nav + (k ? rows[0] : 0) + rows[k] / 2 - shift;
+        const mid = nav + topPad + (k ? rows[0] : 0) + rows[k] / 2 - shift;
         copy.style.top = `${mid}px`;
         place(
           root,
@@ -794,7 +795,6 @@ export default function HeroSection({ lessons = [] }) {
                 >
                   <div className="book-bound-back">
                     <span>The Agamas</span>
-                    <span>✦</span>
                     <span>Ancient Buddhist teachings</span>
                   </div>
                   <div className="book-bound-spine">
@@ -804,9 +804,7 @@ export default function HeroSection({ lessons = [] }) {
                   <div className="book-paper-edge edge-top" />
                   <div className="book-paper-edge edge-bottom" />
                   <div className="book-fixed-page toc-paper" aria-hidden="true">
-                    <div className="volume-title">
-                      <i>✧</i>
-                    </div>
+                    <div className="volume-title" />
                   </div>
                   <div className="book-hinged-cover">
                     <div className="cover-face cover-outer">
@@ -826,7 +824,6 @@ export default function HeroSection({ lessons = [] }) {
                     <div className="cover-face cover-inner">
                       <div className="inner-frame">
                         <span>THE AGAMAS</span>
-                        <span className="inner-ornament">✦</span>
                         <strong>
                           Table of
                           <br />
@@ -849,7 +846,6 @@ export default function HeroSection({ lessons = [] }) {
                 <div className="book-3d" role="img" aria-label={volumes[0].title}>
                   <div className="book-bound-back">
                     <span>{volumes[0].title}</span>
-                    <span>✦</span>
                     <span>Ancient Buddhist teachings</span>
                   </div>
                   <div className="book-bound-spine">
@@ -859,9 +855,7 @@ export default function HeroSection({ lessons = [] }) {
                   <div className="book-paper-edge edge-top" />
                   <div className="book-paper-edge edge-bottom" />
                   <div className="book-fixed-page toc-paper" aria-hidden="true">
-                    <div className="volume-title">
-                      <i>✧</i>
-                    </div>
+                    <div className="volume-title" />
                   </div>
                   <VolumeBookSheets volumeKey="ekotara" chapterCount={volumes[0].chapters} />
                   <div className="book-hinged-cover">
@@ -882,7 +876,6 @@ export default function HeroSection({ lessons = [] }) {
                     <div className="cover-face cover-inner">
                       <div className="inner-frame">
                         <span>THE AGAMAS</span>
-                        <span className="inner-ornament">✦</span>
                         <strong>
                           Table of
                           <br />
@@ -905,7 +898,6 @@ export default function HeroSection({ lessons = [] }) {
                 <div className="book-3d" role="img" aria-label={volumes[1].title}>
                   <div className="book-bound-back">
                     <span>{volumes[1].title}</span>
-                    <span>✦</span>
                     <span>Ancient Buddhist teachings</span>
                   </div>
                   <div className="book-bound-spine">
@@ -915,9 +907,7 @@ export default function HeroSection({ lessons = [] }) {
                   <div className="book-paper-edge edge-top" />
                   <div className="book-paper-edge edge-bottom" />
                   <div className="book-fixed-page toc-paper" aria-hidden="true">
-                    <div className="volume-title">
-                      <i>✧</i>
-                    </div>
+                    <div className="volume-title" />
                   </div>
                   <VolumeBookSheets volumeKey="samyukta" chapterCount={volumes[1].chapters} />
                   <div className="book-hinged-cover">
@@ -938,7 +928,6 @@ export default function HeroSection({ lessons = [] }) {
                     <div className="cover-face cover-inner">
                       <div className="inner-frame">
                         <span>THE AGAMAS</span>
-                        <span className="inner-ornament">✦</span>
                         <strong>
                           Table of
                           <br />

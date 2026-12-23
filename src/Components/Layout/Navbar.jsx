@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import logo from "../../assets/agamas-logo.webp";
 import { useAuth } from "../../context/AuthContext";
 import AuthModal from "../AuthModal";
@@ -8,21 +8,32 @@ import { scrollToSectionById } from "../../utils/scrollToSection";
 import "./Navbar.css";
 
 const NAV_LINKS = [
+  { label: "Home", type: "hash", id: "top" },
   { label: "Sutras", type: "hash", id: "library" },
   { label: "Reading Room", type: "hash", id: "reading-room" },
-  { label: "Discourses", type: "hash", id: "talks" },
-  { label: "Teachers", type: "hash", id: "teachers" },
+  { label: "Videos", type: "route", to: "/video" },
+  {
+    label: "About",
+    type: "dropdown",
+    items: [
+      { label: "About Us", type: "route", to: "/about-us" },
+      { label: "Vision & Mission", type: "hash", id: "mission" },
+      { label: "Leadership", type: "hash", id: "teachers" },
+    ],
+  },
   { label: "Features", type: "route", to: "/features" },
-  { label: "About", type: "hash", id: "mission" },
-  { label: "FAQ", type: "hash", id: "faq" },
+  { label: "Help", type: "route", to: "/tutorials" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [surface, setSurface] = useState("");
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
+  const dropdownRef = useRef(null);
 
   const { currentUser } = useAuth();
   const location = useLocation();
@@ -80,27 +91,42 @@ export default function Navbar() {
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-        toggleRef.current?.focus();
+      if (e.key === "Escape") {
+        if (aboutOpen) setAboutOpen(false);
+        if (menuOpen) {
+          setMenuOpen(false);
+          toggleRef.current?.focus();
+        }
+      }
+    };
+    const onPointerDown = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setAboutOpen(false);
       }
     };
     const mq = window.matchMedia("(min-width: 1021px)");
     const onMqChange = (e) => {
-      if (e.matches) setMenuOpen(false);
+      if (e.matches) {
+        setMenuOpen(false);
+        setMobileAboutOpen(false);
+      }
     };
 
     window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
     mq.addEventListener("change", onMqChange);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
       mq.removeEventListener("change", onMqChange);
     };
-  }, [menuOpen]);
+  }, [menuOpen, aboutOpen]);
 
   const handleHashClick = (e, id) => {
     e.preventDefault();
     setMenuOpen(false);
+    setAboutOpen(false);
+    setMobileAboutOpen(false);
     if (location.pathname !== "/") {
       navigate({ pathname: "/", hash: `#${id}` });
       return;
@@ -119,12 +145,15 @@ export default function Navbar() {
 
   const handleRouteClick = () => {
     setMenuOpen(false);
+    setAboutOpen(false);
+    setMobileAboutOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   const handleAuthClick = (e) => {
     e.preventDefault();
     setMenuOpen(false);
+    setAboutOpen(false);
     if (currentUser) {
       navigate("/profile");
     } else {
@@ -160,8 +189,69 @@ export default function Navbar() {
           </Link>
 
           <div className="ag-navlinks">
-            {NAV_LINKS.map((item) =>
-              item.type === "route" ? (
+            {NAV_LINKS.map((item) => {
+              if (item.type === "dropdown") {
+                const isAboutRoute = item.items.some(
+                  (sub) => sub.type === "route" && location.pathname === sub.to
+                );
+                return (
+                  <div
+                    key={item.label}
+                    ref={dropdownRef}
+                    className={`ag-nav-dropdown${aboutOpen ? " open" : ""}`}
+                    onMouseEnter={() => setAboutOpen(true)}
+                    onMouseLeave={() => setAboutOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      className={`ag-nav-dropdown-trigger${isAboutRoute ? " active" : ""}`}
+                      aria-expanded={aboutOpen}
+                      aria-haspopup="true"
+                      onClick={() => setAboutOpen((prev) => !prev)}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        size={15}
+                        className="ag-nav-chevron"
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <div
+                      className="ag-nav-dropdown-menu"
+                      role="menu"
+                      aria-label="About menu"
+                    >
+                      {item.items.map((sub) =>
+                        sub.type === "route" ? (
+                          <Link
+                            key={sub.label}
+                            to={sub.to}
+                            role="menuitem"
+                            onClick={handleRouteClick}
+                            className={`ag-nav-dropdown-item${location.pathname === sub.to ? " active" : ""
+                              }`}
+                          >
+                            {sub.label}
+                          </Link>
+                        ) : (
+                          <a
+                            key={sub.label}
+                            href={`/#${sub.id}`}
+                            role="menuitem"
+                            onClick={(e) => handleHashClick(e, sub.id)}
+                            className="ag-nav-dropdown-item"
+                          >
+                            {sub.label}
+                          </a>
+                        )
+                      )}
+                    </div>
+                  </div>
+                );
+              }
+
+              return item.type === "route" ? (
                 <Link
                   key={item.label}
                   to={item.to}
@@ -178,8 +268,8 @@ export default function Navbar() {
                 >
                   {item.label}
                 </a>
-              )
-            )}
+              );
+            })}
           </div>
 
           <div className="ag-nav-actions">
@@ -209,7 +299,11 @@ export default function Navbar() {
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+              {menuOpen ? (
+                <X size={21} aria-hidden="true" />
+              ) : (
+                <Menu size={21} aria-hidden="true" />
+              )}
             </button>
           </div>
         </nav>
@@ -221,8 +315,52 @@ export default function Navbar() {
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
       >
-        {NAV_LINKS.map((item) =>
-          item.type === "route" ? (
+        {NAV_LINKS.map((item) => {
+          if (item.type === "dropdown") {
+            return (
+              <div key={item.label} className="ag-mobile-dropdown">
+                <button
+                  type="button"
+                  className={`ag-mobile-dropdown-trigger${mobileAboutOpen ? " open" : ""
+                    }`}
+                  aria-expanded={mobileAboutOpen}
+                  onClick={() => setMobileAboutOpen((prev) => !prev)}
+                >
+                  <span>{item.label}</span>
+                  <ChevronDown
+                    size={18}
+                    className="ag-mobile-chevron"
+                    aria-hidden="true"
+                  />
+                </button>
+                {mobileAboutOpen && (
+                  <div className="ag-mobile-submenu">
+                    {item.items.map((sub) =>
+                      sub.type === "route" ? (
+                        <Link
+                          key={sub.label}
+                          to={sub.to}
+                          onClick={handleRouteClick}
+                        >
+                          {sub.label}
+                        </Link>
+                      ) : (
+                        <a
+                          key={sub.label}
+                          href={`/#${sub.id}`}
+                          onClick={(e) => handleHashClick(e, sub.id)}
+                        >
+                          {sub.label}
+                        </a>
+                      )
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          }
+
+          return item.type === "route" ? (
             <Link key={item.label} to={item.to} onClick={handleRouteClick}>
               {item.label}
             </Link>
@@ -234,8 +372,8 @@ export default function Navbar() {
             >
               {item.label}
             </a>
-          )
-        )}
+          );
+        })}
 
         <a
           href="/#library"

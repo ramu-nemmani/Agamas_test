@@ -1,22 +1,23 @@
 import { collection, getDocs, orderBy, query, where } from "firebase/firestore";
-import { Play } from "lucide-react";
+import { ArrowLeft, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { dbVideos } from "../firebase";
+import "./LandingPage/InnerPages.css";
 
 /* ── Skeleton ──────────────────────────────────────────────────────── */
 const Skeleton = ({ className = "" }) => (
-  <div className={`animate-pulse rounded-xl bg-[#f0e3dc] ${className}`} />
+  <div className={`animate-pulse rounded-xl bg-[#efe5da] ${className}`} />
 );
 
 /* ── Empty State ───────────────────────────────────────────────────── */
 const EmptyState = () => (
-  <div className="flex flex-col items-center justify-center py-24 text-center bg-white rounded-2xl border border-[#e8e0d8]">
-    <div className="mb-4 h-14 w-14 rounded-full bg-[#cd5c3d12] flex items-center justify-center">
-      <Play className="w-6 h-6 text-[#cd5c3d]" />
+  <div className="agamas-inner-card flex flex-col items-center justify-center py-24 text-center">
+    <div className="mb-4 h-14 w-14 rounded-full bg-[#f7dee3] flex items-center justify-center">
+      <Play className="w-6 h-6 text-[#63001e]" />
     </div>
-    <h3 className="text-lg font-semibold text-[#1e1e1e]">No videos yet</h3>
-    <p className="mt-1 max-w-sm text-sm text-[#888]">
+    <h3 className="agamas-inner-card-title text-xl">No videos yet</h3>
+    <p className="agamas-inner-card-body mt-1 max-w-sm text-sm">
       Episodes will appear here as soon as they're published.
     </p>
   </div>
@@ -24,7 +25,7 @@ const EmptyState = () => (
 
 /* ── Episode Badge ─────────────────────────────────────────────────── */
 const Badge = ({ children }) => (
-  <span className="inline-flex items-center rounded-full bg-[#cd5c3d12] border border-[#cd5c3d30] px-2.5 py-0.5 text-xs font-semibold text-[#cd5c3d]">
+  <span className="inline-flex items-center rounded-full bg-[#f7dee3] border border-[#63001e]/15 px-2.5 py-0.5 text-xs text-[#63001e] whitespace-nowrap shrink-0">
     {children}
   </span>
 );
@@ -35,40 +36,40 @@ const VideoCard = ({ video, onClick, active }) => {
     <button
       type="button"
       onClick={onClick}
-      className={`group relative flex w-full flex-col overflow-hidden rounded-2xl border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cd5c3d] focus-visible:ring-offset-2 text-left ${active
-        ? "border-[#cd5c3d] shadow-sm"
-        : "border-[#e8e0d8] bg-white hover:border-gray-300 hover:shadow-sm"
-        }`}
+      className={`group relative flex w-full flex-col overflow-hidden rounded-2xl border-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#63001e] focus-visible:ring-offset-2 text-left cursor-pointer ${
+        active ? "bg-[#f7dee3]/45" : "bg-[#fffdf9]"
+      }`}
     >
       {/* Thumbnail */}
-      <div className="relative aspect-video w-full overflow-hidden bg-[#1e1410]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#2a0d10]">
         <img
           src={video.thumbnailImg}
-          alt="Play"
-          className="aspect-video w-full"
+          alt={video.title || "Play"}
+          className="aspect-video w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
         {/* Play overlay */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-          <div className="rounded-full bg-white/90 p-3 shadow-lg">
-            <Play className="h-5 w-5 text-[#cd5c3d] fill-[#cd5c3d]" />
+          <div className="rounded-full bg-[#ff99d3] p-3 text-[#3d0012]">
+            <Play className="h-5 w-5 fill-current" />
           </div>
         </div>
-
-
       </div>
 
       {/* Info */}
-      <div className="flex flex-1 flex-col gap-2 bg-white p-4">
+      <div className="flex flex-1 flex-col gap-2 bg-transparent p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-2 text-sm font-semibold text-[#1e1e1e] leading-snug">
+          <h3
+            className="line-clamp-2 text-base leading-snug text-[#63001e]"
+            style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+          >
             {video.title}
           </h3>
           {video?.label && <Badge>{video.label}</Badge>}
         </div>
         {video?.description && (
-          <p className="line-clamp-2 text-xs text-[#666] leading-relaxed">
+          <p className="line-clamp-2 text-sm text-[#2a0d10]/75 leading-relaxed">
             {video.description}
           </p>
         )}
@@ -122,7 +123,6 @@ export default function VideosListPage() {
   const [selectedVideo, setSelectedVideo] = useState(undefined);
   const [selectedLanguage, setSelectedLanguage] = useState("all");
   const [error, setError] = useState("");
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedId = searchParams.get("id");
   const currentQueryId = searchParams.get("id");
@@ -202,55 +202,30 @@ export default function VideosListPage() {
   const hasVideos = filteredVideos && filteredVideos.length > 0;
 
   return (
-    <div className="min-h-screen bg-[#fdf8f4]">
-      {/* Decorative background blobs */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute left-1/2 -top-32 h-96 w-[700px] -translate-x-1/2 rounded-full bg-[#cd5c3d0a] blur-3xl" />
-        <div className="absolute right-[-100px] bottom-[-100px] h-64 w-[460px] rounded-full bg-[#cd5c3d06] blur-3xl" />
-      </div>
+    <div className="agamas-inner-page">
+      <div className="agamas-inner-wrap">
+        <Link to="/" className="agamas-inner-back">
+          <ArrowLeft size={15} strokeWidth={1.8} />
+          Back to Home
+        </Link>
 
-      {/* ── Page Header ────────────────────────────────────────────── */}
-      <section className="pt-12 pb-8">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        {/* ── Page Header ────────────────────────────────────────────── */}
+        <section className="text-center max-w-3xl mx-auto mb-12">
+          <div className="agamas-inner-eyebrow">Media Library</div>
+          <h1 className="agamas-inner-title">
+            Video <span>Episodes</span>
+          </h1>
+          <p className="agamas-inner-subtitle">
+            Curated teachings — watch and explore episodes.
+          </p>
+        </section>
 
-          {/* Back Link */}
-          <div className="mb-8 -ml-1">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#cd5c3d] hover:opacity-80 transition font-sans"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left h-4 w-4" aria-hidden="true">
-                <path d="m12 19-7-7 7-7"></path>
-                <path d="M19 12H5"></path>
-              </svg>
-              Back to Home
-            </Link>
-          </div>
-
-          {/* Header */}
-          <div className="text-center max-w-[800px] mx-auto space-y-4">
-            <span className="text-[14px] font-bold tracking-[3px] text-[#888888] uppercase font-sans block mb-4 text-center">
-              MEDIA LIBRARY
-            </span>
-            <h2 className="text-[#001e2d] text-center" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif', fontSize: 'clamp(40px, 6vw, 52px)', lineHeight: 1, fontWeight: 400 }}>
-              Video <span style={{ fontStyle: 'italic', color: '#cd5c3d', fontWeight: 400 }}>Episodes</span>
-            </h2>
-            <p className="section-description text-center">
-              Curated teachings — watch and explore episodes.
-            </p>
-
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-screen-xl mx-auto px-6 md:px-10 py-10">
         {/* ── Player + Meta ───────────────────────────────────────── */}
-        <section className="items-start gap-6  mb-10">
-          {/* Player */}
-          <div className="">
-            <div className="relative overflow-hidden rounded-2xl border border-[#e8e0d8] bg-[#1e1410] shadow-md ">
+        <section className="items-start gap-6 mb-12">
+          <div>
+            <div className="relative overflow-hidden rounded-2xl border-0 bg-[#2a0d10]">
               {loading && (
-                <Skeleton className="aspect-video w-full rounded-none bg-[#2a1a10]" />
+                <Skeleton className="aspect-video w-full rounded-none bg-[#491827]" />
               )}
               {!loading && hasVideos && (
                 <video
@@ -265,7 +240,7 @@ export default function VideosListPage() {
               )}
               {!loading && !hasVideos && (
                 <div className="aspect-video flex items-center justify-center">
-                  <Play className="w-12 h-12 text-[#cd5c3d40]" />
+                  <Play className="w-12 h-12 text-[#f6efe6]/30" />
                 </div>
               )}
             </div>
@@ -280,11 +255,11 @@ export default function VideosListPage() {
                 </>
               ) : hasVideos ? (
                 <>
-                  <h2 className="font-semibold text-[#1e1e1e]" style={{ fontSize: '20px' }}>
+                  <h2 className="agamas-inner-card-title">
                     {selectedVideo?.title}
                   </h2>
                   {selectedVideo?.description && (
-                    <p className="mt-2 text-[#555555] font-normal leading-[1.625] font-sans" style={{ fontSize: '18px' }}>
+                    <p className="agamas-inner-card-body mt-2">
                       {selectedVideo.description}
                     </p>
                   )}
@@ -296,33 +271,29 @@ export default function VideosListPage() {
 
         {/* ── Episodes ────────────────────────────────────────────── */}
         <section>
-          <div className="mb-6 md:flex items-center justify-between ">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 className="text-xl font-semibold text-[#1e1e1e]">
-                All Episodes
-              </h3>
+              <h3 className="agamas-inner-card-title">All Episodes</h3>
               {hasVideos && (
-                <p className="text-sm text-[#888] mt-0.5">
+                <p className="text-sm text-[#705054] mt-0.5">
                   {filteredVideos.length} episode
                   {filteredVideos.length !== 1 ? "s" : ""}
                 </p>
               )}
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="video-language-filter"
-                  className="text-xs font-semibold uppercase tracking-wider text-[#888]"
-                >
-                  Language
-                </label>
-              </div>
+              <label
+                htmlFor="video-language-filter"
+                className="text-xs uppercase tracking-[0.14em] text-[#63001e]/75"
+              >
+                Language
+              </label>
               <div className="relative">
                 <select
                   id="video-language-filter"
                   value={selectedLanguage}
                   onChange={(e) => setSelectedLanguage(e.target.value)}
-                  className="appearance-none rounded-xl border border-[#e8e0d8] bg-white px-3 py-2 pr-8 text-sm text-[#444] outline-none transition focus:border-[#cd5c3d]"
+                  className="appearance-none rounded-full border border-[#e4d5ca] bg-[#fffdf9] px-4 py-2 pr-9 text-sm text-[#2a0d10] outline-none transition focus:border-[#63001e] cursor-pointer"
                 >
                   <option value="all">All Languages</option>
                   {languageOptions.map((language) => (
@@ -331,7 +302,7 @@ export default function VideosListPage() {
                     </option>
                   ))}
                 </select>
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#999] text-xs">
+                <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#63001e] text-[10px]">
                   ▼
                 </span>
               </div>
@@ -339,11 +310,11 @@ export default function VideosListPage() {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 ">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div
                   key={i}
-                  className="overflow-hidden rounded-2xl border border-[#e8e0d8] bg-white"
+                  className="overflow-hidden rounded-2xl border-0 bg-[#fffdf9]"
                 >
                   <Skeleton className="aspect-video w-full rounded-none" />
                   <div className="space-y-2 p-4">
@@ -368,7 +339,7 @@ export default function VideosListPage() {
 
       {/* Error toast */}
       {error && (
-        <div className="fixed bottom-6 left-1/2 z-50 w-[92%] max-w-md -translate-x-1/2 rounded-xl border border-[#cd5c3d30] bg-[#fdf3ec] px-4 py-3 text-[#cd5c3d] shadow-lg text-sm font-medium">
+        <div className="fixed bottom-6 left-1/2 z-50 w-[92%] max-w-md -translate-x-1/2 rounded-xl border border-[#63001e]/20 bg-[#f7dee3] px-4 py-3 text-[#63001e] text-sm">
           {error}
         </div>
       )}
