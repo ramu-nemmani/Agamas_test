@@ -109,7 +109,12 @@ export default function Profile() {
                 onClick={() => fileInputRef.current?.click()}
               >
                 {activeUser?.photoURL || contextUser?.photoURL ? (
-                  <img src={activeUser.photoURL || contextUser.photoURL} alt={displayName} className="w-full h-full object-cover" />
+                  <img
+                    src={activeUser.photoURL || contextUser.photoURL}
+                    alt={displayName}
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
                 ) : (
                   <span>{initial}</span>
                 )}

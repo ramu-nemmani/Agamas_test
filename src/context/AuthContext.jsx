@@ -50,12 +50,25 @@ export const AuthProvider = ({ children }) => {
             userDetails = {
               name: user.displayName || "User",
               email: user.email,
+              photoURL: user.photoURL || "",
               createdAt: new Date().toISOString(),
             };
             await setDoc(userDocRef, userDetails);
           }
 
-          setUser({ ...user, ...userDetails });
+          const resolvedPhotoURL =
+            userDetails.photoURL !== undefined
+              ? userDetails.photoURL
+              : user.photoURL || "";
+
+          setUser({
+            ...user,
+            ...userDetails,
+            uid: user.uid,
+            email: userDetails.email || user.email,
+            displayName: userDetails.name || user.displayName,
+            photoURL: resolvedPhotoURL,
+          });
           setAuthStatus(AuthStatus.AUTHENTICATED);
         } catch (error) {
           console.error("Error fetching user data:", error);

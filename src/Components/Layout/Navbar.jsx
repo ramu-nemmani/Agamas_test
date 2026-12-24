@@ -27,16 +27,30 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
   const [surface, setSurface] = useState("");
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
   const dropdownRef = useRef(null);
+  const profileDropdownRef = useRef(null);
 
-  const { user: currentUser } = useAuth();
+  const { user: currentUser, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setAvatarError(false);
+    if (!currentUser) setProfileOpen(false);
+  }, [currentUser, currentUser?.photoURL]);
+
+  const profileName =
+    currentUser?.name || currentUser?.displayName || currentUser?.email || "Reader";
+  const profileEmail = currentUser?.email || "";
+  const profileInitial = profileName.trim().charAt(0).toUpperCase() || "R";
+  const profilePhoto = !avatarError ? currentUser?.photoURL : "";
 
   useEffect(() => {
     const trackHeader = () => {
@@ -92,6 +106,7 @@ export default function Navbar() {
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
         if (aboutOpen) setAboutOpen(false);
+        if (profileOpen) setProfileOpen(false);
         if (menuOpen) {
           setMenuOpen(false);
           toggleRef.current?.focus();
@@ -101,6 +116,9 @@ export default function Navbar() {
     const onPointerDown = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setAboutOpen(false);
+      }
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(e.target)) {
+        setProfileOpen(false);
       }
     };
     const mq = window.matchMedia("(min-width: 1021px)");
@@ -119,12 +137,13 @@ export default function Navbar() {
       document.removeEventListener("pointerdown", onPointerDown);
       mq.removeEventListener("change", onMqChange);
     };
-  }, [menuOpen, aboutOpen]);
+  }, [menuOpen, aboutOpen, profileOpen]);
 
   const handleHashClick = (e, id) => {
     e.preventDefault();
     setMenuOpen(false);
     setAboutOpen(false);
+    setProfileOpen(false);
     setMobileAboutOpen(false);
     if (location.pathname !== "/") {
       navigate({ pathname: "/", hash: `#${id}` });
@@ -145,6 +164,7 @@ export default function Navbar() {
   const handleRouteClick = () => {
     setMenuOpen(false);
     setAboutOpen(false);
+    setProfileOpen(false);
     setMobileAboutOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
@@ -154,10 +174,23 @@ export default function Navbar() {
     setMenuOpen(false);
     setAboutOpen(false);
     if (currentUser) {
-      navigate("/profile");
+      setProfileOpen((prev) => !prev);
     } else {
       setAuthModalOpen(true);
     }
+  };
+
+  const handleProfileNavigate = () => {
+    setProfileOpen(false);
+    setMenuOpen(false);
+    navigate("/profile");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const handleLogoutClick = async () => {
+    setProfileOpen(false);
+    setMenuOpen(false);
+    await logout();
   };
 
   return (
@@ -272,13 +305,72 @@ export default function Navbar() {
           </div>
 
           <div className="ag-nav-actions">
-            <button
-              type="button"
-              className="ag-nav-sign-in"
-              onClick={handleAuthClick}
-            >
-              {currentUser ? "Profile" : "Sign In"}
-            </button>
+            {currentUser ? (
+              <div ref={profileDropdownRef} className="ag-nav-profile-wrap">
+                <button
+                  type="button"
+                  className="ag-nav-profile-btn"
+                  onClick={handleAuthClick}
+                  aria-label="Open profile menu"
+                  aria-expanded={profileOpen}
+                  aria-haspopup="true"
+                  title={profileName}
+                >
+                  {profilePhoto ? (
+                    <img
+                      src={profilePhoto}
+                      alt={profileName}
+                      className="ag-nav-profile-img"
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarError(true)}
+                    />
+                  ) : (
+                    <span className="ag-nav-profile-initial" aria-hidden="true">
+                      {profileInitial}
+                    </span>
+                  )}
+                </button>
+
+                {profileOpen && (
+                  <div
+                    className="ag-nav-profile-menu"
+                    role="menu"
+                    aria-label="Profile menu"
+                  >
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="ag-nav-profile-header"
+                      onClick={handleProfileNavigate}
+                    >
+                      <span className="ag-nav-profile-name">{profileName}</span>
+                      {profileEmail && (
+                        <span className="ag-nav-profile-email">{profileEmail}</span>
+                      )}
+                    </button>
+
+                    <div className="ag-nav-profile-divider" />
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="ag-nav-profile-logout"
+                      onClick={handleLogoutClick}
+                    >
+                      Log Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="ag-nav-sign-in"
+                onClick={handleAuthClick}
+              >
+                Sign In
+              </button>
+            )}
 
             <a
               className="ag-btn-primary"
