@@ -80,15 +80,20 @@ export default function FrontTab({ lesson, onReachBottom, onCoverClick }) {
           className="w-48 md:w-64 h-auto object-cover rounded-md shadow-lg mb-12 cursor-pointer transition-transform duration-200 hover:scale-[1.02]" 
         />
       )}
-      <div className="w-16 h-[1px] bg-[#cd5c3d] mb-8 opacity-60"></div>
-      <span className="text-xs font-serif text-[#cd5c3d] uppercase tracking-[0.3em] mb-4">Reading Room</span>
-      <h2 
-        className="text-4xl md:text-5xl font-normal leading-tight text-[#001e2d] mb-8 max-w-2xl" 
-        style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}
+      <div className="w-16 h-[1px] bg-[#63001e]/35 mb-6" />
+      <span
+        className="text-[12px] text-[#63001e]/70 uppercase tracking-[0.18em] mb-3"
+        style={{ fontFamily: "Questrial, Arial, sans-serif" }}
+      >
+        Reading Room
+      </span>
+      <h2
+        className="text-4xl md:text-[52px] font-normal leading-tight text-[#63001e] mb-8 max-w-2xl"
+        style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
       >
         {lesson?.name}
       </h2>
-      <div className="w-16 h-[1px] bg-[#cd5c3d] mt-4 opacity-60"></div>
+      <div className="w-16 h-[1px] bg-[#63001e]/35 mt-2" />
     </div>
   );
 }

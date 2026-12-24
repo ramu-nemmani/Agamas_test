@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import "./LandingSections.css";
 
 const VisionMissionSection = () => {
   return (

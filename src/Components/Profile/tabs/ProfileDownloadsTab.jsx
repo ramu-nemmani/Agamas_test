@@ -63,59 +63,75 @@ export default function ProfileDownloadsTab() {
   };
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div
+      className="animate-in fade-in slide-in-from-bottom-4 duration-500"
+      style={{ fontFamily: "Questrial, Arial, sans-serif" }}
+    >
       <div className="mb-6">
-        <h2 className="text-2xl font-normal text-[#001e2d] mb-1" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Downloads</h2>
-        <p className="text-sm text-[#001e2d]/70" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Manage your downloaded sutras for offline reading.</p>
+        <h2
+          className="text-[28px] font-normal text-[#2A0D10] mb-1 leading-tight"
+          style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+        >
+          Downloads
+        </h2>
+        <p className="text-sm text-[#5C494E]">Manage your downloaded sutras for offline reading.</p>
       </div>
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#cd5c3d] border-t-transparent" />
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#63001E] border-t-transparent" />
         </div>
       ) : downloads.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-[#001e2d]/10 p-8 text-center">
-          <div className="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Download className="w-8 h-8 text-amber-600" />
+        <div className="bg-[#FFFDF9] rounded-3xl border border-[#E4D5CA] p-10 text-center">
+          <div className="w-16 h-16 bg-[#F7DEE3]/60 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Download className="w-7 h-7 text-[#63001E]" />
           </div>
-          <h3 className="text-[#001e2d] font-semibold mb-2" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Download history</h3>
-          <p className="text-sm text-[#001e2d]/70" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Chapters you download will be listed here.</p>
+          <h3
+            className="text-[#2A0D10] text-xl font-normal mb-2"
+            style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+          >
+            Download history
+          </h3>
+          <p className="text-sm text-[#5C494E]">Chapters you download will be listed here.</p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {downloads.map((item) => (
             <div 
               key={item.docId} 
-              className={`flex items-start sm:items-center justify-between gap-3 bg-white rounded-2xl border border-[#001e2d]/5 p-4 transition cursor-pointer hover:shadow-sm ${openingId === item.docId ? 'opacity-70 pointer-events-none' : ''}`}
+              className={`flex items-start sm:items-center justify-between gap-3 bg-[#FFFDF9] rounded-2xl border border-[#E4D5CA] p-4 transition-colors cursor-pointer hover:border-[#63001E]/40 hover:bg-[#FFFDF9] ${openingId === item.docId ? 'opacity-70 pointer-events-none' : ''}`}
               onClick={() => handleOpenPdf(item)}
             >
               <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-                <div className="w-10 h-10 bg-[#f3edd7]/60 rounded-xl flex items-center justify-center text-[#cd5c3d] shrink-0 mt-0.5 sm:mt-0">
+                <div className="w-10 h-10 bg-[#F7DEE3]/60 rounded-xl flex items-center justify-center text-[#63001E] shrink-0 mt-0.5 sm:mt-0">
                   {openingId === item.docId ? (
-                    <div className="w-4 h-4 animate-spin rounded-full border-2 border-[#cd5c3d] border-t-transparent" />
+                    <div className="w-4 h-4 animate-spin rounded-full border-2 border-[#63001E] border-t-transparent" />
                   ) : (
                     <FileText className="w-5 h-5" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-[#001e2d] font-semibold text-base leading-snug truncate" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>
+                  <h4
+                    className="text-[#2A0D10] font-normal text-lg leading-snug truncate"
+                    style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+                  >
                     {item.lessonName}
                   </h4>
-                  <p className="text-[#001e2d]/60 text-xs flex flex-wrap items-center gap-1.5 mt-1 line-clamp-2 sm:line-clamp-1">
+                  <p className="text-[#5C494E] text-xs flex flex-wrap items-center gap-1.5 mt-1 line-clamp-2 sm:line-clamp-1">
                     <span>{item.chapterName}</span>
                     {item.language && (
-                      <span className="bg-[#cd5c3d]/10 text-[#cd5c3d] px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider">
+                      <span className="bg-[#F7DEE3] text-[#63001E] px-2 py-0.5 rounded-full text-[10px] tracking-wider uppercase">
                         {getLanguageName(item.language)}
                       </span>
                     )}
                   </p>
-                  <p className="text-[11px] text-[#001e2d]/45 font-medium mt-1.5 sm:hidden">
+                  <p className="text-[11px] text-[#7A6368] mt-1.5 sm:hidden">
                     {formatDate(item.timestamp)}
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2 sm:gap-4 shrink-0 self-center">
-                <span className="hidden sm:inline text-xs text-[#001e2d]/40 font-medium whitespace-nowrap">
+                <span className="hidden sm:inline text-xs text-[#7A6368] whitespace-nowrap">
                   {formatDate(item.timestamp)}
                 </span>
                 <button
@@ -124,7 +140,7 @@ export default function ProfileDownloadsTab() {
                     handleDelete(item.docId);
                   }}
                   title="Delete download"
-                  className="p-2 text-rose-500 bg-rose-50 hover:bg-rose-100 rounded-xl transition"
+                  className="p-2 text-[#63001E] bg-[#F7DEE3]/55 hover:bg-[#F7DEE3] rounded-xl transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

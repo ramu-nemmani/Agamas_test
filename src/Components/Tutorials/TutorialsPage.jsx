@@ -3,7 +3,6 @@ import { Play, ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../../firebase";
-import "../LandingPage/InnerPages.css";
 
 /* ── Skeleton ──────────────────────────────────────────────────────── */
 const Skeleton = ({ className = "" }) => (

@@ -869,7 +869,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
   const cleanPostTitle = (title) => {
     if (!title) return '';
     const langPattern = langNamesList.join('|');
-    let cleaned = title.replace(new RegExp(`\\s*[/\\|·•-]\\s*(${langPattern})\\s*$`, 'i'), '');
+    let cleaned = title.replace(new RegExp(`\\s*[/\\|Â·â€¢-]\\s*(${langPattern})\\s*$`, 'i'), '');
     cleaned = cleaned.replace(new RegExp(`\\s*[\\(\\[]\\s*(${langPattern})\\s*[\\)\\]]\\s*$`, 'i'), '');
     cleaned = cleaned.replace(new RegExp(`\\s+(${langPattern})\\s*$`, 'i'), '');
     return cleaned.trim();
@@ -881,8 +881,8 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
     // If English post has Chinese characters, isolate non-CJK part
     if (isEn && cjkRegex.test(rawTitle)) {
-      if (rawTitle.includes(':') || rawTitle.includes('：')) {
-        const parts = rawTitle.split(/[:：]/).map(p => p.trim()).filter(Boolean);
+      if (rawTitle.includes(':') || rawTitle.includes('ï¼š')) {
+        const parts = rawTitle.split(/[:ï¼š]/).map(p => p.trim()).filter(Boolean);
         const nonCjk = parts.filter(p => !cjkRegex.test(p));
         if (nonCjk.length > 0) {
           return cleanPostTitle(nonCjk.join(': '));
@@ -890,8 +890,8 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
       }
       const stripped = rawTitle
         .replace(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]+/g, '')
-        .replace(/[:：\s-]+$/, '')
-        .replace(/^[:：\s-]+/, '')
+        .replace(/[:ï¼š\s-]+$/, '')
+        .replace(/^[:ï¼š\s-]+/, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
       if (stripped) return cleanPostTitle(stripped);
@@ -902,7 +902,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
   const getChapterTitlesForToc = (rawName) => {
     if (!rawName) return { titleL1: '', titleL2: '' };
-    const parts = rawName.split(/[:：]/).map(p => p.trim()).filter(Boolean);
+    const parts = rawName.split(/[:ï¼š]/).map(p => p.trim()).filter(Boolean);
     const cjkParts = parts.filter(p => cjkRegex.test(p));
     const nonCjkParts = parts.filter(p => !cjkRegex.test(p));
 
@@ -1113,14 +1113,18 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
   if (loading) {
     return (
       <div className="w-full min-h-[calc(100vh-200px)] bg-[#fdf8f4] flex flex-col items-center justify-center font-sans">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#cd5c3d] border-t-transparent"></div>
-        <p className="mt-4 text-[#001e2d] font-medium">Loading...</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#63001e] border-t-transparent"></div>
+        <p className="mt-4 text-[#2a0d10] font-medium">Loading...</p>
       </div>
     );
   }
 
   return (
-    <div className={`flex flex-col ${isFullScreen ? "fixed inset-0 h-screen z-[100] overflow-hidden bg-white" : "min-h-screen bg-white"}`} ref={containerRef}>
+    <div
+      className={`flex flex-col ${isFullScreen ? "fixed inset-0 h-screen z-[100] overflow-hidden bg-white" : "min-h-screen bg-white"}`}
+      style={{ fontFamily: "Questrial, Arial, sans-serif" }}
+      ref={containerRef}
+    >
       <SEO
         title={`${currentChapter?.name || 'Chapter View'} - ${lesson?.name || 'Agamas'}`}
         description={`Read ${currentChapter?.name} from ${lesson?.name}`}
@@ -1135,7 +1139,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
           {/* Drawer */}
           <div className="relative flex w-full max-w-xs flex-col bg-white shadow-xl h-full overflow-hidden animate-in slide-in-from-left-full">
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
-              <span className="font-normal text-[#001e2d] text-sm uppercase">Table of Contents</span>
+              <span className="font-normal text-[#2a0d10] text-sm uppercase">Table of Contents</span>
               <button onClick={() => setShowLeftPanel(false)} className="p-2 -mr-2 text-gray-500 hover:text-gray-800 rounded-md">
                 <X className="w-5 h-5" />
               </button>
@@ -1144,8 +1148,8 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
             <div className="flex-1 overflow-y-auto px-2 py-4">
               {/* TOC Header */}
               <div className="w-full py-2 text-sm text-[#555] flex gap-2 mb-4 px-2">
-                <div className="my-auto text-[#cd5c3d]"><LibraryBig className="w-5 h-5 stroke-1" /></div>
-                <span className="my-auto font-light text-[#001e2d]">{lesson?.name}</span>
+                <div className="my-auto text-[#63001e]"><LibraryBig className="w-5 h-5 stroke-1" /></div>
+                <span className="my-auto font-light text-[#2a0d10]">{lesson?.name}</span>
               </div>
 
               <div className="h-[1px] w-full bg-gray-200 my-4"></div>
@@ -1154,7 +1158,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
               {selectedChapter && (
                 <div className="mb-4">
                   <div
-                    className="w-full py-2.5 px-3 text-left text-sm rounded-md bg-[#fdf3ec] text-[#cd5c3d] font-semibold flex items-center gap-2.5"
+                    className="w-full py-2.5 px-3 text-left text-sm rounded-md bg-[#f7dee3] text-[#63001e] font-semibold flex items-center gap-2.5"
                     style={{
                       fontFamily: '"Noto Serif", "Noto Serif Fallback", serif'
                     }}
@@ -1183,7 +1187,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                   <div className="mt-2 space-y-1">
                     {loadingSubChapters ? (
                       <div className="py-4 text-xs text-gray-400 flex items-center justify-center gap-2">
-                        <div className="w-3.5 h-3.5 border-2 border-[#cd5c3d] border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-3.5 h-3.5 border-2 border-[#63001e] border-t-transparent rounded-full animate-spin"></div>
                         <span>Loading sub chapters...</span>
                       </div>
                     ) : subChapters.length > 0 ? (
@@ -1198,8 +1202,8 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                               setShowLeftPanel(false);
                             }}
                             className={`w-full text-left py-2 px-3 text-xs rounded-md transition-colors flex items-start gap-2.5 border-b border-gray-50 last:border-b-0 ${isActivePost
-                              ? "text-[#cd5c3d] bg-[#cd5c3d]/10 font-medium"
-                              : "text-[#2c2c2c] hover:bg-gray-50"
+                              ? "text-[#63001e] bg-[#63001e]/10 font-medium"
+                              : "text-[#2c2c2c] hover:bg-[#f7dee3]"
                               }`}
                             style={{
                               fontFamily: '"Noto Serif", "Noto Serif Fallback", serif'
@@ -1209,12 +1213,12 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                               {post.titleL1 || post.titleL2 ? (
                                 <>
                                   {post.titleL1 && (
-                                    <span className={`line-clamp-2 ${isActivePost ? "text-[#cd5c3d] font-medium" : "font-normal text-[#2c2c2c]"}`}>
+                                    <span className={`line-clamp-2 ${isActivePost ? "text-[#63001e] font-medium" : "font-normal text-[#2c2c2c]"}`}>
                                       {formatPostTitleForToc(post.titleL1, post.lang1 || dualLang1) || `Section ${post.position || pIdx + 1}`}
                                     </span>
                                   )}
                                   {post.titleL2 && post.titleL2 !== post.titleL1 && (
-                                    <span className={`line-clamp-2 text-[11px] ${isActivePost ? "text-[#cd5c3d] font-medium" : "text-[#777] font-normal"}`}>
+                                    <span className={`line-clamp-2 text-[11px] ${isActivePost ? "text-[#63001e] font-medium" : "text-[#777] font-normal"}`}>
                                       {formatPostTitleForToc(post.titleL2, post.lang2 || dualLang2)}
                                     </span>
                                   )}
@@ -1242,24 +1246,24 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
       )}
 
 
-      <div className={`flex flex-1 min-h-0 w-full mx-auto max-w-[1336px] ${isFullScreen ? "" : "px-0 pb-0 lg:px-2 lg:pb-4 pt-0 bg-white"}`}>
+      <div className={`flex flex-1 min-h-0 w-full mx-auto max-w-[1336px] ${isFullScreen ? "" : "px-0 pb-0 lg:px-2 lg:pb-4 pt-[62px] min-[481px]:pt-[70px] min-[1021px]:pt-[clamp(80px,5.6vw,104px)] bg-white"}`}>
         <div className={`flex h-full w-full ${isFullScreen ? "bg-white overflow-hidden" : ""}`}>
           <PanelGroup orientation="horizontal" id="agamas-reader-panels" className={isFullScreen ? "" : "!overflow-visible"}>
 
             {/* LEFT PANEL */}
             {showLeftPanel && !isFullScreen && (
               <>
-                <Panel defaultSize="20%" minSize="15%" maxSize="40%" className="hidden md:flex flex-col bg-white border-gray-200 !overflow-visible sticky top-[80px] h-[calc(100vh-80px)] self-start">
+                <Panel defaultSize="20%" minSize="15%" maxSize="40%" className="hidden md:flex flex-col bg-white border-gray-200 !overflow-visible sticky top-[62px] min-[481px]:top-[70px] min-[1021px]:top-[clamp(80px,5.6vw,104px)] h-[calc(100vh-80px)] self-start">
                   <div className="flex flex-col h-full w-full">
                     <div className="w-full border-b border-gray-200 h-[48px] shrink-0 flex items-center justify-between px-3">
                       <button
                         onClick={() => navigate(`/chapters/${lessonId}`)}
-                        className="p-1.5 text-gray-500 hover:text-[#cd5c3d] rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                        className="p-1.5 text-gray-500 hover:text-[#63001e] rounded-md hover:bg-[#f7dee3] hover:text-[#63001e] transition-colors cursor-pointer"
                         title="Back to Chapters"
                       >
                         <ArrowLeft className="w-4 h-4" />
                       </button>
-                      <div className="text-[15px] text-[#555] font-medium tracking-wide border-b-2 border-[#cd5c3d] h-full px-2 flex items-center justify-center">
+                      <div className="text-[15px] text-[#555] font-medium tracking-wide border-b-2 border-[#63001e] h-full px-2 flex items-center justify-center">
                         Table of Contents
                       </div>
                       <div className="w-7" />
@@ -1268,8 +1272,8 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                       <div className="px-2 pb-16 max-w-sm mx-auto">
                         {/* TOC Header */}
                         <div className="w-full py-2 text-sm text-[#555] flex gap-2 mt-4 px-2">
-                          <div className="my-auto text-[#cd5c3d]"><LibraryBig className="w-5 h-5 stroke-1" /></div>
-                          <span className="my-auto font-light text-[#001e2d]">{lesson?.name}</span>
+                          <div className="my-auto text-[#63001e]"><LibraryBig className="w-5 h-5 stroke-1" /></div>
+                          <span className="my-auto font-light text-[#2a0d10]">{lesson?.name}</span>
                         </div>
 
                         <div className="h-[1px] w-full bg-gray-200 my-4"></div>
@@ -1278,7 +1282,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                         {selectedChapter && (
                           <div className="mb-4">
                             <div
-                              className="w-full py-2.5 px-3 text-left text-sm rounded-md bg-[#fdf3ec] text-[#cd5c3d] font-semibold flex items-center gap-2.5"
+                              className="w-full py-2.5 px-3 text-left text-sm rounded-md bg-[#f7dee3] text-[#63001e] font-semibold flex items-center gap-2.5"
                               style={{
                                 fontFamily: '"Noto Serif", "Noto Serif Fallback", serif',
                                 fontStyle: 'normal',
@@ -1312,7 +1316,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                             <div className="mt-2 space-y-1">
                               {loadingSubChapters ? (
                                 <div className="py-4 text-xs text-gray-400 flex items-center justify-center gap-2">
-                                  <div className="w-3.5 h-3.5 border-2 border-[#cd5c3d] border-t-transparent rounded-full animate-spin"></div>
+                                  <div className="w-3.5 h-3.5 border-2 border-[#63001e] border-t-transparent rounded-full animate-spin"></div>
                                   <span>Loading sub chapters...</span>
                                 </div>
                               ) : subChapters.length > 0 ? (
@@ -1326,8 +1330,8 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                                         scrollToPost(post.id);
                                       }}
                                       className={`w-full text-left py-2 px-3 text-xs rounded-md transition-colors flex items-start gap-2.5 border-b border-gray-50 last:border-b-0 cursor-pointer ${isActivePost
-                                        ? "text-[#cd5c3d] bg-[#cd5c3d]/10 font-medium"
-                                        : "text-[#2c2c2c] hover:bg-gray-50"
+                                        ? "text-[#63001e] bg-[#63001e]/10 font-medium"
+                                        : "text-[#2c2c2c] hover:bg-[#f7dee3]"
                                         }`}
                                       style={{
                                         fontFamily: '"Noto Serif", "Noto Serif Fallback", serif'
@@ -1337,12 +1341,12 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                                         {post.titleL1 || post.titleL2 ? (
                                           <>
                                             {post.titleL1 && (
-                                              <span className={`line-clamp-2 ${isActivePost ? "text-[#cd5c3d] font-medium" : "font-normal text-[#2c2c2c]"}`}>
+                                              <span className={`line-clamp-2 ${isActivePost ? "text-[#63001e] font-medium" : "font-normal text-[#2c2c2c]"}`}>
                                                 {formatPostTitleForToc(post.titleL1, post.lang1 || dualLang1) || `Section ${post.position || pIdx + 1}`}
                                               </span>
                                             )}
                                             {post.titleL2 && post.titleL2 !== post.titleL1 && (
-                                              <span className={`line-clamp-2 text-[11px] ${isActivePost ? "text-[#cd5c3d] font-medium" : "text-[#777] font-normal"}`}>
+                                              <span className={`line-clamp-2 text-[11px] ${isActivePost ? "text-[#63001e] font-medium" : "text-[#777] font-normal"}`}>
                                                 {formatPostTitleForToc(post.titleL2, post.lang2 || dualLang2)}
                                               </span>
                                             )}
@@ -1381,14 +1385,14 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
             )}
 
             {/* MAIN CONTENT PANEL */}
-            <Panel className={`flex flex-col h-full bg-white relative ${isFullScreen ? "" : "overflow-hidden"}`}>
+            <Panel className={`flex flex-col h-full bg-white relative ${isFullScreen ? "" : "!overflow-visible"}`}>
               {/* Sticky Toolbar */}
               {!isFullScreen && (
-                <div className="sticky top-0 w-full flex items-stretch justify-between px-1 sm:px-4 bg-white z-20 h-12 border-b border-gray-200">
+                <div className="sticky top-[62px] min-[481px]:top-[70px] min-[1021px]:top-[clamp(80px,5.6vw,104px)] w-full flex items-stretch justify-between px-1 sm:px-4 bg-white z-20 h-12 border-b border-gray-200">
                   <div className="flex shrink-0 w-auto lg:w-[110px] items-center">
                     <button
                       onClick={() => setShowLeftPanel(!showLeftPanel)}
-                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors"
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-[#f7dee3] hover:text-[#63001e] transition-colors"
                       title="Toggle Table of Contents"
                     >
                       <PanelLeft className="w-5 h-5 stroke-1" />
@@ -1414,7 +1418,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                           setActiveTab("Front");
                         }}
                         className={`inline-flex items-center justify-center whitespace-nowrap px-2.5 sm:px-3 text-xs sm:text-sm transition-all border-b-2 -mb-[1px] h-full shrink-0 ${activeTab === "Front"
-                          ? "font-semibold text-[#cd5c3d] border-[#cd5c3d]"
+                          ? "font-semibold text-[#63001e] border-[#63001e]"
                           : "text-gray-500 hover:text-gray-800 hover:border-gray-200 border-transparent"
                           }`}
                       >
@@ -1443,7 +1447,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                               setShowLangMenu(!showLangMenu);
                             }}
                             className={`inline-flex items-center justify-center whitespace-nowrap px-2.5 sm:px-3 text-xs sm:text-sm transition-all border-b-2 -mb-[1px] h-full cursor-pointer shrink-0 ${activeTab === "Language"
-                              ? "font-semibold text-[#cd5c3d] border-[#cd5c3d]"
+                              ? "font-semibold text-[#63001e] border-[#63001e]"
                               : "text-gray-500 hover:text-gray-800 hover:border-gray-200 border-transparent"
                               }`}
                           >
@@ -1465,7 +1469,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                                       setShowLangMenu(false);
                                       updateUrlParams({ view: null, l1: null, l2: null, lang: l.shortForm });
                                     }}
-                                    className={`w-full text-left px-4 py-2 text-sm transition-colors ${(viewMode === "none" && (parallelLang || lang || "EN").trim().toUpperCase() === (l.shortForm || "").trim().toUpperCase()) ? "font-normal text-[#cd5c3d] bg-[#fdf3ec] cursor-pointer" : "font-normal text-gray-700 hover:bg-gray-50 hover:text-[#cd5c3d] cursor-pointer"}`}
+                                    className={`w-full text-left px-4 py-2 text-sm transition-colors ${(viewMode === "none" && (parallelLang || lang || "EN").trim().toUpperCase() === (l.shortForm || "").trim().toUpperCase()) ? "font-normal text-[#63001e] bg-[#f7dee3] cursor-pointer" : "font-normal text-gray-700 hover:bg-[#f7dee3] hover:text-[#63001e] cursor-pointer"}`}
                                   >
                                     {l.name}
                                   </button>
@@ -1481,7 +1485,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                           setActiveTab("Source");
                         }}
                         className={`inline-flex items-center justify-center whitespace-nowrap px-2.5 sm:px-3 text-xs sm:text-sm transition-all border-b-2 -mb-[1px] h-full shrink-0 ${activeTab === "Source"
-                          ? "font-semibold text-[#cd5c3d] border-[#cd5c3d]"
+                          ? "font-semibold text-[#63001e] border-[#63001e]"
                           : "text-gray-500 hover:text-gray-800 hover:border-gray-200 border-transparent"
                           }`}
                       >
@@ -1542,18 +1546,18 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                                       handleViewModeChange(mode.value);
                                       setShowViewModeMenu(false);
                                     }}
-                                    className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between transition-colors hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-b-0 ${mode.desktopOnly ? "hidden md:flex" : "flex"} ${viewMode === mode.value
-                                      ? "text-[#cd5c3d] font-normal bg-[#fdf3ec]"
+                                    className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between transition-colors hover:bg-[#f7dee3] cursor-pointer border-b border-gray-100 last:border-b-0 ${mode.desktopOnly ? "hidden md:flex" : "flex"} ${viewMode === mode.value
+                                      ? "text-[#63001e] font-normal bg-[#f7dee3]"
                                       : "text-gray-700"
                                       }`}
                                   >
                                     <div className="flex flex-col">
-                                      <span className={`text-sm leading-tight ${viewMode === mode.value ? "font-normal text-[#cd5c3d]" : "font-normal text-gray-800"}`}>{mode.label}</span>
+                                      <span className={`text-sm leading-tight ${viewMode === mode.value ? "font-normal text-[#63001e]" : "font-normal text-gray-800"}`}>{mode.label}</span>
                                       <span className="text-xs mt-0.5 leading-tight text-gray-400 whitespace-nowrap">
                                         {mode.sublabel}
                                       </span>
                                     </div>
-                                    {viewMode === mode.value && <Check className="w-4 h-4 text-[#cd5c3d] shrink-0 ml-2" />}
+                                    {viewMode === mode.value && <Check className="w-4 h-4 text-[#63001e] shrink-0 ml-2" />}
                                   </button>
                                 ))}
                               </div>
@@ -1570,7 +1574,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                     <div className="relative inline-flex items-center" ref={fontMenuRef}>
                       <button
                         onClick={() => setShowFontMenu(!showFontMenu)}
-                        className="flex items-center gap-1 px-2 py-1.5 text-xs sm:text-sm font-medium text-gray-600 hover:text-gray-900 rounded-md hover:bg-gray-100 transition-colors border border-gray-200"
+                        className="flex items-center gap-1 px-2 py-1.5 text-xs sm:text-sm font-medium text-gray-600 hover:text-gray-900 rounded-md hover:bg-[#f7dee3] hover:text-[#63001e] transition-colors border border-gray-200"
                         title="Change Font Size"
                       >
                         <span className="font-serif font-bold text-xs">A</span>
@@ -1591,12 +1595,12 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                                 setShowFontMenu(false);
                               }}
                               className={`w-full text-left px-3 py-1.5 text-xs sm:text-sm flex items-center justify-between transition-colors ${fontSize === f.value
-                                ? "text-[#cd5c3d] font-semibold bg-[#cd5c3d]/10"
-                                : "text-gray-700 hover:bg-gray-50"
+                                ? "text-[#63001e] font-semibold bg-[#63001e]/10"
+                                : "text-gray-700 hover:bg-[#f7dee3]"
                                 }`}
                             >
                               <span>{f.label}px</span>
-                              {fontSize === f.value && <Check className="w-3.5 h-3.5 text-[#cd5c3d]" />}
+                              {fontSize === f.value && <Check className="w-3.5 h-3.5 text-[#63001e]" />}
                             </button>
                           ))}
                         </div>
@@ -1605,7 +1609,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
                     <button
                       onClick={() => setIsSearchOpen(true)}
-                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-[#f7dee3] hover:text-[#63001e] transition-colors cursor-pointer"
                       title="Search"
                     >
                       <Search className="w-5 h-5 stroke-1" />
@@ -1613,7 +1617,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
                     <button
                       onClick={handleDownloadPdf}
-                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-[#f7dee3] hover:text-[#63001e] transition-colors cursor-pointer"
                       title="Download PDF"
                     >
                       <FileType className="w-5 h-5 stroke-1" />
@@ -1621,7 +1625,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
                     <button
                       onClick={handleShareClick}
-                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-[#f7dee3] hover:text-[#63001e] transition-colors cursor-pointer"
                       title="Share"
                     >
                       <Share2 className="w-5 h-5 stroke-1" />
@@ -1629,7 +1633,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
 
                     <button
                       onClick={() => setIsFullScreen(true)}
-                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+                      className="p-2 text-gray-500 hover:text-gray-800 rounded-md hover:bg-[#f7dee3] hover:text-[#63001e] transition-colors cursor-pointer"
                       title="Full Screen"
                     >
                       <Maximize2 className="w-5 h-5 stroke-1" />
@@ -1721,7 +1725,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                           setParallelLang(dualLang1);
                           setViewMode("none");
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-gray-200 bg-white text-gray-500 hover:text-[#cd5c3d] hover:border-[#cd5c3d] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-gray-200 bg-white text-gray-500 hover:text-[#63001e] hover:border-[#63001e] transition-colors cursor-pointer"
                         title={`Close ${viewMode === "dual" ? "Dual" : "Parallel"} Mode`}
                       >
                         <X className="w-3.5 h-3.5" />
@@ -1736,13 +1740,13 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                             setShowL1Menu(!showL1Menu);
                             setShowL2Menu(false);
                           }}
-                          className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 text-[11px] sm:text-sm font-medium rounded-lg border border-gray-200 bg-white hover:border-[#cd5c3d] hover:text-[#cd5c3d] text-gray-700 transition-colors cursor-pointer text-left leading-tight shrink-0"
+                          className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 text-[11px] sm:text-sm font-medium rounded-lg border border-gray-200 bg-white hover:border-[#63001e] hover:text-[#63001e] text-gray-700 transition-colors cursor-pointer text-left leading-tight shrink-0"
                         >
                           <span className="text-gray-500 font-normal">Language 1:</span>
-                          <span className="font-normal text-[#001e2d]">
+                          <span className="font-normal text-[#2a0d10]">
                             {languages.find(l => l.shortForm === dualLang1)?.name || dualLang1}
                           </span>
-                          <ChevronDown className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${showL1Menu ? "rotate-180 text-[#cd5c3d]" : ""}`} />
+                          <ChevronDown className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${showL1Menu ? "rotate-180 text-[#63001e]" : ""}`} />
                         </button>
 
                         {showL1Menu && (
@@ -1759,12 +1763,12 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                                     setShowL1Menu(false);
                                   }}
                                   className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm font-normal flex items-center justify-between transition-colors ${dualLang1 === l.shortForm
-                                    ? "bg-[#fdf3ec] text-[#cd5c3d]"
-                                    : "text-gray-700 hover:bg-[#fdf3ec]/50 hover:text-[#cd5c3d]"
+                                    ? "bg-[#f7dee3] text-[#63001e]"
+                                    : "text-gray-700 hover:bg-[#f7dee3]/50 hover:text-[#63001e]"
                                     }`}
                                 >
                                   <span>{l.name}</span>
-                                  {dualLang1 === l.shortForm && <Check className="w-3.5 h-3.5 text-[#cd5c3d]" />}
+                                  {dualLang1 === l.shortForm && <Check className="w-3.5 h-3.5 text-[#63001e]" />}
                                 </button>
                               ))}
                             </div>
@@ -1779,13 +1783,13 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                             setShowL2Menu(!showL2Menu);
                             setShowL1Menu(false);
                           }}
-                          className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 text-[11px] sm:text-sm font-medium rounded-lg border border-gray-200 bg-white hover:border-[#cd5c3d] hover:text-[#cd5c3d] text-gray-700 transition-colors cursor-pointer text-left leading-tight shrink-0"
+                          className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 text-[11px] sm:text-sm font-medium rounded-lg border border-gray-200 bg-white hover:border-[#63001e] hover:text-[#63001e] text-gray-700 transition-colors cursor-pointer text-left leading-tight shrink-0"
                         >
                           <span className="text-gray-500 font-normal">Language 2:</span>
-                          <span className="font-normal text-[#001e2d]">
+                          <span className="font-normal text-[#2a0d10]">
                             {chapterAvailableLangs.length <= 1 ? "None" : (languages.find(l => l.shortForm === dualLang2)?.name || dualLang2)}
                           </span>
-                          <ChevronDown className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${showL2Menu ? "rotate-180 text-[#cd5c3d]" : ""}`} />
+                          <ChevronDown className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${showL2Menu ? "rotate-180 text-[#63001e]" : ""}`} />
                         </button>
 
                         {showL2Menu && (
@@ -1807,12 +1811,12 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                                       setShowL2Menu(false);
                                     }}
                                     className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm font-normal flex items-center justify-between transition-colors ${dualLang2 === l.shortForm
-                                      ? "bg-[#fdf3ec] text-[#cd5c3d]"
-                                      : "text-gray-700 hover:bg-[#fdf3ec]/50 hover:text-[#cd5c3d]"
+                                      ? "bg-[#f7dee3] text-[#63001e]"
+                                      : "text-gray-700 hover:bg-[#f7dee3]/50 hover:text-[#63001e]"
                                       }`}
                                   >
                                     <span>{l.name}</span>
-                                    {dualLang2 === l.shortForm && <Check className="w-3.5 h-3.5 text-[#cd5c3d]" />}
+                                    {dualLang2 === l.shortForm && <Check className="w-3.5 h-3.5 text-[#63001e]" />}
                                   </button>
                                 ))
                               )}
@@ -1904,7 +1908,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
             {/* RIGHT PANEL */}
             {showRightPanel && !isFullScreen && (
               <>
-                <PanelResizeHandle className="w-2 relative flex items-center justify-center bg-gray-50 border-l border-gray-200 hover:bg-gray-100 transition-colors cursor-col-resize">
+                <PanelResizeHandle className="w-2 relative flex items-center justify-center bg-gray-50 border-l border-gray-200 hover:bg-[#f7dee3] hover:text-[#63001e] transition-colors cursor-col-resize">
                   <div className="flex flex-col space-y-1">
                     <span className="block w-1 h-1 rounded-full bg-gray-400"></span>
                     <span className="block w-1 h-1 rounded-full bg-gray-400"></span>
@@ -1954,7 +1958,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                 window.scrollTo({ top: 0, behavior: "instant" });
               }
             }}
-            className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#001e2d] hover:text-[#cd5c3d] hover:border-[#cd5c3d] transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#2a0d10] hover:text-[#63001e] hover:border-[#63001e] transition-colors cursor-pointer"
             title="Go to Top"
           >
             <ArrowUp className="w-4 h-4" />
@@ -1971,7 +1975,7 @@ export default function ChapterViewPage({ isFullScreen: globalIsFullScreen, setI
                 window.scrollTo({ top: Math.max(0, contentBottom), behavior: "instant" });
               }
             }}
-            className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#001e2d] hover:text-[#cd5c3d] hover:border-[#cd5c3d] transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#2a0d10] hover:text-[#63001e] hover:border-[#63001e] transition-colors cursor-pointer"
             title="Go to End of Content"
           >
             <ArrowDown className="w-4 h-4" />

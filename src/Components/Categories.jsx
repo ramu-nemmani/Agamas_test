@@ -142,7 +142,7 @@ export default function Categories() {
         id: doc.id,
         ...doc.data(),
       }));
-      
+
       // Render chapters immediately so the page displays instantly!
       setChapters(chaptersData);
       setLoading(false);
@@ -190,7 +190,7 @@ export default function Categories() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#fffdf8] pt-12 pb-24 text-[#2c2c2c]">
+    <div className="agamas-inner-page">
       <SEO
         title={
           lesson?.name
@@ -206,81 +206,36 @@ export default function Categories() {
         type="website"
       />
 
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+      <div className="agamas-inner-wrap">
         {/* Back Link */}
-        <div className="mb-8 -ml-1">
+        <div>
           <button
-            onClick={() => navigate(`/#chapters`)}
-            style={{
-              color: "#CD5C3D",
-              backgroundColor: "transparent",
-              fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
-              fontSize: "12px",
-              lineHeight: "16px",
-              verticalAlign: "baseline",
-              letterSpacing: "0.6px",
-              wordSpacing: "0px",
-              margin: "0px",
-              padding: "0px",
-              fontWeight: 700,
-              fontStyle: "normal",
-              fontVariant: "normal",
-              textTransform: "uppercase",
-              textDecoration: "none",
-              textAlign: "start",
-              textIndent: "0px",
-            }}
-            className="inline-flex items-center gap-2 hover:opacity-85 transition-opacity cursor-pointer"
+            type="button"
+            onClick={() => navigate(`/#library`)}
+            className="agamas-inner-back bg-transparent border-0 p-0 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            BACK
+            Back to Library
           </button>
         </div>
 
-        {/* ── Page Header / Title & Controls ──────────────────────────────────────────────── */}
-        <div className="relative mb-12">
-          {/* Title in center */}
-          <div className="flex flex-col items-center justify-center gap-6 mt-4 md:mt-2">
-          <h1 className="text-center text-[#001e2d] mb-1">
-            <span
-              style={{
-                fontFamily: '"PP Fragment Glare Regular", Georgia, serif',
-                fontSize: "clamp(30px, 4vw, 48px)",
-                fontStyle: "normal",
-                fontVariantCaps: "normal",
-                fontVariantEastAsian: "normal",
-                fontVariantLigatures: "normal",
-                fontVariantNumeric: "normal",
-                fontWeight: 700
-              }}
-            >
+        {/* ── Page Header / Title & Controls ───────────────────────────────── */}
+        <div className="relative mb-10">
+          <div className="flex flex-col items-center justify-center text-center">
+            <div className="agamas-inner-eyebrow">All Chapters</div>
+            <h1 className="agamas-inner-title">
               {lesson.name || "Loading…"}
-            </span>
-            <span 
-              className="mx-3 text-[#cd5c3d] font-light"
-              style={{ fontSize: "clamp(30px, 4vw, 48px)" }}
-            >
-              ·
-            </span>
-            <span 
-              className="text-[#cd5c3d] italic" 
-              style={{ 
-                fontFamily: '"PP Fragment Glare Regular", Georgia, serif',
-                fontSize: "clamp(30px, 4vw, 48px)"
-              }}
-            >
-              All Chapters
-            </span>
-          </h1>
-        </div>
+            </h1>
+            <p className="agamas-inner-subtitle">
+              Select a chapter to view all verses or search below.
+            </p>
+          </div>
 
-          {/* Controls */}
-          <div className="flex flex-wrap justify-center items-center gap-3 md:absolute md:top-8 md:right-0 z-10">
-            {/* Language selector */}
+          {/* Language selector */}
+          <div className="flex justify-center mt-5 md:mt-0 md:absolute md:top-2 md:right-0 z-10">
             <div className="relative">
               <select
-                style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"' }}
-                className="appearance-none bg-white border border-[#e8e0d8] text-[#2c2c2c] text-sm font-medium rounded-full px-4 py-2.5 pr-9 outline-none focus:border-[#cd5c3d] focus:ring-2 focus:ring-[#cd5c3d20] transition cursor-pointer"
+                className="appearance-none bg-[#fffdf9] border border-[#e4d5ca] text-[#2a0d10] text-sm rounded-full px-4 py-2.5 pr-9 outline-none focus:border-[#63001e] focus:ring-2 focus:ring-[#63001e]/10 transition cursor-pointer"
                 value={lang || ""}
                 onChange={(e) => navigate("?lang=" + e.target.value)}
               >
@@ -290,108 +245,89 @@ export default function Categories() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888]" />
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#63001e]" />
             </div>
           </div>
         </div>
 
-        {/* ── Search & Controls ─────────────────────────────────────────────────── */}
-        <div className="pt-2">
-          <div className="mb-8">
-          <p className="text-[#888] text-sm mb-3 ml-1">Select a chapter to view all verses or search below</p>
+        {/* ── Search Bar ───────────────────────────────────────────────────── */}
+        <div className="mb-8">
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#aaa]" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#63001e]/55" />
             <input
               type="text"
               onChange={handleSearch}
               placeholder="Search chapters…"
-              className="w-full pl-11 pr-4 py-3 rounded-full border border-[#e8e0d8] bg-white outline-none focus:border-[#cd5c3d] focus:ring-2 focus:ring-[#cd5c3d20] transition text-sm"
+              className="agamas-inner-input w-full pl-11 pr-4 py-3 !rounded-full"
             />
           </div>
         </div>
 
-        {/* ── Accordion List ───────────────────────────────────────── */}
-        <div className="flex flex-col gap-4">
+        {/* ── Chapter Cards List ───────────────────────────────────────────── */}
+        <div className="flex flex-col gap-3">
           {filteredCategories.map((cat, cIndex) => {
-            const displayName = cat.name ? cat.name.replace(/^Chapter\s+[a-zA-Z\-]+:/i, `Chapter ${cIndex + 1}:`) : "";
+            const displayName = cat.name
+              ? cat.name.replace(
+                /^Chapter\s+[a-zA-Z\-]+:/i,
+                `Chapter ${cIndex + 1}:`
+              )
+              : "";
             return (
               <div
                 key={cat.id}
-                className={`rounded-2xl border overflow-hidden transition-all duration-200 border-[#e8e0d8] bg-white hover:border-[#cd5c3d50]`}
+                onClick={() =>
+                  navigate(`/chapter-view/${id}/${cat.id}?lang=${lang || "EN"}`)
+                }
+                className="group flex justify-between items-center gap-4 px-5 sm:px-6 py-4 sm:py-5 rounded-2xl border-0 bg-[#fffdf9] hover:bg-[#f7dee3]/60 cursor-pointer transition-colors duration-150"
               >
-                {/* Chapter Item */}
-                <div
-                  className={`flex justify-between items-center px-6 py-5 cursor-pointer transition-colors duration-150 bg-white hover:bg-[#fdf3ec]`}
-                  onClick={() => navigate(`/chapter-view/${id}/${cat.id}?lang=${lang || "EN"}`)}
-                >
-                  <div className="flex items-center gap-5">
-                    {/* Circle Index */}
-                    <div className="w-6 h-6 rounded-full bg-[#cd5c3d] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                      {cIndex + 1}
-                    </div>
-                    {/* Titles */}
-                    <div className="flex flex-col justify-center">
-                      <h3
-                        style={{
-                          color: "#3B270E",
-                          fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
-                          fontSize: "16px",
-                          lineHeight: "24px",
-                          fontWeight: 400,
-                          textAlign: "left",
-                          margin: "0px",
-                          padding: "0px",
-                          fontStyle: "normal",
-                          fontVariantCaps: "normal",
-                          fontVariantEastAsian: "normal",
-                          fontVariantLigatures: "normal",
-                          fontVariantNumeric: "normal",
-                          textTransform: "none",
-                          textDecoration: "none",
-                        }}
-                      >
-                        {displayName}
-                      </h3>
-                    </div>
+                <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                  <div className="w-7 h-7 rounded-full bg-[#63001e] text-white flex items-center justify-center text-xs shrink-0">
+                    {String(cIndex + 1).padStart(2, "0")}
                   </div>
+                  <h3
+                    className="text-[17px] sm:text-[19px] leading-snug text-[#2a0d10] group-hover:text-[#63001e] transition-colors truncate sm:whitespace-normal"
+                    style={{
+                      fontFamily: '"Crimson Text", Georgia, serif',
+                      fontWeight: 400,
+                    }}
+                  >
+                    {displayName}
+                  </h3>
+                </div>
 
-                  <div className="flex items-center gap-4">
-                    <button
-                      style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"' }}
-                      className={`inline-flex items-center gap-1.5 text-xs font-semibold border rounded-full px-3 py-1.5 transition-colors border-[#e8e0d8] text-[#666] bg-white hover:border-[#cd5c3d] hover:text-[#cd5c3d] cursor-pointer`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleDownload(cat);
-                      }}
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span className="hidden md:inline">Download</span>
-                    </button>
-                  </div>
+                <div className="flex items-center shrink-0">
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 text-xs rounded-full px-3.5 py-2 bg-[#f7dee3] text-[#3d0012] hover:bg-[#63001e] hover:text-[#f6efe6] transition-colors cursor-pointer border-0"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDownload(cat);
+                    }}
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span className="hidden md:inline">Download</span>
+                  </button>
                 </div>
               </div>
             );
           })}
 
           {loading && (
-            <div className="rounded-2xl border border-[#e8e0d8] bg-white px-6 py-14 text-center">
-              <p className="text-base font-medium text-[#555]">
-                Loading chapters...
-              </p>
+            <div className="agamas-inner-card px-6 py-14 text-center">
+              <p className="agamas-inner-card-body">Loading chapters...</p>
             </div>
           )}
 
           {!loading && filteredCategories.length === 0 && (
-            <div className="rounded-2xl border border-[#e8e0d8] bg-white px-6 py-14 text-center">
-              <p className="text-base font-medium text-[#555]">
+            <div className="agamas-inner-card px-6 py-14 text-center">
+              <p className="agamas-inner-card-body">
                 No chapters match your search.
               </p>
-              <p className="text-sm text-[#aaa] mt-1">
+              <p className="text-sm text-[#705054] mt-1">
                 Try a different keyword.
               </p>
             </div>
           )}
-        </div>
         </div>
 
         <AuthModal

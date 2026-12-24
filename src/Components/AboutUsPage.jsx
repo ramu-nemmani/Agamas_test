@@ -1,7 +1,6 @@
 import SEO from "./SEO";
 import { Link } from "react-router-dom";
 import drLimImg from "../assets/dr_lim.webp";
-import "./LandingPage/InnerPages.css";
 
 export default function AboutUsPage() {
   return (
@@ -49,10 +48,18 @@ export default function AboutUsPage() {
 
         {/* 2. FEATURE CARDS */}
         <section className="grid gap-6 sm:grid-cols-2 mb-12">
-          {/* Card 1 */}
+          {/* Card 1: Digital Preservation — Scroll / Manuscript */}
           <div className="agamas-inner-card p-7 sm:p-8">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f7dee3] text-[#63001e] mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+            <div
+              className="agamas-feature-icon flex h-12 w-12 items-center justify-center rounded-xl bg-[#f7dee3] text-[#63001e] mb-5"
+              style={{ ["--icon-delay"]: "0s" }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+                <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
+                <path d="M10 8h5" />
+                <path d="M10 12h5" />
+              </svg>
             </div>
             <h3 className="agamas-inner-card-title mb-2.5">Digital Preservation</h3>
             <p className="agamas-inner-card-body">
@@ -62,10 +69,20 @@ export default function AboutUsPage() {
             </p>
           </div>
 
-          {/* Card 2 */}
+          {/* Card 2: Accessible Study — Open Book & Insight */}
           <div className="agamas-inner-card p-7 sm:p-8">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f7dee3] text-[#63001e] mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            <div
+              className="agamas-feature-icon flex h-12 w-12 items-center justify-center rounded-xl bg-[#f7dee3] text-[#63001e] mb-5"
+              style={{ ["--icon-delay"]: "-0.7s" }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                <path d="M6 8h2" />
+                <path d="M6 12h2" />
+                <path d="M16 8h2" />
+                <path d="M16 12h2" />
+              </svg>
             </div>
             <h3 className="agamas-inner-card-title mb-2.5">Accessible Study</h3>
             <p className="agamas-inner-card-body">
@@ -75,22 +92,17 @@ export default function AboutUsPage() {
             </p>
           </div>
 
-          {/* Card 3 */}
+          {/* Card 3: Agama Text Collection — Organized Volumes */}
           <div className="agamas-inner-card p-7 sm:p-8">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f7dee3] text-[#63001e] mb-5">
-              <svg
-                className="h-[22px] w-[22px]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                strokeWidth="1.7"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                />
+            <div
+              className="agamas-feature-icon flex h-12 w-12 items-center justify-center rounded-xl bg-[#f7dee3] text-[#63001e] mb-5"
+              style={{ ["--icon-delay"]: "-1.4s" }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m16 6 4 14" />
+                <path d="M12 6v14" />
+                <path d="M8 8v12" />
+                <path d="M4 4v16" />
               </svg>
             </div>
             <h3 className="agamas-inner-card-title mb-2.5">
@@ -102,10 +114,20 @@ export default function AboutUsPage() {
             </p>
           </div>
 
-          {/* Card 4 */}
+          {/* Card 4: English and Chinese Access — Bilingual Languages */}
           <div className="agamas-inner-card p-7 sm:p-8">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f7dee3] text-[#63001e] mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+            <div
+              className="agamas-feature-icon flex h-12 w-12 items-center justify-center rounded-xl bg-[#f7dee3] text-[#63001e] mb-5"
+              style={{ ["--icon-delay"]: "-2.1s" }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
             </div>
             <h3 className="agamas-inner-card-title mb-2.5">
               English and Chinese Access

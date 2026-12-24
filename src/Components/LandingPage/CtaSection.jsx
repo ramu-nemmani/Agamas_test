@@ -1,7 +1,6 @@
 import { useState } from "react";
 import AuthModal from "../AuthModal";
 import { scrollToSectionById } from "../../utils/scrollToSection";
-import "./LandingSections.css";
 
 const CtaSection = () => {
   const [authModalOpen, setAuthModalOpen] = useState(false);

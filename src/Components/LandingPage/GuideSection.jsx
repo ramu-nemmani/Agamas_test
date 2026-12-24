@@ -1,6 +1,5 @@
 import drLimImg from "../../assets/dr_lim.webp";
 import drRajeshImg from "../../assets/dr_savera.webp";
-import "./LandingSections.css";
 
 const GUIDES = [
   {

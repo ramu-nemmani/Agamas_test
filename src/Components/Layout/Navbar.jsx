@@ -5,7 +5,6 @@ import logo from "../../assets/agamas-logo.webp";
 import { useAuth } from "../../context/AuthContext";
 import AuthModal from "../AuthModal";
 import { scrollToSectionById } from "../../utils/scrollToSection";
-import "./Navbar.css";
 
 const NAV_LINKS = [
   { label: "Home", type: "hash", id: "top" },
@@ -35,7 +34,7 @@ export default function Navbar() {
   const toggleRef = useRef(null);
   const dropdownRef = useRef(null);
 
-  const { currentUser } = useAuth();
+  const { user: currentUser } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 

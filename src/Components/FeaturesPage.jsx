@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import SEO from "./SEO";
-import "./LandingPage/InnerPages.css";
 
 const FeaturesPage = () => {
   const features = [

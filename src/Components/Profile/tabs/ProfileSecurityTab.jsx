@@ -65,63 +65,78 @@ export default function ProfileSecurityTab() {
   };
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div
+      className="animate-in fade-in slide-in-from-bottom-4 duration-500"
+      style={{ fontFamily: "Questrial, Arial, sans-serif" }}
+    >
       <div className="mb-6">
-        <h2 className="text-2xl font-normal text-[#001e2d] mb-1" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Security</h2>
-        <p className="text-sm text-slate-500" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Manage your password.</p>
+        <h2
+          className="text-[28px] font-normal text-[#2A0D10] mb-1 leading-tight"
+          style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+        >
+          Security
+        </h2>
+        <p className="text-sm text-[#5C494E]">Manage your password.</p>
       </div>
-      <div className="bg-white rounded-3xl border border-[#001e2d]/10 p-8 max-w-xl" style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"' }}>
+      <div className="bg-[#FFFDF9] rounded-3xl border border-[#E4D5CA] p-6 sm:p-8 max-w-xl">
         {isGoogleUser ? (
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img src={googleLogo} alt="Google" className="w-6 h-6 shrink-0 object-contain" />
-              <h3 className="text-[#001e2d] font-normal text-[20px]">Google Account</h3>
+              <h3
+                className="text-[#2A0D10] font-normal text-[22px]"
+                style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+              >
+                Google Account
+              </h3>
             </div>
-            <p 
-              className="text-[16px] leading-relaxed"
-              style={{ color: "oklab(0.221459 -0.0272409 -0.0374657 / 0.8)" }}
-            >
+            <p className="text-[15px] leading-relaxed text-[#5C494E]">
               Passwords are managed from your Google account. To reset your Google password, use Google account recovery.
             </p>
           </div>
         ) : (
           <>
-            <h3 className="text-[#001e2d] font-normal mb-6 text-xl">Change Password</h3>
+            <h3
+              className="text-[#2A0D10] font-normal mb-6 text-[22px]"
+              style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+            >
+              Change Password
+            </h3>
             
             {message.text && (
-              <div className={`p-3 rounded-xl text-sm mb-6 border font-medium ${message.type === 'error' ? 'bg-red-50 text-red-600 border-red-200' : 'bg-green-50 text-green-600 border-green-200'}`}>
+              <div className={`p-3 rounded-xl text-sm mb-6 border ${message.type === 'error' ? 'bg-[#F7DEE3]/55 text-[#63001E] border-[#63001E]/25' : 'bg-[#F6EFE6] text-[#2A0D10] border-[#E4D5CA]'}`}>
                 {message.text}
               </div>
             )}
 
             <form onSubmit={handleUpdatePassword} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-500 mb-1">Current Password</label>
+                <label className="block text-sm text-[#2A0D10] mb-1.5">Current Password</label>
                 <input
                   type="password"
                   value={oldPassword}
                   onChange={(e) => setOldPassword(e.target.value)}
-                  className="w-full text-base text-[#001e2d] border border-slate-200 rounded-xl focus:outline-none focus:border-[#cd5c3d] focus:ring-2 focus:ring-[#cd5c3d]/20 px-4 py-2.5 bg-transparent transition-all"
+                  className="w-full text-base text-[#2A0D10] border border-[#E4D5CA] bg-[#F6EFE6]/45 focus:bg-[#FFFDF9] rounded-xl focus:outline-none focus:border-[#63001E] focus:ring-1 focus:ring-[#63001E]/25 px-4 py-2.5 transition-colors"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-500 mb-1">New Password</label>
+                <label className="block text-sm text-[#2A0D10] mb-1.5">New Password</label>
                 <input
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full text-base text-[#001e2d] border border-slate-200 rounded-xl focus:outline-none focus:border-[#cd5c3d] focus:ring-2 focus:ring-[#cd5c3d]/20 px-4 py-2.5 bg-transparent transition-all"
+                  className="w-full text-base text-[#2A0D10] border border-[#E4D5CA] bg-[#F6EFE6]/45 focus:bg-[#FFFDF9] rounded-xl focus:outline-none focus:border-[#63001E] focus:ring-1 focus:ring-[#63001E]/25 px-4 py-2.5 transition-colors"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-500 mb-1">Confirm New Password</label>
+                <label className="block text-sm text-[#2A0D10] mb-1.5">Confirm New Password</label>
                 <input
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full text-base text-[#001e2d] border border-slate-200 rounded-xl focus:outline-none focus:border-[#cd5c3d] focus:ring-2 focus:ring-[#cd5c3d]/20 px-4 py-2.5 bg-transparent transition-all"
+                  className="w-full text-base text-[#2A0D10] border border-[#E4D5CA] bg-[#F6EFE6]/45 focus:bg-[#FFFDF9] rounded-xl focus:outline-none focus:border-[#63001E] focus:ring-1 focus:ring-[#63001E]/25 px-4 py-2.5 transition-colors"
                   required
                 />
               </div>
@@ -129,8 +144,7 @@ export default function ProfileSecurityTab() {
                 <button 
                   type="submit"
                   disabled={isUpdating}
-                  className="px-6 py-2.5 text-white font-medium rounded-full text-sm disabled:opacity-50"
-                  style={{ backgroundColor: 'rgb(205, 92, 61)', fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"' }}
+                  className="px-7 py-2.5 bg-[#FF99D3] text-[#3D0012] hover:bg-[#63001E] hover:text-[#F6EFE6] font-normal rounded-full text-sm transition-colors disabled:opacity-50"
                 >
                   {isUpdating ? "Updating..." : "Update Password"}
                 </button>

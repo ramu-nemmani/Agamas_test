@@ -1,7 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "../../assets/agamas-logo.webp";
 import { scrollToSectionById } from "../../utils/scrollToSection";
-import "./Footer.css";
 
 export default function Footer() {
   const location = useLocation();

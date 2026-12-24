@@ -3,7 +3,6 @@ import { countryDialCodes } from "../Data/countryDialCodes";
 import SEO from "./SEO";
 import { Send, Loader2, ChevronDown, Search, User, Mail, Phone, MessageSquare, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import "./LandingPage/InnerPages.css";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({

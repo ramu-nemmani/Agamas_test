@@ -252,13 +252,16 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-[#E9E4DA] p-6 sm:p-8 max-h-[90vh] overflow-y-auto font-sans">
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2A0D10]/55 backdrop-blur-sm p-4"
+      style={{ fontFamily: "Questrial, Arial, sans-serif" }}
+    >
+      <div className="relative w-full max-w-md bg-[#FFFDF9] text-[#2A0D10] rounded-3xl shadow-2xl border border-[#E4D5CA] p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
 
         {/* Close Button */}
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors z-10"
+          className="absolute top-4 right-4 p-2 text-[#7A6368] hover:text-[#63001E] hover:bg-[#F7DEE3]/60 rounded-full transition-colors z-10"
           aria-label="Close"
         >
           <X className="h-5 w-5" />
@@ -267,19 +270,22 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
         {isVerificationMode ? (
           <div className="text-center">
             <img alt="The Agamas Logo" className="h-10 w-auto mx-auto mb-4 rounded-xl shadow-sm object-cover" src="/favicon.webp" />
-            <h2 className="text-2xl text-[#001e2d] mb-2 leading-tight font-serif-display">
-              Verify <span className="italic text-[#cd5c3d]">Email</span>
+            <h2
+              className="text-[30px] text-[#2A0D10] mb-2 leading-tight font-normal"
+              style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+            >
+              Verify <span className="text-[#63001E]">Email</span>
             </h2>
-            <p className="text-sm text-[#001e2d]/70 font-sans mb-6">
-              We've sent a verification email to <strong>{email}</strong>. Please check your inbox and confirm your email.
+            <p className="text-sm text-[#5C494E] mb-6 leading-relaxed">
+              We've sent a verification email to <strong className="text-[#2A0D10] font-normal">{email}</strong>. Please check your inbox and confirm your email.
             </p>
             {error && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-100 text-sm text-red-600 text-center">
+              <div className="mb-4 p-3 rounded-xl bg-[#F7DEE3]/55 border border-[#63001E]/25 text-sm text-[#63001E] text-center">
                 {error}
               </div>
             )}
             {resendSuccessMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-green-50 border border-green-100 text-sm text-green-600 text-center">
+              <div className="mb-4 p-3 rounded-xl bg-[#F6EFE6] border border-[#E4D5CA] text-sm text-[#2A0D10] text-center">
                 {resendSuccessMessage}
               </div>
             )}
@@ -287,7 +293,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
               <button
                 onClick={handleVerifyClick}
                 disabled={isLoading}
-                className="w-full flex justify-center items-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full flex justify-center items-center gap-2 rounded-full bg-[#FF99D3] px-4 py-3 text-sm font-normal text-[#3D0012] hover:bg-[#63001E] hover:text-[#F6EFE6] focus:outline-none focus:ring-2 focus:ring-[#63001E] focus:ring-offset-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                 Verify
@@ -296,7 +302,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                 type="button"
                 onClick={handleResendClick}
                 disabled={!canResend || isResending}
-                className="w-full flex justify-center items-center gap-2 rounded-full bg-white border border-[#E5DEC9] px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full flex justify-center items-center gap-2 rounded-full bg-[#FFFDF9] border border-[#E4D5CA] px-4 py-3 text-sm font-normal text-[#2A0D10] hover:bg-[#F7DEE3]/40 hover:border-[#63001E]/40 focus:outline-none focus:ring-2 focus:ring-[#63001E]/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isResending ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -313,7 +319,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                   setResendSuccessMessage("");
                 }}
                 disabled={isLoading}
-                className="w-full flex justify-center items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors py-1 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full flex justify-center items-center gap-2 text-sm font-normal text-[#63001E] hover:text-[#3D0012] transition-colors py-1 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 Back to Login
               </button>
@@ -322,28 +328,31 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
         ) : (
           <>
             {/* Header */}
-            <div className="text-center mb-8">
+            <div className="text-center mb-7">
               <img alt="The Agamas Logo" className="h-10 w-auto mx-auto mb-4 rounded-xl shadow-sm object-cover" src="/favicon.webp" />
-              <h2 className="text-2xl text-[#001e2d] mb-2 leading-tight font-serif-display">
+              <h2
+                className="text-[30px] text-[#2A0D10] mb-1.5 leading-tight font-normal"
+                style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+              >
                 {isLogin ? (
-                  <>Welcome <span className="italic text-[#cd5c3d]">Back</span></>
+                  <>Welcome <span className="text-[#63001E]">Back</span></>
                 ) : (
-                  <>Create <span className="italic text-[#cd5c3d]">Account</span></>
+                  <>Create <span className="text-[#63001E]">Account</span></>
                 )}
               </h2>
-              <p className="text-sm text-[#001e2d]/70 font-sans">
+              <p className="text-sm text-[#5C494E]">
                 {isLogin ? "Sign in to continue your journey" : "Begin your journey with The Agamas"}
               </p>
             </div>
 
             {/* Error / Success Message */}
             {error && (
-              <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-100 text-sm text-red-600 text-center">
+              <div className="mb-4 p-3 rounded-xl bg-[#F7DEE3]/55 border border-[#63001E]/25 text-sm text-[#63001E] text-center">
                 {error}
               </div>
             )}
             {message && (
-              <div className="mb-4 p-3 rounded-lg bg-green-50 border border-green-100 text-sm text-green-600 text-center">
+              <div className="mb-4 p-3 rounded-xl bg-[#F6EFE6] border border-[#E4D5CA] text-sm text-[#2A0D10] text-center">
                 {message}
               </div>
             )}
@@ -351,7 +360,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
             {isForgotPassword ? (
               <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="reset-email" className="block text-sm font-medium text-slate-800 mb-1.5 px-2">
+                  <label htmlFor="reset-email" className="block text-sm font-normal text-[#2A0D10] mb-1.5 px-1">
                     Email ID
                   </label>
                   <input
@@ -361,18 +370,18 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your registered email"
                     required
-                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FFFDF8] px-5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                    className="w-full rounded-xl border border-[#E4D5CA] bg-[#F6EFE6]/45 px-4 py-2.5 text-sm text-[#2A0D10] placeholder:text-[#8E777C] focus:border-[#63001E] focus:bg-[#FFFDF9] focus:ring-1 focus:ring-[#63001E]/25 outline-none transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full flex justify-center items-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 transition-colors mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full flex justify-center items-center gap-2 rounded-full bg-[#FF99D3] px-4 py-3 text-sm font-normal text-[#3D0012] hover:bg-[#63001E] hover:text-[#F6EFE6] focus:outline-none focus:ring-2 focus:ring-[#63001E] focus:ring-offset-2 transition-colors mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   Send Reset Link
                 </button>
-                <div className="mt-4 text-center text-sm text-slate-600">
+                <div className="mt-4 text-center text-sm text-[#5C494E]">
                   Remember your password?{" "}
                   <button
                     type="button"
@@ -382,7 +391,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                       setMessage("");
                     }}
                     disabled={isLoading}
-                    className="font-medium text-amber-700 hover:text-amber-800 transition-colors"
+                    className="text-[#63001E] hover:text-[#3D0012] underline underline-offset-4 transition-colors"
                   >
                     Back to Sign In
                   </button>
@@ -396,9 +405,9 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                     type="button"
                     onClick={handleGoogleAuth}
                     disabled={isLoading}
-                    className="w-full flex items-center justify-center gap-3 rounded-full bg-white border border-[#E5DEC9] px-4 py-3 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-3 rounded-full bg-[#FFFDF9] border border-[#E4D5CA] px-4 py-3 text-sm font-normal text-[#2A0D10] hover:bg-[#F7DEE3]/40 hover:border-[#63001E]/40 focus:outline-none focus:ring-2 focus:ring-[#63001E]/30 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    {isLoading && isLogin ? <Loader2 className="w-5 h-5 animate-spin" /> : (
+                    {isLoading && isLogin ? <Loader2 className="w-5 h-5 animate-spin text-[#63001E]" /> : (
                       <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
                         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
                         <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
@@ -413,16 +422,16 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                 {/* Divider */}
                 <div className="mb-6 relative flex items-center justify-center">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-[#E5DEC9]"></div>
+                    <div className="w-full border-t border-[#E4D5CA]"></div>
                   </div>
-                  <div className="relative bg-white px-4 text-xs uppercase tracking-widest text-slate-400 font-medium">OR</div>
+                  <div className="relative bg-[#FFFDF9] px-4 text-xs uppercase tracking-[0.14em] text-[#7A6368]">OR</div>
                 </div>
 
                 {/* Email/Password Form */}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {!isLogin && (
                     <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-slate-800 mb-1.5 px-2">
+                      <label htmlFor="name" className="block text-sm font-normal text-[#2A0D10] mb-1.5 px-1">
                         Name
                       </label>
                       <input
@@ -432,13 +441,13 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your name"
                         required={!isLogin}
-                        className="w-full rounded-lg border border-[#E5DEC9] bg-[#FFFDF8] px-5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                        className="w-full rounded-xl border border-[#E4D5CA] bg-[#F6EFE6]/45 px-4 py-2.5 text-sm text-[#2A0D10] placeholder:text-[#8E777C] focus:border-[#63001E] focus:bg-[#FFFDF9] focus:ring-1 focus:ring-[#63001E]/25 outline-none transition-colors"
                       />
                     </div>
                   )}
 
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-slate-800 mb-1.5 px-2">
+                    <label htmlFor="email" className="block text-sm font-normal text-[#2A0D10] mb-1.5 px-1">
                       Email ID
                     </label>
                     <input
@@ -448,12 +457,12 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
                       required
-                      className="w-full rounded-lg border border-[#E5DEC9] bg-[#FFFDF8] px-5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                      className="w-full rounded-xl border border-[#E4D5CA] bg-[#F6EFE6]/45 px-4 py-2.5 text-sm text-[#2A0D10] placeholder:text-[#8E777C] focus:border-[#63001E] focus:bg-[#FFFDF9] focus:ring-1 focus:ring-[#63001E]/25 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="password" className="block text-sm font-medium text-slate-800 mb-1.5 px-2">
+                    <label htmlFor="password" className="block text-sm font-normal text-[#2A0D10] mb-1.5 px-1">
                       Password
                     </label>
                     <div className="relative">
@@ -464,18 +473,18 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder={isLogin ? "Enter your password" : "Create a password"}
                         required
-                        className="w-full rounded-lg border border-[#E5DEC9] bg-[#FFFDF8] px-5 py-2.5 pr-12 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                        className="w-full rounded-xl border border-[#E4D5CA] bg-[#F6EFE6]/45 px-4 py-2.5 pr-12 text-sm text-[#2A0D10] placeholder:text-[#8E777C] focus:border-[#63001E] focus:bg-[#FFFDF9] focus:ring-1 focus:ring-[#63001E]/25 outline-none transition-colors"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7A6368] hover:text-[#63001E] focus:outline-none transition-colors"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
                     {isLogin && (
-                      <div className="flex justify-end mt-1.5 px-2">
+                      <div className="flex justify-end mt-1.5 px-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -483,7 +492,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                             setError("");
                             setMessage("");
                           }}
-                          className="text-xs font-medium text-amber-700 hover:text-amber-800 transition-colors"
+                          className="text-xs text-[#63001E] hover:text-[#3D0012] transition-colors"
                         >
                           Forgot Password?
                         </button>
@@ -493,7 +502,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
 
                   {!isLogin && (
                     <div>
-                      <label htmlFor="phone" className="block text-sm font-medium text-slate-800 mb-1.5 px-2">
+                      <label htmlFor="phone" className="block text-sm font-normal text-[#2A0D10] mb-1.5 px-1">
                         Phone Number (Optional)
                       </label>
                       <input
@@ -502,7 +511,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Enter your phone number"
-                        className="w-full rounded-lg border border-[#E5DEC9] bg-[#FFFDF8] px-5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                        className="w-full rounded-xl border border-[#E4D5CA] bg-[#F6EFE6]/45 px-4 py-2.5 text-sm text-[#2A0D10] placeholder:text-[#8E777C] focus:border-[#63001E] focus:bg-[#FFFDF9] focus:ring-1 focus:ring-[#63001E]/25 outline-none transition-colors"
                       />
                     </div>
                   )}
@@ -510,19 +519,19 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full flex justify-center items-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 transition-colors mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full flex justify-center items-center gap-2 rounded-full bg-[#FF99D3] px-4 py-3 text-sm font-normal text-[#3D0012] hover:bg-[#63001E] hover:text-[#F6EFE6] focus:outline-none focus:ring-2 focus:ring-[#63001E] focus:ring-offset-2 transition-colors mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isLoading && !isLogin ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                     {isLogin ? "Sign In" : "Sign Up"}
                   </button>
                 </form>
 
-                <div className="mt-6 text-center text-sm text-slate-600">
+                <div className="mt-6 text-center text-sm text-[#5C494E]">
                   {isLogin ? "Don't have an account? " : "Already have an account? "}
                   <button
                     onClick={handleToggleMode}
                     disabled={isLoading}
-                    className="font-medium text-amber-700 hover:text-amber-800 transition-colors"
+                    className="text-[#63001E] hover:text-[#3D0012] underline underline-offset-4 transition-colors focus:outline-none"
                   >
                     {isLogin ? "Sign Up" : "Sign In"}
                   </button>

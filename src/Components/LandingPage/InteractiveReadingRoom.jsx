@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { collection, getDocs, limit, orderBy, query, where } from "firebase/firestore";
 import { db } from "../../firebase";
 import { useLanguages } from "../../context/LanguageContext";
-import "./InteractiveReadingRoom.css";
 
 const BASE_CHAPTERS = [
   {

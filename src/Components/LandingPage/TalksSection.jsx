@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import talk1Thumb from "../../assets/talk1-thumb.jpg";
 import talk2Thumb from "../../assets/talk2-thumb.jpg";
 import talk3Thumb from "../../assets/talk3-thumb.jpg";
-import "./LandingSections.css";
 
 const FALLBACK_THUMBS = [talk1Thumb, talk2Thumb, talk3Thumb];
 const DEVANAGARI_RE = /[\u0900-\u097F]/;

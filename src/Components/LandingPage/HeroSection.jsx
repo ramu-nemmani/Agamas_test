@@ -8,7 +8,6 @@ import {
   SAMYUKTA_PAGES,
 } from "./HeroLibraryData";
 import { cancelAllPageCurls, cancelPageCurl, preparePageCurl } from "./pageCurl";
-import "./HeroSection.css";
 
 function TocPage({ masthead, page }) {
   return (
@@ -691,7 +690,7 @@ export default function HeroSection({ lessons = [] }) {
         copy.style.top = `${mid}px`;
         place(
           root,
-          sign * split * (w <= 600 ? w * 0.265 : w * 0.25),
+          sign * split * (w <= 600 ? w * 0.275 : w * 0.25),
           center + split * (mid - h / 2 - center),
           0,
           blend

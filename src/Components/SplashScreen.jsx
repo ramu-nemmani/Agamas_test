@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import "./SplashScreen.css";
 
 const BRAND_TEXT = "THE AGAMAS";
 const TAGLINE_TEXT = "Ancient Wisdom. Timeless Understanding.";

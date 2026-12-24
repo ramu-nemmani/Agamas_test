@@ -34,18 +34,25 @@ export default function ProfileDetailsTab({ onProfileUpdate }) {
   };
 
   return (
-    <div className="animate-in fade-in duration-500 max-w-3xl">
+    <div
+      className="animate-in fade-in duration-500 max-w-3xl"
+      style={{ fontFamily: "Questrial, Arial, sans-serif" }}
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-0 mb-8">
         <div>
-          <h2 className="text-2xl font-normal text-[#001e2d] mb-2" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Profile Details</h2>
-          <p className="text-[#001e2d]/70 text-sm" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Manage your personal information.</p>
+          <h2
+            className="text-[28px] font-normal text-[#2A0D10] mb-1 leading-tight"
+            style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+          >
+            Profile Details
+          </h2>
+          <p className="text-[#5C494E] text-sm">Manage your personal information.</p>
         </div>
 
         {!isEditing ? (
           <button
             onClick={() => setIsEditing(true)}
-            className="flex items-center justify-center gap-2 px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium hover:bg-amber-200 transition-colors w-full sm:w-auto"
-            style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"' }}
+            className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#F7DEE3] text-[#63001E] rounded-full text-sm font-normal hover:bg-[#FF99D3] hover:text-[#3D0012] transition-colors w-full sm:w-auto"
           >
             <Pen className="w-4 h-4" />
             Edit
@@ -54,8 +61,7 @@ export default function ProfileDetailsTab({ onProfileUpdate }) {
           <div className="flex items-center justify-center sm:justify-start gap-2 w-full sm:w-auto">
             <button
               onClick={handleCancel}
-              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200 transition-colors"
-              style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"' }}
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FFFDF9] border border-[#E4D5CA] text-[#2A0D10] rounded-full text-sm font-normal hover:bg-[#F7DEE3]/40 transition-colors"
             >
               <X className="w-4 h-4" />
               Cancel
@@ -63,8 +69,7 @@ export default function ProfileDetailsTab({ onProfileUpdate }) {
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 text-white rounded-full text-sm font-medium disabled:opacity-50"
-              style={{ backgroundColor: 'rgb(205, 92, 61)', fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"' }}
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF99D3] text-[#3D0012] hover:bg-[#63001E] hover:text-[#F6EFE6] rounded-full text-sm font-normal transition-colors disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               {isSaving ? "Saving..." : "Save"}
@@ -73,36 +78,36 @@ export default function ProfileDetailsTab({ onProfileUpdate }) {
         )}
       </div>
 
-      <div className="bg-white border border-[#001e2d]/10 rounded-3xl p-6 sm:p-8 space-y-6" style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"' }}>
+      <div className="bg-[#FFFDF9] border border-[#E4D5CA] rounded-3xl p-6 sm:p-8 space-y-6">
         <div>
-          <label className="block text-sm font-medium text-[#001e2d]/70 mb-1">Full Name</label>
+          <label className="block text-xs uppercase tracking-[0.12em] text-[#7A6368] mb-1.5">Full Name</label>
           {isEditing ? (
             <input
               type="text"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#cd5c3d]/20 focus:border-[#cd5c3d] transition-all text-[#001e2d] text-base"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#E4D5CA] bg-[#F6EFE6]/45 focus:bg-[#FFFDF9] focus:outline-none focus:ring-1 focus:ring-[#63001E]/25 focus:border-[#63001E] transition-colors text-[#2A0D10] text-base"
             />
           ) : (
-            <p className="text-base font-medium text-[#001e2d]/80">{user?.name || "Not provided"}</p>
+            <p className="text-base text-[#2A0D10]">{user?.name || "Not provided"}</p>
           )}
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#001e2d]/70 mb-1">Email Address</label>
-          <p className="text-base font-medium text-[#001e2d]/50">{user?.email}</p>
+          <label className="block text-xs uppercase tracking-[0.12em] text-[#7A6368] mb-1.5">Email Address</label>
+          <p className="text-base text-[#5C494E]">{user?.email}</p>
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#001e2d]/70 mb-1">Phone Number</label>
+          <label className="block text-xs uppercase tracking-[0.12em] text-[#7A6368] mb-1.5">Phone Number</label>
           {isEditing ? (
             <input
               type="text"
               value={editPhone}
               onChange={(e) => setEditPhone(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#cd5c3d]/20 focus:border-[#cd5c3d] transition-all text-[#001e2d] text-base"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#E4D5CA] bg-[#F6EFE6]/45 focus:bg-[#FFFDF9] focus:outline-none focus:ring-1 focus:ring-[#63001E]/25 focus:border-[#63001E] transition-colors text-[#2A0D10] text-base"
               placeholder="Enter phone number"
             />
           ) : (
-            <p className="text-base font-medium text-[#001e2d]/80">{user?.phone || "Not provided"}</p>
+            <p className="text-base text-[#2A0D10]">{user?.phone || "Not provided"}</p>
           )}
         </div>
       </div>

@@ -136,32 +136,45 @@ export default function ProfileDeleteTab() {
   };
 
   return (
-    <div className="animate-in fade-in duration-500 max-w-2xl">
+    <div
+      className="animate-in fade-in duration-500 max-w-2xl"
+      style={{ fontFamily: "Questrial, Arial, sans-serif" }}
+    >
       <div className="mb-8">
-        <h2 className="text-2xl text-red-600 mb-2" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Delete Account</h2>
-        <p className="text-[#001e2d]/70 text-sm" style={{ fontFamily: '"PP Fragment Glare Regular", Georgia, serif' }}>Permanently delete your account and all associated data.</p>
+        <h2
+          className="text-[28px] font-normal text-[#63001E] mb-1 leading-tight"
+          style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+        >
+          Delete Account
+        </h2>
+        <p className="text-[#5C494E] text-sm">Permanently delete your account and all associated data.</p>
       </div>
 
-      <div className="bg-red-50/50 rounded-3xl border border-red-100 p-6 sm:p-8">
+      <div className="bg-[#FFFDF9] rounded-3xl border border-[#63001E]/25 p-6 sm:p-8">
         {error && !requiresPasswordAuth && (
-          <div className="mb-6 p-3 text-sm text-red-700 bg-red-100 border border-red-200 rounded-xl">
+          <div className="mb-6 p-3 text-sm text-[#63001E] bg-[#F7DEE3]/60 border border-[#63001E]/25 rounded-xl">
             {error}
           </div>
         )}
 
         <div className="flex items-start gap-4">
-          <div className="mt-1 bg-red-100 p-2 rounded-full text-red-600">
+          <div className="mt-1 bg-[#F7DEE3] p-2.5 rounded-full text-[#63001E] shrink-0">
             <Trash2 className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-[20px] font-medium text-red-900 mb-2">Warning: This action is irreversible.</h3>
-            <p className="text-[16px] text-red-700/80 mb-6 leading-relaxed">
+            <h3
+              className="text-[22px] font-normal text-[#2A0D10] mb-2"
+              style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+            >
+              Warning: This action is irreversible.
+            </h3>
+            <p className="text-[15px] text-[#5C494E] mb-6 leading-relaxed">
               Deleting your account will permanently erase your profile, reading progress, downloaded sutras, and authentication details. You will be able to sign up again with the same email as a new user, but your old data cannot be recovered.
             </p>
 
             <button
               onClick={() => setIsConfirming(true)}
-              className="px-5 py-2.5 rounded-full bg-red-100 text-red-600 text-sm font-semibold hover:bg-red-200 transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#63001E] text-[#F6EFE6] text-sm font-normal hover:bg-[#3D0012] transition-colors"
             >
               Delete My Account
             </button>
@@ -171,12 +184,15 @@ export default function ProfileDeleteTab() {
 
       <AnimatePresence>
         {isConfirming && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#2A0D10]/55 backdrop-blur-sm"
+            style={{ fontFamily: "Questrial, Arial, sans-serif" }}
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl shadow-xl p-6 sm:p-8 max-w-sm w-full relative"
+              className="bg-[#FFFDF9] border border-[#E4D5CA] rounded-3xl shadow-2xl p-6 sm:p-8 max-w-sm w-full relative text-[#2A0D10]"
             >
               <button
                 onClick={() => {
@@ -185,24 +201,29 @@ export default function ProfileDeleteTab() {
                   setError(null);
                 }}
                 disabled={isLoading}
-                className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors disabled:opacity-50"
+                className="absolute top-4 right-4 p-2 text-[#7A6368] hover:text-[#63001E] hover:bg-[#F7DEE3]/60 rounded-full transition-colors disabled:opacity-50"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex flex-col items-center text-center">
-                <div className="bg-red-100 p-4 rounded-full text-red-600 mb-4">
-                  <AlertTriangle className="w-8 h-8" />
+                <div className="bg-[#F7DEE3] p-4 rounded-full text-[#63001E] mb-4">
+                  <AlertTriangle className="w-7 h-7" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">Delete Account?</h3>
-                <p className="text-slate-500 text-sm mb-6">
+                <h3
+                  className="text-2xl font-normal text-[#2A0D10] mb-2"
+                  style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+                >
+                  Delete Account?
+                </h3>
+                <p className="text-[#5C494E] text-sm mb-6 leading-relaxed">
                   This action cannot be undone. All your data will be permanently lost. Are you absolutely sure?
                 </p>
 
                 {requiresPasswordAuth ? (
                   <div className="w-full flex flex-col gap-3">
                     {error && (
-                      <div className="p-2 text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg text-left">
+                      <div className="p-2.5 text-xs text-[#63001E] bg-[#F7DEE3]/60 border border-[#63001E]/25 rounded-xl text-left">
                         {error}
                       </div>
                     )}
@@ -212,12 +233,12 @@ export default function ProfileDeleteTab() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter your password"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 pr-10 text-sm text-slate-900 outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
+                        className="w-full rounded-xl border border-[#E4D5CA] bg-[#F6EFE6]/45 focus:bg-[#FFFDF9] px-4 py-3 pr-10 text-sm text-[#2A0D10] placeholder:text-[#8E777C] outline-none focus:border-[#63001E] focus:ring-1 focus:ring-[#63001E]/25 transition-colors"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A6368] hover:text-[#63001E]"
                       >
                         {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
@@ -225,7 +246,7 @@ export default function ProfileDeleteTab() {
                     <button
                       onClick={handleReauthAndDelete}
                       disabled={isLoading || !password}
-                      className="w-full py-3 rounded-full bg-red-600 text-white font-medium hover:bg-red-700 transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-2"
+                      className="w-full py-3 rounded-full bg-[#63001E] text-[#F6EFE6] font-normal hover:bg-[#3D0012] transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-2"
                     >
                       {isLoading ? "Verifying..." : "Verify & Delete"}
                     </button>
@@ -235,14 +256,14 @@ export default function ProfileDeleteTab() {
                     <button
                       onClick={handleDeleteAccount}
                       disabled={isLoading}
-                      className="w-full py-3 rounded-full bg-red-600 text-white font-medium hover:bg-red-700 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="w-full py-3 rounded-full bg-[#63001E] text-[#F6EFE6] font-normal hover:bg-[#3D0012] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {isLoading ? "Deleting..." : "Yes, Delete Account"}
                     </button>
                     <button
                       onClick={() => setIsConfirming(false)}
                       disabled={isLoading}
-                      className="w-full py-3 rounded-full bg-white border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition-colors disabled:opacity-70"
+                      className="w-full py-3 rounded-full bg-[#FFFDF9] border border-[#E4D5CA] text-[#2A0D10] font-normal hover:bg-[#F7DEE3]/40 transition-colors disabled:opacity-70"
                     >
                       Cancel
                     </button>
