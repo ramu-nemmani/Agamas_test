@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function SearchCategories({ activeCategory, setActiveCategory, categoryCounts }) {
   const categories = [
     { id: "translation", label: "Translation Passages" },

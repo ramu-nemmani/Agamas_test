@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Book3D from '../common/Book3D';
+import { getBookCoverConfig } from '../../utils/bookCovers';
 
 export default function FrontTab({ lesson, onReachBottom, onCoverClick }) {
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -59,26 +61,32 @@ export default function FrontTab({ lesson, onReachBottom, onCoverClick }) {
     };
   }, [onReachBottom]);
 
+  const coverConfig = getBookCoverConfig(lesson?.name, lesson?.imageUrl || lesson?.image);
+
   return (
     <div
-      className={`mt-6 mb-24 flex flex-col items-center justify-center text-center px-4 transition-all duration-300 ease-out ${
-        isTransitioning ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'
-      }`}
+      className={`mt-6 mb-24 flex flex-col items-center justify-center text-center px-4 transition-all duration-300 ease-out ${isTransitioning ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'
+        }`}
     >
-      {(lesson?.imageUrl || lesson?.image) && (
-        <img 
-          src={lesson?.imageUrl || lesson?.image} 
-          alt={lesson?.name || "Book Cover"} 
-          onClick={() => {
-            if (!onCoverClick || triggeredRef.current) return;
-            triggeredRef.current = true;
-            setIsTransitioning(true);
-            setTimeout(() => {
-              onCoverClick();
-            }, 300);
-          }}
-          className="w-48 md:w-64 h-auto object-cover rounded-md shadow-lg mb-12 cursor-pointer transition-transform duration-200 hover:scale-[1.02]" 
-        />
+      {coverConfig.front && (
+        <div className="w-48 sm:w-60 md:w-64 mb-12">
+          <Book3D
+            coverUrl={coverConfig.front}
+            backUrl={coverConfig.back}
+            title={lesson?.name || "Book Cover"}
+            spineColor={coverConfig.spineColor}
+            spineLabel={coverConfig.label}
+            variant="showcase"
+            onClick={() => {
+              if (!onCoverClick || triggeredRef.current) return;
+              triggeredRef.current = true;
+              setIsTransitioning(true);
+              setTimeout(() => {
+                onCoverClick();
+              }, 300);
+            }}
+          />
+        </div>
       )}
       <div className="w-16 h-[1px] bg-[#63001e]/35 mb-6" />
       <span

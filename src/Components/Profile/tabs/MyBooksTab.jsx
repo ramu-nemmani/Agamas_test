@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useReadingProgress } from "../../../hooks/useReadingProgress";
 import { Feather } from "lucide-react";
-import BookCover from "../../common/BookCover";
+import Book3D from "../../common/Book3D";
+import { getBookCoverConfig } from "../../../utils/bookCovers";
 
 // Inline Skeleton (since SutraCardSkeleton is missing)
 function SutraCardSkeleton() {
@@ -53,53 +54,51 @@ export default function MyBooksTab() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {progress.map((item) => (
-            <article
-              key={item.bookId}
-              onClick={() => navigate(item.lastUrl)}
-              className="group flex flex-col bg-transparent text-sm cursor-pointer"
-            >
-              {/* Book Cover Container (2:3 aspect ratio) */}
-              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl bg-[#2A0D10] border border-[#E4D5CA] transition-all duration-500 ease-out group-hover:-translate-y-2">
-                {/* Spine shading overlay */}
-                <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10" />
-                {/* Crease line */}
-                <div className="absolute inset-y-0 left-3 w-[1px] bg-white/10 z-10" />
-
-                {/* Resume Badge */}
-                <div className="absolute right-3 top-3 z-20 rounded-full bg-[#63001E]/90 px-2.5 py-0.5 text-[10px] font-normal text-[#F6EFE6] backdrop-blur border border-white/15 uppercase tracking-[0.12em]">
-                  Resume
-                </div>
-
-                <BookCover
-                  imageUrl={item.coverUrl || item.imageUrl}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {progress.map((item) => {
+            const coverConfig = getBookCoverConfig(
+              item.bookTitle,
+              item.coverUrl || item.imageUrl
+            );
+            return (
+              <article
+                key={item.bookId}
+                onClick={() => navigate(item.lastUrl)}
+                className="group flex flex-col bg-transparent text-sm cursor-pointer"
+              >
+                <Book3D
+                  coverUrl={coverConfig.front}
+                  backUrl={coverConfig.back}
                   title={item.bookTitle}
-                  author=""
-                  innerClassName="transition duration-500 group-hover:scale-105"
-                  className="opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                  spineColor={coverConfig.spineColor}
+                  spineLabel={coverConfig.label}
+                  variant="card"
+                  badge={
+                    <div className="absolute right-3 top-3 z-20 rounded-full bg-[#63001E]/90 px-2.5 py-0.5 text-[10px] font-normal text-[#F6EFE6] backdrop-blur border border-white/15 uppercase tracking-[0.12em]">
+                      Resume
+                    </div>
+                  }
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
-              </div>
 
-              {/* Metadata */}
-              <div className="mt-4 flex flex-col gap-1 px-1">
-                <h4
-                  style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
-                  className="text-[19px] font-normal text-[#2A0D10] group-hover:text-[#63001E] transition-colors truncate"
-                  title={item.bookTitle}
-                >
-                  {item.bookTitle}
-                </h4>
+                {/* Metadata */}
+                <div className="mt-5 flex flex-col gap-1 px-1">
+                  <h4
+                    style={{ fontFamily: '"Crimson Text", Georgia, serif' }}
+                    className="text-[19px] font-normal text-[#2A0D10] group-hover:text-[#63001E] transition-colors truncate"
+                    title={item.bookTitle}
+                  >
+                    {item.bookTitle}
+                  </h4>
 
-                {item.timestamp && (
-                  <p className="text-xs font-normal text-[#7A6368] mt-0.5">
-                    Last read: {new Date(item.timestamp?.toDate ? item.timestamp.toDate() : item.timestamp).toLocaleDateString()}
-                  </p>
-                )}
-              </div>
-            </article>
-          ))}
+                  {item.timestamp && (
+                    <p className="text-xs font-normal text-[#7A6368] mt-0.5">
+                      Last read: {new Date(item.timestamp?.toDate ? item.timestamp.toDate() : item.timestamp).toLocaleDateString()}
+                    </p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
     </div>

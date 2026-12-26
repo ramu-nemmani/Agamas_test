@@ -1,6 +1,3 @@
-import React from "react";
-import DOMPurify from "dompurify";
-
 export default function SearchResultCard({ result, chapters, languages, searchQuery, isRegex, onClick }) {
   const chapter = chapters.find(c => c.id === result.chapterId);
   const langObj = languages.find(l => l.id === result.post.language);

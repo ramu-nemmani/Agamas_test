@@ -1,4 +1,3 @@
-import React from 'react';
 import TranslationTab from './TranslationTab';
 
 export default function SourceTab({ chapters, currentChapterId, langMap, fontSize, targetChapterId }) {

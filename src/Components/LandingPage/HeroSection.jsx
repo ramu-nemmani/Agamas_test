@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import {
@@ -8,6 +8,7 @@ import {
   SAMYUKTA_PAGES,
 } from "./HeroLibraryData";
 import { cancelAllPageCurls, cancelPageCurl, preparePageCurl } from "./pageCurl";
+import { BOOK_COVERS } from "../../utils/bookCovers";
 
 function TocPage({ masthead, page }) {
   return (
@@ -639,7 +640,7 @@ export default function HeroSection({ lessons = [] }) {
       const narrow = !landscape && (w <= 800 || w / h <= 0.9);
       const bw = narrow
         ? Math.min(0.46 * w, (h < 620 ? 0.212 : 0.255) * (h - nav))
-        : Math.min(0.19 * w, 0.32 * h, 435);
+        : Math.min(0.22 * w, 0.38 * h, 400);
       const modelWidth = `${bw}px`;
       if (hero.style.getPropertyValue("--model-width") !== modelWidth) {
         hero.style.setProperty("--model-width", modelWidth);
@@ -648,7 +649,7 @@ export default function HeroSection({ lessons = [] }) {
         hero.style.setProperty("--bar", `${nav}px`);
       }
 
-      const bookWidth = Math.min(0.62 * Math.min(...rows), w * 0.24, 460);
+      const bookWidth = Math.min(0.62 * Math.min(...rows), w * 0.24, 400);
       const size = bookWidth / bw;
       const center = nav / 2;
       const compactWide = landscape && w <= 1020;
@@ -793,8 +794,12 @@ export default function HeroSection({ lessons = [] }) {
                   aria-label="The Agamas. Ekotara Agama and Samyukta Agama."
                 >
                   <div className="book-bound-back">
-                    <span>The Agamas</span>
-                    <span>Ancient Buddhist teachings</span>
+                    <img
+                      src={BOOK_COVERS.agamas.back}
+                      alt=""
+                      className="cover-image"
+                      draggable={false}
+                    />
                   </div>
                   <div className="book-bound-spine">
                     <span>THE AGAMAS</span>
@@ -807,18 +812,12 @@ export default function HeroSection({ lessons = [] }) {
                   </div>
                   <div className="book-hinged-cover">
                     <div className="cover-face cover-outer">
-                      <div className="cover-frame">
-                        <strong>
-                          The
-                          <br />
-                          Agamas
-                        </strong>
-                        <span className="credit">
-                          by Datuk Dr Lim Siow Jin
-                          <br />
-                          (Acharya Nagajiva)
-                        </span>
-                      </div>
+                      <img
+                        src={BOOK_COVERS.agamas.front}
+                        alt="The Agamas by Datuk Dr. Lim Siow Jin (Acharya Nagajiva)"
+                        className="cover-image"
+                        draggable={false}
+                      />
                     </div>
                     <div className="cover-face cover-inner">
                       <div className="inner-frame">
@@ -844,8 +843,12 @@ export default function HeroSection({ lessons = [] }) {
               <div className="book-float">
                 <div className="book-3d" role="img" aria-label={volumes[0].title}>
                   <div className="book-bound-back">
-                    <span>{volumes[0].title}</span>
-                    <span>Ancient Buddhist teachings</span>
+                    <img
+                      src={BOOK_COVERS.ekotara.back}
+                      alt=""
+                      className="cover-image"
+                      draggable={false}
+                    />
                   </div>
                   <div className="book-bound-spine">
                     <span>{volumes[0].title.toUpperCase()}</span>
@@ -859,18 +862,12 @@ export default function HeroSection({ lessons = [] }) {
                   <VolumeBookSheets volumeKey="ekotara" chapterCount={volumes[0].chapters} />
                   <div className="book-hinged-cover">
                     <div className="cover-face cover-outer">
-                      <div className="cover-frame">
-                        <strong>
-                          {volumes[0].shortName}
-                          <br />
-                          Agama
-                        </strong>
-                        <span className="credit">
-                          by Datuk Dr Lim Siow Jin
-                          <br />
-                          (Acharya Nagajiva)
-                        </span>
-                      </div>
+                      <img
+                        src={BOOK_COVERS.ekotara.front}
+                        alt="The Ekottara by Datuk Dr. Lim Siow Jin (Acharya Nagajiva)"
+                        className="cover-image"
+                        draggable={false}
+                      />
                     </div>
                     <div className="cover-face cover-inner">
                       <div className="inner-frame">
@@ -896,8 +893,12 @@ export default function HeroSection({ lessons = [] }) {
               <div className="book-float">
                 <div className="book-3d" role="img" aria-label={volumes[1].title}>
                   <div className="book-bound-back">
-                    <span>{volumes[1].title}</span>
-                    <span>Ancient Buddhist teachings</span>
+                    <img
+                      src={BOOK_COVERS.samyukta.back}
+                      alt=""
+                      className="cover-image"
+                      draggable={false}
+                    />
                   </div>
                   <div className="book-bound-spine">
                     <span>{volumes[1].title.toUpperCase()}</span>
@@ -911,18 +912,12 @@ export default function HeroSection({ lessons = [] }) {
                   <VolumeBookSheets volumeKey="samyukta" chapterCount={volumes[1].chapters} />
                   <div className="book-hinged-cover">
                     <div className="cover-face cover-outer">
-                      <div className="cover-frame">
-                        <strong>
-                          {volumes[1].shortName}
-                          <br />
-                          Agama
-                        </strong>
-                        <span className="credit">
-                          by Datuk Dr Lim Siow Jin
-                          <br />
-                          (Acharya Nagajiva)
-                        </span>
-                      </div>
+                      <img
+                        src={BOOK_COVERS.samyukta.front}
+                        alt="The Samyukta by Datuk Dr. Lim Siow Jin (Acharya Nagajiva)"
+                        className="cover-image"
+                        draggable={false}
+                      />
                     </div>
                     <div className="cover-face cover-inner">
                       <div className="inner-frame">

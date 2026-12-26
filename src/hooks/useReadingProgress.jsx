@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
+import { getBookCoverConfig } from "../utils/bookCovers";
 
 export function useReadingProgress() {
   const { user } = useAuth();
@@ -33,10 +34,12 @@ export function useReadingProgress() {
         const data = snapshot.docs.map(doc => {
           const bookId = doc.id.replace(`${user.uid}_`, "");
           const docData = doc.data();
+          const fallbackUrl = lessonsMap[bookId] || docData.coverUrl || docData.imageUrl || null;
+          const resolvedCover = getBookCoverConfig(docData.bookTitle, fallbackUrl).front;
           return {
             bookId,
             ...docData,
-            imageUrl: lessonsMap[bookId] || docData.coverUrl || docData.imageUrl || null
+            imageUrl: resolvedCover
           };
         }).sort((a, b) => {
           // Sort locally descending by timestamp

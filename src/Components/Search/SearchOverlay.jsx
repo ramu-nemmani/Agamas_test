@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
-import { X, Search, Terminal } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { X } from "lucide-react";
 import { fetchSearchData, performSearch } from "../../utils/searchHelpers";
 import SearchCategories from "./SearchCategories";
 import SearchResultCard from "./SearchResultCard";
